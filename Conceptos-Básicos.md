@@ -1,4 +1,4 @@
-# Principios de Seguridad de la información.  
+# seguridad de la información (infosec).  
 La seguridad de la información (infosec) es un campo extremadamente amplio. 
 El campo ha crecido y evolucionado mucho en los últimos años, ofreciendo muchas especializaciones, que incluyen pero no se limitan a:
 
