@@ -89,6 +89,9 @@ En los primeros días de la informática, el shell era la única interfaz dispon
 
 La mayoría de los sistemas Linux usan un programa llamado Bash (Bourne Again Shell) como un programa de shell para interactuar con el sistema operativo. Bash es una versión mejorada de sh, el programa de shell original de los sistemas Unix. Aparte de bash también hay otras conchas, incluyendo pero no limitado a Zsh, Tcsh, Ksh, concha de pescado, etc.
 
+![image](https://user-images.githubusercontent.com/115948997/221327407-8255d4e7-48c2-4f43-93a0-2a8e06ac54d3.png)
+
+
 A menudo vamos a leer sobre o escuchar a otros hablando de "conseguir una shell" en un ataque. Esto significa que el host objetivo ha sido explotado, y hemos obtenido acceso a nivel de shell (normalmente bash o sh) y podemos ejecutar comandos interactivamente como si estuviéramos conectados al host. 
 
 Un shell se puede obtener mediante la explotación de una aplicación web o vulnerabilidad de red/ servicio o la obtención de credenciales y el inicio de sesión en el host de destino de forma remota. Hay tres tipos principales de conexiones de shell:
