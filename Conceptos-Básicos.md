@@ -75,3 +75,29 @@ Esto nos puede proporcionar algún nivel de seguridad y privacidad. Aún así, d
 El uso de un servicio VPN conlleva el riesgo de que el proveedor no esté haciendo lo que está diciendo y registre todos los datos. El uso de un servicio VPN no garantiza el anonimato o la privacidad, pero es útil para evitar ciertas restricciones de red/ firewall o cuando se conecta a una posible red hostil (es decir, una red inalámbrica de aeropuerto público). 
 
 Un servicio VPN nunca debe usarse con la idea de que nos protegerá de las consecuencias de realizar actividades ilícitas. 
+
+# Términos Comunes. 
+
+A lo largo de nuestro aprendizaje encontraremos innumerables tecnologías a lo largo de nuestras carreras. Estos son algunos de los términos y tecnologías más comunes que nos encontraremos repetidamente y debemos tener una comprensión firme de. Esta no es una lista exhaustiva, pero es suficiente para empezar con módulos fundamentales y ataques sencillos.
+
+## ¿Qué es una shell? 
+Shell es un término muy común que escucharemos una y otra vez durante el estudio y la practica y tiene varios significados. 
+
+En un sistema Linux, el shell es un programa que toma la entrada del usuario a través del teclado y pasa estos comandos al sistema operativo para realizar una función específica. 
+
+En los primeros días de la informática, el shell era la única interfaz disponible para interactuar con los sistemas. Desde entonces, han surgido muchos más tipos y versiones de sistemas operativos junto con la interfaz gráfica de usuario (GUI) para complementar las interfaces de línea de comandos (shell), como la terminal Linux, la línea de comandos de Windows (cmd.exe) y Windows PowerShell.
+
+La mayoría de los sistemas Linux usan un programa llamado Bash (Bourne Again Shell) como un programa de shell para interactuar con el sistema operativo. Bash es una versión mejorada de sh, el programa de shell original de los sistemas Unix. Aparte de bash también hay otras conchas, incluyendo pero no limitado a Zsh, Tcsh, Ksh, concha de pescado, etc.
+
+A menudo vamos a leer sobre o escuchar a otros hablando de "conseguir una shell" en un ataque. Esto significa que el host objetivo ha sido explotado, y hemos obtenido acceso a nivel de shell (normalmente bash o sh) y podemos ejecutar comandos interactivamente como si estuviéramos conectados al host. 
+
+Un shell se puede obtener mediante la explotación de una aplicación web o vulnerabilidad de red/ servicio o la obtención de credenciales y el inicio de sesión en el host de destino de forma remota. Hay tres tipos principales de conexiones de shell:
+
+
+
+
+
+
+
+
+
