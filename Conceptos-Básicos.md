@@ -1,1 +1,44 @@
-about
+# Principios de Seguridad de la información.  
+La seguridad de la información (infosec) es un campo extremadamente amplio. 
+El campo ha crecido y evolucionado mucho en los últimos años, ofreciendo muchas especializaciones, que incluyen pero no se limitan a:
+
+* Seguridad de redes e infraestructuras
+* Seguridad de las aplicaciones
+* Prueba de seguridad
+* Auditoría de sistemas
+* Planificación de la continuidad de las operaciones
+* Forense digital
+* Detección de incidentes y respuesta
+
+En pocas palabras, infosec es la práctica de proteger los datos del acceso no autorizado, cambios, uso ilegal, interrupciones, etc. Los profesionales de infosec también toman medidas para reducir el impacto general de cualquier incidente de este tipo.
+
+## El proceso de Gestión de Riesgos. 
+
+La protección de datos debe centrarse en una aplicación de políticas eficiente pero eficaz sin afectar negativamente a las operaciones comerciales y la productividad de una organización. Para lograr esto, las organizaciones deben seguir un proceso llamado proceso de gestión de riesgos. Este proceso involucra los siguientes cinco pasos:
+
+* Identificación del riesgo Identificación de los riesgos a los que está expuesta la empresa, como los riesgos legales, ambientales, de mercado, regulatorios y de otro tipo.
+* Analizar el riesgo Analizar los riesgos para determinar su impacto y probabilidad. Los riesgos se deben asignar a las diversas políticas, procedimientos y procesos de negocio de la organización.
+* Evaluar el riesgo Evaluar, clasificar y priorizar los riesgos. Luego, la organización debe decidir aceptar (inevitable), evitar (cambiar planes), controlar (mitigar) o transferir el riesgo (asegurar).
+* Eliminar o contener los riesgos lo mejor posible. Esto se maneja mediante la interfaz directa con las partes interesadas para el sistema o proceso al que se asocia el riesgo.
+* Todos los riesgos deben ser monitoreados constantemente. Los riesgos deben ser monitoreados constantemente para cualquier cambio de situación que pueda cambiar su puntuación de impacto, es decir, de bajo a medio o alto impacto.
+
+Como se mencionó anteriormente, el principio central de infosec es el mantenimiento de la CIA de los datos y asegurarse de que no se compromete de ninguna manera, forma o forma cuando ocurre un incidente. Un riesgo podría ser un desastre natural, un mal funcionamiento del sistema o un incidente de seguridad.
+
+![image](https://user-images.githubusercontent.com/115948997/221325603-21e5d3e5-985a-4512-863b-db04bf6c2e50.png)
+
+## Red Team & Blue Team.
+
+En infosec, solemos escuchar los términos equipo rojo y equipo azul; En términos simples, el equipo rojo juega el papel de los atacantes, mientras que el equipo azul juega el papel de los defensores.
+
+Los teamers rojos suelen jugar un papel de atacante en la irrupción en la organización para identificar posibles debilidades que los atacantes reales pueden utilizar para romper las defensas de la organización. La tarea más común en el lado rojo es la prueba de penetración, la ingeniería social y otras técnicas ofensivas similares.
+
+Por otro lado, el equipo azul constituye la mayoría de los trabajos de infosec. Es responsable de fortalecer las defensas de la organización mediante el análisis de los riesgos, la elaboración de políticas, la respuesta a amenazas e incidentes, y el uso eficaz de herramientas de seguridad y otras tareas similares. 
+
+![image](https://user-images.githubusercontent.com/115948997/221325510-6ce23b29-05cc-477d-a060-349355473593.png)
+
+## El rol de los pentesters
+
+Un evaluador de seguridad (probador de penetración de red, probador de penetración de aplicaciones web, red teammer, etc.) ayuda a una organización a identificar riesgos en sus redes externas e internas. Estos riesgos pueden incluir vulnerabilidades de redes o aplicaciones web, exposición a datos sensibles, errores de configuración o problemas que podrían conducir a un daño reputacional.
+Un buen tester puede trabajar con un cliente para identificar los riesgos para su organización, proporcionar información sobre cómo reproducir estos riesgos y orientación para mitigar o remediar los problemas identificados durante las pruebas.
+
+Las evaluaciones pueden tomar muchas formas, desde una prueba de penetración de caja blanca contra todos los sistemas y aplicaciones dentro del alcance para identificar tantas vulnerabilidades como sea posible, hasta una evaluación de phishing para evaluar el riesgo o la conciencia de seguridad de los empleados, a una evaluación de equipo rojo específica construida alrededor de un escenario para emular a un actor de amenaza en el mundo real.
