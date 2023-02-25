@@ -42,3 +42,36 @@ Un evaluador de seguridad (probador de penetración de red, probador de penetrac
 Un buen tester puede trabajar con un cliente para identificar los riesgos para su organización, proporcionar información sobre cómo reproducir estos riesgos y orientación para mitigar o remediar los problemas identificados durante las pruebas.
 
 Las evaluaciones pueden tomar muchas formas, desde una prueba de penetración de caja blanca contra todos los sistemas y aplicaciones dentro del alcance para identificar tantas vulnerabilidades como sea posible, hasta una evaluación de phishing para evaluar el riesgo o la conciencia de seguridad de los empleados, a una evaluación de equipo rojo específica construida alrededor de un escenario para emular a un actor de amenaza en el mundo real.
+
+## Usando una VPN
+
+Usar una red privada virtual (VPN) podría tener diferentes propósitos y beneficios, particularmente nosotros nos interesaremos por sus caracteristicas de conectividad y seguridad. 
+
+Nos permite conectarnos a una red privada (interna) y acceder a hosts y recursos como si estuviéramos conectados localmente a la red privada objetivo.
+
+Además, es un canal de comunicaciones seguro que puede aislar y encriptar el contenido de todo el trafico de red que navega mediante este canal, por ejemplo, (Un empleado que se conecta remotamente a la red corporativa de su empresa desde su hogar). Las VPN proporcionan un grado de privacidad y seguridad al cifrar las comunicaciones a través del canal para evitar el espionaje y el acceso a los datos que atraviesan el canal.
+
+![image](https://user-images.githubusercontent.com/115948997/221326273-dc1c2aaa-f21e-42fa-a136-25d989d4a35c.png)
+
+Hablando en un alto nivel, la VPN funciona enrutando la conexión a Internet de nuestro dispositivo a través del servidor privado de la VPN objetivo en lugar de nuestro proveedor de servicios de Internet (ISP). 
+Cuando se conecta a una VPN, los datos se originan desde el servidor VPN en lugar de nuestro equipo y parecerán originarse de una dirección IP pública distinta de la nuestra.
+
+Hay dos tipos principales de VPN de acceso remoto: 
+* VPN basada en el cliente y VPN SSL.
+* VPN SSL utiliza el navegador web como cliente VPN.
+
+La conexión se establece entre el navegador y una pasarela VPN SSL se puede configurar para permitir solo el acceso a aplicaciones web como sitios de correo electrónico e intranet, o incluso la red interna, pero sin la necesidad de que el usuario final instale o use ningún software especializado. 
+
+La VPN basada en cliente requiere el uso de software cliente para establecer la conexión VPN. Una vez conectado, el host del usuario funcionará principalmente como si estuviera conectado directamente a la red de la empresa y podrá acceder a cualquier recurso (aplicaciones, hosts, subredes) permitidos por la configuración del servidor. 
+
+Algunas VPN corporativas proporcionarán a los empleados acceso completo a la red corporativa interna, mientras que otras colocarán a los usuarios en un segmento específico reservado para trabajadores remotos.
+
+## ¿Por qué usar una VPN?
+
+Podemos usar un servicio VPN como NordVPN o Private Internet Access y conectarnos a un servidor VPN en otra parte de nuestro país u otra región del mundo para ocultar nuestro tráfico de navegación o disfrazar nuestra dirección IP pública. 
+
+Esto nos puede proporcionar algún nivel de seguridad y privacidad. Aún así, dado que nos estamos conectando al servidor de una empresa, siempre existe la posibilidad de que los datos se registren o que el servicio VPN no siga las mejores prácticas de seguridad o las características de seguridad que anuncian. 
+
+El uso de un servicio VPN conlleva el riesgo de que el proveedor no esté haciendo lo que está diciendo y registre todos los datos. El uso de un servicio VPN no garantiza el anonimato o la privacidad, pero es útil para evitar ciertas restricciones de red/ firewall o cuando se conecta a una posible red hostil (es decir, una red inalámbrica de aeropuerto público). 
+
+Un servicio VPN nunca debe usarse con la idea de que nos protegerá de las consecuencias de realizar actividades ilícitas. 
