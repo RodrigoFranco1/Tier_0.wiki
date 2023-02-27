@@ -33,7 +33,38 @@ Los principios de la enumeración son:
 3. Siempre hay formas de obtener más información. 
 4. Comprende el objetivo.
 
-## Enumeración de servicios FTP
+## Enumeración con Nmap. 
+
+![image](https://user-images.githubusercontent.com/115948997/221697486-1d28d29b-4d7e-4839-bc4d-250e573e8918.png)
+
+
+Network Mapper (Nmap) es una herramienta de análisis de redes de código abierto y auditoría de seguridad escrita en C, C++, Python y Lua. 
+
+Está diseñado para escanear redes e identificar qué hosts están disponibles en la red utilizando paquetes sin procesar, y servicios y aplicaciones, incluyendo el nombre y la versión, cuando sea posible. También puede identificar los sistemas operativos y las versiones de estos hosts. Además de otras características, Nmap también ofrece capacidades de escaneo que pueden determinar si los filtros de paquetes, firewalls o sistemas de detección de intrusiones (IDS) están configurados según sea necesario.
+
+La herramienta es una de las herramientas más utilizadas por los administradores de redes y especialistas en seguridad informática. Se utiliza para:
+
+* Auditoría de los aspectos de seguridad de las redes
+* Simular pruebas de penetración
+* Compruebe los ajustes y configuraciones de firewall e IDS
+* Tipos de conexiones posibles
+* Cartografía de redes
+* Análisis de respuesta
+* Identificar los puertos abiertos
+* Evaluación de la vulnerabilidad también.
+
+### Nmap Architecture
+Nmap ofrece muchos tipos diferentes de escaneos que se pueden utilizar para obtener varios resultados sobre nuestros objetivos. Básicamente, Nmap se puede dividir en las siguientes técnicas de escaneo:
+
+Descubrimiento del anfitrión
+Exploración de puertos
+Enumeración y detección de servicio
+Detección de SO
+Interacción con el servicio de destino (Nmap Scripting Engine)
+
+
+
+## Footprint de servicios FTP
 
 El protocolo de transferencia de archivos (FTP) es uno de los protocolos más antiguos de Internet. El FTP se ejecuta dentro de la capa de aplicación de la pila de protocolos TCP/IP. 
 Estos protocolos también funcionan con el apoyo de navegadores o clientes de correo electrónico para realizar sus servicios. 
