@@ -110,3 +110,29 @@ Un puerto puede ser pensado como una ventana o puerta en una casa (la casa es un
 
 Esto es similar en computación. Los puertos son puntos virtuales donde las conexiones de red comienzan y terminan. Se basan en software y son administrados por el sistema operativo host. Los puertos están asociados con un proceso o servicio específico y permiten a los equipos diferenciar entre diferentes tipos de tráfico (flujos de tráfico SSH a un puerto diferente que las solicitudes web para acceder a un sitio web, aunque las solicitudes de acceso se envíen a través de la misma conexión de red).
 
+A cada puerto se le asigna un número, y muchos están estandarizados en todos los dispositivos conectados a la red (aunque se puede configurar un servicio para ejecutarse en un puerto no estándar). Por ejemplo, los mensajes HTTP (tráfico del sitio web) suelen ir al puerto 80, mientras que los mensajes HTTPS van al puerto 443, a menos que se haya configurado de otro modo. 
+
+Nos encontraremos con aplicaciones que se ejecutan en puertos no estándar, pero normalmente los encontramos en los puertos establecidos. Los números de puerto nos permiten acceder a servicios o aplicaciones específicos que se ejecutan en los dispositivos de destino. En un nivel muy alto, los puertos ayudan a las computadoras a entender cómo manejar los diversos tipos de datos que reciben.
+
+Hay dos categorías de puertos, Protocolo de control de transmisión (TCP) y Protocolo de datagrama de usuario (UDP).
+
+* TCP está orientado a la conexión, lo que significa que debe establecerse una conexión entre un cliente y un servidor antes de enviar los datos. El servidor debe estar en un estado de escucha en espera de las solicitudes de conexión de los clientes.
+
+* UDP utiliza un modelo de comunicación sin conexión. No hay "apretón de manos" y por lo tanto introduce una cierta cantidad de falta de fiabilidad, ya que no hay garantía de entrega de datos. UDP es útil cuando la corrección/ comprobación de errores no es necesaria o es manejada por la propia aplicación; UDP es adecuado para aplicaciones que ejecutan tareas sensibles al tiempo, ya que soltar paquetes es más rápido que esperar paquetes retrasados debido a la retransmisión, como es el caso de TCP y puede afectar significativamente a un sistema en tiempo real.
+
+
+## Puertos y servicios comunes
+Hay 65.535 puertos TCP y 65.535 puertos UDP diferentes, cada uno denotado por un número. Algunos de los puertos TCP y UDP más conocidos se enumeran a continuación:
+
+*   Puerto(s)   /   Protocolo     
+
+*   20/21           (TCP)FTP      
+*   22              (TCP)  SSH    
+*   23              (TCP) Telnet  
+*   25              (TCP)  SMTP   
+*   80              (TCP)  HTTP  
+*   161         (TCP/UDP)  SNMP  
+*   389         (TCP/UDP)  LDAP   
+*   443   (TCP)  SSL/TLS (HTTPS)  
+*   445             (TCP)  SMB    
+*   3389            (TCP)  RDP    
