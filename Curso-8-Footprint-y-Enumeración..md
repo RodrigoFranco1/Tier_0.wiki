@@ -53,7 +53,7 @@ La herramienta es una de las herramientas más utilizadas por los administradore
 * Identificar los puertos abiertos
 * Evaluación de la vulnerabilidad también.
 
-### Nmap Architecture
+### Arquitectura de Nmap
 Nmap ofrece muchos tipos diferentes de escaneos que se pueden utilizar para obtener varios resultados sobre nuestros objetivos. Básicamente, Nmap se puede dividir en las siguientes técnicas de escaneo:
 
 Descubrimiento del anfitrión
@@ -62,7 +62,9 @@ Enumeración y detección de servicio
 Detección de SO
 Interacción con el servicio de destino (Nmap Scripting Engine)
 
+### Syntaxis General: 
 
+* **$> nmap <tipo de escaneo> <opciones> <objetivo>**
 
 ## Footprint de servicios FTP
 
