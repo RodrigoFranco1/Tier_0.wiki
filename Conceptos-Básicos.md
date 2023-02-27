@@ -94,13 +94,19 @@ La mayoría de los sistemas Linux usan un programa llamado Bash (Bourne Again Sh
 
 A menudo vamos a leer sobre o escuchar a otros hablando de "conseguir una shell" en un ataque. Esto significa que el host objetivo ha sido explotado, y hemos obtenido acceso a nivel de shell (normalmente bash o sh) y podemos ejecutar comandos interactivamente como si estuviéramos conectados al host. 
 
-Un shell se puede obtener mediante la explotación de una aplicación web o vulnerabilidad de red/ servicio o la obtención de credenciales y el inicio de sesión en el host de destino de forma remota. Hay tres tipos principales de conexiones de shell:
+* Un shell se puede obtener mediante la explotación de una aplicación web o vulnerabilidad de red/ servicio o la obtención de credenciales y el inicio de sesión en el host de destino de forma remota. Hay tres tipos principales de conexiones de shell:
 
+* Shell Inversa - Apertura un puerto en nuesto host atacante para que el objetivo haga la conexión a nosotros. 
+* Bind shell - "Escoge" un puerto específico en el host objetivo y espera una conexión desde nuestro cuadro de ataque.
 
+* Web Shell - Ejecuta comandos de sistema operativo através del navegador web, por lo general no es interactivo o semi-interactivo. También se puede utilizar para ejecutar comandos individuales (es decir, aprovechar una vulnerabilidad de carga de archivos y subir un script PHP para ejecutar un solo comando.
 
+Cada tipo de shell tiene su caso de uso, y de la misma manera hay muchas maneras de obtener un shell, el programa ayudante que utilizamos para obtener un shell se puede escribir en muchos idiomas (Python, Perl, Go, Bash, Java, awk, PHP, etc). 
 
+Estos pueden ser pequeños scripts o programas más grandes y complejos para facilitar una conexión desde el host objetivo de vuelta a nuestro sistema de ataque y obtener acceso "shell". El acceso al shell se discutirá en profundidad en una sección posterior.
 
+## ¿Qué es un puerto? 
+Un puerto puede ser pensado como una ventana o puerta en una casa (la casa es un sistema remoto), si una ventana o puerta se deja abierta o no se bloquea correctamente, a menudo podemos obtener acceso no autorizado a una casa. 
 
-
-
+Esto es similar en computación. Los puertos son puntos virtuales donde las conexiones de red comienzan y terminan. Se basan en software y son administrados por el sistema operativo host. Los puertos están asociados con un proceso o servicio específico y permiten a los equipos diferenciar entre diferentes tipos de tráfico (flujos de tráfico SSH a un puerto diferente que las solicitudes web para acceder a un sitio web, aunque las solicitudes de acceso se envíen a través de la misma conexión de red).
 
