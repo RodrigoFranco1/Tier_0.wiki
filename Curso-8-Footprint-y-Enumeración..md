@@ -110,9 +110,19 @@ Si usamos la misma técnica de escaneo en la lista predefinida, el comando se ve
 
 * -iL Realiza escaneos definidos contra objetivos en la lista 'hosts.lst' proporcionada.
 
-En este ejemplo, solo 3 de 7 hosts están activos. Recuerde, esto puede significar que los otros hosts ignoran las solicitudes de eco ICMP predeterminadas debido a sus configuraciones de firewall. Dado que Nmap no recibe una respuesta, marca esos hosts como inactivos.
+En este ejemplo, solo 3 de 7 hosts están activos. Recuerde, esto puede significar que los otros hosts ignoran las solicitudes de eco ICMP predeterminadas debido a sus configuraciones de firewall. Dado que Nmap no recibe una respuesta, marcando esos hosts como inactivos.
 
+### Escaneo de múltiples 
 
+También puede suceder que solo necesitemos escanear una pequeña parte de una red. Una alternativa al método que utilizamos la última vez es especificar varias direcciones IP.
+
+![image](https://user-images.githubusercontent.com/115948997/221909818-a509c1ec-6cce-42ec-ba1a-341742cae8bc.png)
+
+Si estas direcciones IP están una al lado de la otra, también podemos definir el rango en el octeto respectivo.
+
+![image](https://user-images.githubusercontent.com/115948997/221910273-195fd5d1-d2a0-411a-bde5-cbfe08355681.png)
+
+ 
 
 ## Footprint de servicios FTP
 
