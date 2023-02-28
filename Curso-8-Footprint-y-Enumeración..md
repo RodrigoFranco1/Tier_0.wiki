@@ -122,6 +122,7 @@ Si estas direcciones IP están una al lado de la otra, también podemos definir 
 
 ![image](https://user-images.githubusercontent.com/115948997/221910273-195fd5d1-d2a0-411a-bde5-cbfe08355681.png)
 
+
  
 
 ## Footprint de servicios FTP
@@ -142,7 +143,6 @@ FTP activo y pasivo: En la variante activa, el cliente establece la conexión de
 En el modo pasivo, el servidor anuncia un puerto a través del cual el cliente puede establecer el canal de datos. Dado que el cliente inicia la conexión en este método, el firewall no bloquea la transferencia (reverse shell).
 
 ![image](https://user-images.githubusercontent.com/115948997/221686021-78b9a1f2-8559-4871-9cc0-383217d32bcd.png)
-
 
 El FTP conoce diferentes comandos y códigos de estado. No todos estos comandos se implementan consistentemente en el servidor. Por ejemplo, el lado del cliente instruye al lado del servidor para cargar o descargar archivos, organizar directorios o eliminar archivos. El servidor responde en cada caso con un código de estado que indica si el comando se implementó correctamente. Una lista de posibles códigos de estado se puede encontrar aquí.
 
