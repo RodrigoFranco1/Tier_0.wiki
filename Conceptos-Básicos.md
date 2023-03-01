@@ -128,7 +128,7 @@ Hay 65.535 puertos TCP y 65.535 puertos UDP diferentes, cada uno denotado por un
 
 *   20/21           (TCP)   FTP (File Transference Protocol / Protocolo de Transferencia de archivos)
 *   22              (TCP)   SSH    (Secure Shell/ Shell Segura)
-*   23              (TCP)   Telnet  ()
+*   23              (TCP)   Telnet  (Telnet Protocol)
 *   25              (TCP)   SMTP   (Simple Mail Transference Protocol / Protocolo de transferencia simple de correo)
 *   80              (TCP)   HTTP  (Hypertext Transfer Protoco / Protocolo de transferencia de hipertexto)
 *   161         (TCP/UDP)   SNMP  (Simple Network Management Protocol / Protocolo simple de administración de red)
