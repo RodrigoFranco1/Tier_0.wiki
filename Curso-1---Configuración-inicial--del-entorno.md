@@ -50,7 +50,7 @@ ________________________________________________________________________________
 La linea anterior se encarga de ejecutar 4 comandos, uno después de otro, donde "apt update -y" buscará todos los paquetes que tienen actualizaciones pendientes, "apt full-upgrade -y" instalará todas las actualizaciones pendientes, "apt autoremove -y" eliminará los paquetes obsoletos o corruptos. 
 Con esto tendremos listo el sistema de Kali linux para pleno uso. 
 
-## **Capitulo 4 - Sobre el entorno Windows.**
+## **Sobre el entorno Windows.**
 
 Las computadoras Windows desempeñan un papel esencial como bancos de pruebas y víctimas de aspirantes a probadores de penetración como nosotros. Sin embargo, también puede ser una gran plataforma de pruebas de penetración. Hay algunas ventajas de usar Windows como nuestro controlador diario. Se mezclará en la mayoría de los entornos empresariales para que parezcamos física y virtualmente menos sospechosos. Es más fácil navegar y comunicarse con otros hosts en un dominio de Active Directory si usamos Windows versus Linux y algunas herramientas de Python.
 
