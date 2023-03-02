@@ -35,6 +35,17 @@ El proceso de Pentesting se divide en varias fases, existen múltiples recursos 
 
 ![image](https://user-images.githubusercontent.com/115948997/222349338-b3191aee-3699-4af3-944f-ec88b6126d03.png)
 
+### Resumen de fases de un pentest
+
+
+1. Acciones Previas  - 	 El primer paso es crear todos los documentos necesarios en la fase previa a la evaluación, discutir los objetivos de la evaluación y aclarar cualquier pregunta.
+2. Recopilación de información - Una vez finalizadas las actividades de pre-engagement, investigamos el sitio web existente de la compañía que hemos sido asignados para evaluar. Identificamos las tecnologías en uso y aprendemos cómo funciona la aplicación web.
+3. Análisis de vulnerabilidades	- Con esta información, podemos buscar vulnerabilidades conocidas e investigar características cuestionables que puedan permitir acciones no deseadas.
+4. Explotación - Una vez que hemos encontrado vulnerabilidades potenciales, preparamos nuestro código de explotación, herramientas y entorno y probamos el servidor web para estas vulnerabilidades potenciales.
+5. Post-Exploitation - Una vez que hemos explotado con éxito el objetivo, nos metemos en la recopilación de información y examinamos el servidor web desde el interior. Si encontramos información sensible durante esta etapa, intentamos escalar nuestros privilegios (dependiendo del sistema y las configuraciones).
+6. Movimiento lateral - Si otros servidores y hosts de la red interna están en el alcance, intentamos movernos a través de la red y acceder a otros hosts y servidores utilizando la información que hemos recopilado.
+7. Prueba de concepto -	 Creamos una prueba de concepto que demuestra que estas vulnerabilidades existen y potencialmente incluso automatizar los pasos individuales que desencadenan estas vulnerabilidades.
+8. Por último, la documentación - Se completa y se presenta a nuestro cliente como un informe formal entregable. Después, podemos celebrar una reunión informativa para aclarar cualquier cosa sobre nuestras pruebas o resultados y proporcionar el apoyo necesario al personal encargado de remediar nuestros hallazgos.
 
 ### Las modalidades de un pentest
 Existen varias modalidades de Pentesting, el usar una determinada metodología dependerá de los requerimientos y especificaciones del cliente, entre ellas destacan:
@@ -60,6 +71,17 @@ Esta es otra área de pruebas de penetración en la que debemos ser versátiles 
 Cada entorno es diferente, y nunca sabemos lo que encontraremos una vez que comencemos a enumerar la red y descubrir problemas. Tenemos que compilar/ instalar herramientas o descargar scripts específicos a nuestra máquina virtual de ataque durante casi todas las evaluaciones que realizamos. 
 Tener nuestras herramientas configuradas de la mejor manera posible asegurará que no perdamos tiempo en los primeros días de la evaluación, sino que solo tengamos que hacer cambios en nuestras máquinas virtuales de evaluación para escenarios específicos que encontremos durante la evaluación.
 
+### Medidas de precaución durante las pruebas de penetración
+
+Hemos preparado una lista de precauciones que recomendamos seguir durante cada prueba de penetración para evitar violar la mayoría de las leyes. Además, también debemos ser conscientes de que algunos países tienen regulaciones adicionales que se aplican a casos específicos, y debemos informarnos o preguntar a nuestro abogado.
+
+Medidas Cautelares
+* Obtener el consentimiento escrito del propietario o representante autorizado de la computadora o red que se está probando
+* Realizar las pruebas dentro del ámbito del consentimiento obtenido únicamente y respetar las limitaciones especificadas
+* Tomar medidas para evitar causar daños a los sistemas o redes que se están probando
+* No acceder, utilizar o divulgar datos personales o cualquier otra información obtenida durante la prueba sin permiso
+* No interceptar comunicaciones electrónicas sin el consentimiento de una de las partes en la comunicación
+* No realizar pruebas en sistemas o redes que estén cubiertos por la Ley de Portabilidad y Responsabilidad de Seguros de Salud (HIPAA) sin la debida autorización
 
 
 ## **Capitulo 2 - Sobre el entorno Linux.**
