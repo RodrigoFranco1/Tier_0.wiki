@@ -125,7 +125,20 @@ Medidas Cautelares
 * No interceptar comunicaciones electrónicas sin el consentimiento de una de las partes en la comunicación
 * No realizar pruebas en sistemas o redes que estén cubiertos por la Ley de Portabilidad y Responsabilidad de Seguros de Salud (HIPAA) sin la debida autorización
 
+### Regulaciones Comúnes. 
 
+Las empresas deben cumplir con las normas de seguridad de datos dependiendo del tipo de datos involucrados. Estos incluyen, pero no se limitan a:
+
+(NIST) - Instituto Nacional de Normas y Tecnología 	
+(CIS Controls) - Centro de Controles de Seguridad de Internet
+(ISO) - Organización Internacional de Normalización 	
+(PCI-DSS) - El estándar de seguridad de datos de la industria de tarjetas de pago
+(RGPD) - Reglamento General de Protección de Datos 	
+(COBIT) - Objetivos de Control para la Información y Tecnologías Relacionadas
+(FedRAMP) - El Programa Federal de Gestión de Riesgos y Autorizaciones 	
+(ITAR) - Reglamento de tráfico internacional de armas
+(AICPA) - Instituto Americano de Contadores Públicos 	
+(Estándares CIP de NERC) - Estándares de protección de infraestructura crítica de NERC
 
 
 ## **Capitulo 3 - Sobre el entorno Linux.**
