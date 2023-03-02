@@ -139,3 +139,24 @@ Las empresas deben cumplir con las normas de seguridad de datos dependiendo del 
 * (ITAR) - Reglamento de tráfico internacional de armas
 * (AICPA) - Instituto Americano de Contadores Públicos 	
 * (Estándares CIP de NERC) - Estándares de protección de infraestructura crítica de NERC
+
+### Sobre los reportes y entregables del cliente 
+
+Antes de completar la evaluación y desconectar de la red interna del cliente o enviar correos electrónicos de notificación "stop" para señalar el final de las pruebas (lo que significa que no habrá más interacción con los hosts del cliente), debemos asegurarnos de tener la documentación adecuada para todos los hallazgos que planeamos incluir en nuestro informe. 
+
+Esto incluye la salida de comandos, capturas de pantalla, una lista de hosts afectados y cualquier otra cosa específica para el entorno o la búsqueda del cliente. También debemos asegurarnos de haber recuperado toda la salida de escaneo y registro si el cliente alojó una VM en su infraestructura para una prueba de penetración interna y cualquier otro dato que pueda incluirse como parte del informe o como documentación complementaria. No debemos conservar ninguna Información Personal Identificable (PII), información potencialmente incriminatoria u otros datos confidenciales que hayamos encontrado durante las pruebas.
+
+Ya deberíamos tener una lista detallada de los hallazgos que incluiremos en el informe y todos los detalles necesarios para adaptar los hallazgos al entorno del cliente. Nuestro informe entregable (que se cubre en detalle en el módulo de Documentación e Informes) debe consistir en lo siguiente:
+
+
+* Una cadena de ataque (en caso de compromiso interno total o externo al acceso interno) detallando las medidas adoptadas para lograr el compromiso
+
+* Un resumen ejecutivo fuerte que una audiencia no técnica puede entender
+
+* Hallazgos detallados específicos para el entorno del cliente que incluyen una calificación de riesgo, detección de impacto, recomendaciones de remediación y referencias externas de alta calidad relacionadas con el tema
+
+* Pasos adecuados para reproducir cada hallazgo para que el equipo responsable de la remediación pueda entender y probar el problema mientras pone las correcciones en su lugar
+
+* Recomendaciones a corto, medio y largo plazo específicas para el medio ambiente
+
+* Apéndices que incluyen información como el alcance del objetivo, datos OSINT (si son relevantes para el compromiso), análisis de descifrado de contraseñas (si es relevante), puertos descubiertos/ servicios, hosts comprometidos, cuentas comprometidas, archivos transferidos al clientesistemas de propiedad, cualquier creación de cuenta/ modificaciones del sistema, un análisis de seguridad de Active Directory (si es pertinente), datos de exploración relevantes/ documentación complementaria, y cualquier otra información necesaria para explicar un hallazgo o recomendación específica
