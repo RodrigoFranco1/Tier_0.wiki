@@ -33,6 +33,9 @@ El proceso de Pentesting se divide en varias fases, existen múltiples recursos 
 * Reporte y recomendaciones: se documentan las vulnerabilidades identificadas y se entregan recomendaciones para solucionarlas y mejorar la seguridad del sistema.
 * Verificación de la corrección: se realiza una verificación para comprobar si las recomendaciones entregadas han sido implementadas correctamente y si las vulnerabilidades identificadas han sido solucionadas.
 
+![image](https://user-images.githubusercontent.com/115948997/222349338-b3191aee-3699-4af3-944f-ec88b6126d03.png)
+
+
 ### Las modalidades de un pentest
 Existen varias modalidades de Pentesting, el usar una determinada metodología dependerá de los requerimientos y especificaciones del cliente, entre ellas destacan:
 
@@ -224,4 +227,4 @@ Para excluir estos archivos, ejecutaremos un comando de PowerShell:
 
 ![image](https://user-images.githubusercontent.com/115948997/221132549-147b6c78-88aa-4bb2-b338-ce4a0072ed9c.png)
 
-Repita los mismos pasos para cada carpeta que desee excluir.
+Repita los mismos pasos para cada carpeta que desee excluir. 
