@@ -28,9 +28,9 @@ En este curso, desarrollaremos las habilidades necesarias y pondremos a prueba n
 
 Todo el proceso de pre-engagement consiste en tres componentes esenciales:
 
-*     Cuestionario de alcance
-*     Reunión previa al acuerdo
-*     Reunión inicial o kickoff 
+*  Cuestionario de alcance
+*  Reunión previa al acuerdo
+*  Reunión inicial o kickoff 
 
 Es vital determinar desde el principio del proceso quién tiene la autoridad signataria del contrato, los documentos de las Reglas de Compromiso y quién será el punto de contacto primario y secundario, el apoyo técnico y el contacto para escalar cualquier problema.
 
