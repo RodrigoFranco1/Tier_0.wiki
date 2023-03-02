@@ -1,6 +1,6 @@
-# Curso 2 - Primeros Pasos. 
+# Primeros Pasos. 
 
-## **Capitulo 1 - Introducción.**
+## **Introducción.**
 
 ### **Sobre el hacking**
 
@@ -22,7 +22,7 @@ Por otro lado, el Pentesting (Pruebas de Penetración o Pruebas de Intrusión) e
 
 En este curso, desarrollaremos las habilidades necesarias y pondremos a prueba nuestros conocimientos para pondremos en el papel de un pentester, realizando pruebas controladas y sistemáticas de ataques para identificar vulnerabilidades y debilidades en la seguridad. Aprenderemos técnicas básicas e intermedias de explotación, exploraremos herramientas y tecnologías utilizadas en el pentesting, y conoceremos las mejores prácticas para llevar a cabo una evaluación de seguridad completa y efectiva.
 
-## **Capitulo 2 - El proceso del Pentesting.**
+## **El proceso del Pentesting.**
 
 ### **Requerimientos para ejecutar un pentest** 
 
