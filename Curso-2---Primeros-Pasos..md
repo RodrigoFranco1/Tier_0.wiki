@@ -16,13 +16,33 @@ Esta sed por el conocimiento y la visión para beneficiarse de los productos que
 
 ![rail](https://user-images.githubusercontent.com/115948997/220802984-dc72445b-27a8-401c-bbb7-3e898e7d49b7.jpg)
 
-
-
 ### **Sobre el Pentesting**
 
 Por otro lado, el Pentesting (Pruebas de Penetración o Pruebas de Intrusión) es un proceso de evaluación de la seguridad informática, que consiste en realizar pruebas controladas contra los sistemas, con el fin de identificar vulnerabilidades y debilidades en la seguridad y de esta manera mejorar la protección de los sistemas informáticos de una organización.
 
 En este curso, desarrollaremos las habilidades necesarias y pondremos a prueba nuestros conocimientos para pondremos en el papel de un pentester, realizando pruebas controladas y sistemáticas de ataques para identificar vulnerabilidades y debilidades en la seguridad. Aprenderemos técnicas básicas e intermedias de explotación, exploraremos herramientas y tecnologías utilizadas en el pentesting, y conoceremos las mejores prácticas para llevar a cabo una evaluación de seguridad completa y efectiva.
+
+## **Capitulo 2 - El proceso del Pentesting.**
+
+### **Requerimientos para ejecutar un pentest** 
+
+Todo el proceso de pre-engagement consiste en tres componentes esenciales:
+
+*     Cuestionario de alcance
+*     Reunión previa al acuerdo
+*     Reunión inicial o kickoff 
+
+Es vital determinar desde el principio del proceso quién tiene la autoridad signataria del contrato, los documentos de las Reglas de Compromiso y quién será el punto de contacto primario y secundario, el apoyo técnico y el contacto para escalar cualquier problema.
+
+Esta etapa también requiere la preparación de varios documentos antes de que se pueda realizar una prueba de penetración que debe ser firmada por nuestro cliente y nosotros para que la declaración de consentimiento también pueda presentarse en forma escrita si es necesario. De lo contrario, la prueba de penetración podría violar la Ley de Uso Indebido de Computadoras. Estos documentos incluyen, pero no se limitan a:
+
+1. Acuerdo de no divulgación (NDA)  
+2. Cuestionario de alcance
+3. Documento de alcance 
+4. Propuesta de auditoría (contrato/ámbito de trabajo (SoW))  
+5. Normas del ejercicio (ROE)   
+6. Acuerdo de contratistas o terceras partes (evaluaciones físicas)   
+7. Informes (técnicos, ejecutivos).
 
 ### **Las fases de un pentest**
 El proceso de Pentesting se divide en varias fases, existen múltiples recursos y metodologías con sus propios esquemas de trabajo pero para fines de esta documentación nosotros utilizaremos el estandard PTES ([The Penetration Testing Execution Standard](http://www.pentest-standard.org/index.php/Main_Page)), el cual menciona las siguientes etapas:
@@ -33,10 +53,32 @@ El proceso de Pentesting se divide en varias fases, existen múltiples recursos 
 * Reporte y recomendaciones: se documentan las vulnerabilidades identificadas y se entregan recomendaciones para solucionarlas y mejorar la seguridad del sistema.
 * Verificación de la corrección: se realiza una verificación para comprobar si las recomendaciones entregadas han sido implementadas correctamente y si las vulnerabilidades identificadas han sido solucionadas.
 
+![image](https://user-images.githubusercontent.com/115948997/222359328-81f37c19-cc87-4d55-b455-0290e8806d59.png)
+
+1. Recopilación de información
+La recopilación de información describe cómo obtenemos información sobre los componentes necesarios de varias maneras. Buscamos información sobre la empresa objetivo y el software y el hardware en uso para encontrar posibles brechas de seguridad que podamos aprovechar para afianzarnos.
+
+2. Analisis de Vulnerabilidades
+Una vez que llegamos a la etapa de Evaluación de Vulnerabilidades, analizamos los resultados de nuestra etapa de Recopilación de Información, buscando vulnerabilidades conocidas en los sistemas, aplicaciones y varias versiones de cada uno para descubrir posibles vectores de ataque. La evaluación de la vulnerabilidad es la evaluación de posibles vulnerabilidades, tanto manualmente como por medios automatizados. Esto se utiliza para determinar el nivel de amenaza y la susceptibilidad de la infraestructura de red de una empresa a los ataques cibernéticos.
+
+3. Explotación
+En la etapa de explotación, utilizamos los resultados para probar nuestros ataques contra los vectores potenciales y ejecutarlos contra los sistemas objetivo para obtener acceso inicial a esos sistemas.
+
+4. Post-Exploitación
+En esta etapa de la prueba de penetración, ya tenemos acceso a la máquina explotada y nos aseguramos de que todavía tenemos acceso a ella, incluso si se realizan modificaciones y cambios. Durante esta fase, podemos intentar escalar nuestros privilegios para obtener los derechos más altos posibles y buscar datos sensibles como credenciales u otros datos que el cliente se preocupa de proteger (saqueo). A veces realizamos post-explotación para demostrar a un cliente el impacto de nuestro acceso. Otras veces realizamos post-explotación como insumo al proceso de movimiento lateral descrito a continuación.
+
+5. Movimiento Lateral
+Movimiento lateral describe el movimiento dentro de la red interna de nuestra empresa objetivo para acceder a hosts adicionales en el mismo nivel de privilegios o un nivel superior. A menudo es un proceso iterativo combinado con actividades posteriores a la explotación hasta que alcanzamos nuestro objetivo. Por ejemplo, ganamos un punto de apoyo en un servidor web, escalamos privilegios y encontramos una contraseña en el registro. Realizamos una enumeración adicional y vemos que esta contraseña funciona para acceder a un servidor de base de datos como usuario administrador local. Desde aquí, podemos saquear datos sensibles de la base de datos y encontrar otras credenciales para ampliar nuestro acceso a la red. En esta etapa, utilizaremos típicamente muchas técnicas basadas en la información encontrada en el anfitrión o servidor explotado.
+
+6. Prueba de concepto
+En esta etapa, documentamos, paso a paso, los pasos que tomamos para lograr un compromiso de red o algún nivel de acceso. Nuestro objetivo es pintar un cuadro de cómo fuimos capaces de encadenar múltiples debilidades para alcanzar nuestro objetivo para que puedan ver un cuadro claro de cómo cada vulnerabilidad encaja y ayudar a priorizar sus esfuerzos de remediación. Si no documentamos bien nuestros pasos, es difícil para el cliente entender lo que pudimos hacer y, por lo tanto, hace que sus esfuerzos de remediación sean más difíciles. Si fuera posible, podríamos crear uno o más scripts para automatizar los pasos que tomamos para ayudar a nuestro cliente a reproducir nuestros hallazgos. Cubrimos esto en profundidad en el módulo de Documentación e Informes.
+
+7. Post-Engagement
+Durante el post-engagement, se prepara documentación detallada tanto para administradores como para la administración de la empresa cliente para entender la gravedad de las vulnerabilidades encontradas. En esta etapa, también limpiamos todos los rastros de nuestras acciones en todos los hosts y servidores. Durante esta etapa, creamos los entregables para nuestro cliente, llevamos a cabo una reunión informativa y, a veces, entregamos una presentación ejecutiva a los ejecutivos de la compañía objetivo o a su junta directiva. Por último, archivaremos nuestros datos de prueba según nuestras obligaciones contractuales y la política de la empresa. Por lo general, conservaremos estos datos durante un período determinado o hasta que realicemos una evaluación posterior a la remediación (nueva prueba) para probar las correcciones del cliente.
+
 ![image](https://user-images.githubusercontent.com/115948997/222349338-b3191aee-3699-4af3-944f-ec88b6126d03.png)
 
 ### Resumen de fases de un pentest
-
 
 1. Acciones Previas  - 	 El primer paso es crear todos los documentos necesarios en la fase previa a la evaluación, discutir los objetivos de la evaluación y aclarar cualquier pregunta.
 2. Recopilación de información - Una vez finalizadas las actividades de pre-engagement, investigamos el sitio web existente de la compañía que hemos sido asignados para evaluar. Identificamos las tecnologías en uso y aprendemos cómo funciona la aplicación web.
@@ -84,7 +126,9 @@ Medidas Cautelares
 * No realizar pruebas en sistemas o redes que estén cubiertos por la Ley de Portabilidad y Responsabilidad de Seguros de Salud (HIPAA) sin la debida autorización
 
 
-## **Capitulo 2 - Sobre el entorno Linux.**
+
+
+## **Capitulo 3 - Sobre el entorno Linux.**
 Linux es el sistema operativo más utilizado para hacking o pruebas de intrusión. Por lo tanto, debemos estar muy familiarizados con él. Si tenemos que preparar un sistema operativo, lo mejor es desarrollar un cierto estándar para que siempre nos lleve a la misma configuración a la que estamos acostumbrados.
 Supongamos que se nos pide realizar una prueba de penetración para probar la seguridad interna y externa de la red, si no hemos preparado un sistema de antemano, deberíamos hacerlo ahora a más tardar. De lo contrario, perderemos un tiempo valioso durante la prueba de penetración que podríamos haber utilizado para probar los diferentes componentes. 
 
@@ -135,7 +179,7 @@ ________________________________________________________________________________
 La linea anterior se encarga de ejecutar 4 comandos, uno después de otro, donde "apt update -y" buscará todos los paquetes que tienen actualizaciones pendientes, "apt full-upgrade -y" instalará todas las actualizaciones pendientes, "apt autoremove -y" eliminará los paquetes obsoletos o corruptos. 
 Con esto tendremos listo el sistema de Kali linux para pleno uso. 
 
-## **Capitulo 3 - Sobre el entorno Windows.**
+## **Capitulo 4 - Sobre el entorno Windows.**
 
 Las computadoras Windows desempeñan un papel esencial como bancos de pruebas y víctimas de aspirantes a probadores de penetración como nosotros. Sin embargo, también puede ser una gran plataforma de pruebas de penetración. Hay algunas ventajas de usar Windows como nuestro controlador diario. Se mezclará en la mayoría de los entornos empresariales para que parezcamos física y virtualmente menos sospechosos. Es más fácil navegar y comunicarse con otros hosts en un dominio de Active Directory si usamos Windows versus Linux y algunas herramientas de Python.
 
