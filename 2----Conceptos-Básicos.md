@@ -136,3 +136,23 @@ Hay 65.535 puertos TCP y 65.535 puertos UDP diferentes, cada uno denotado por un
 *   443         (TCP)       SSL/TLS (HTTPS)  (Hypertext Transfer Protocol Secure /Protocolo seguro de transferencia de hipertexto)
 *   445             (TCP)   SMB    (Server Message Block / Protocolo del Bloque de mensajes del servidor)
 *   3389            (TCP)   RDP    (Remote Desktop Protocol / Protocolo de escritorio remoto)
+
+## ¿Qué es un Servidor Web?
+
+Un servidor web es una aplicación que se ejecuta en un servidor en segundo plano, que maneja todo el tráfico HTTP desde el navegador del lado del cliente, lo enruta a las páginas de destino de las solicitudes y, finalmente, responde al navegador del lado del cliente. Los servidores web generalmente se ejecutan en los puertos TCP 80 o 443, y son responsables de conectar a los usuarios finales a varias partes de la aplicación web, además de manejar sus diversas respuestas: 
+
+Como las aplicaciones web tienden a estar abiertas para la interacción pública y frente a Internet, pueden conducir a que el servidor de back-end se vea comprometido si sufren de alguna vulnerabilidad. Las aplicaciones web pueden proporcionar una gran superficie de ataque, convirtiéndolas en un objetivo de alto valor para los atacantes y pentésteres.
+
+## Estandares populares para la clasificación de vulnerabilidades.
+
+### OWASP
+
+Muchos tipos de vulnerabilidades pueden afectar a las aplicaciones web. A menudo escucharemos o veremos referencias al OWASP Top 10. 
+
+Esta es una lista estandarizada de las 10 principales vulnerabilidades de aplicaciones web (solo aplicaciones web) mantenidas por el Open Web Application Security Project (OWASP). Esta lista se considera la parte superior 10 vulnerabilidades más peligrosas y no es una lista exhaustiva de todas las posibles vulnerabilidades de aplicaciones web. Las metodologías de evaluación de la seguridad de las aplicaciones web a menudo se basan en el top 10 de la OWASP como punto de partida para las principales categorías de defectos que un evaluador debe verificar. La lista actual de OWASP Top 10 es:
+
+### CVE 
+
+El Common Vulnerabilities and Exposures (CVE, Vulnerabilidades y exposiciones comunes), es una lista de información registrada sobre vulnerabilidades conocidas, en la que cada referencia tiene un número de identificación CVE-ID, descripción de la vulnerabilidad, que versiones del software están afectadas, posible solución al fallo (si existe) o como configurar para mitigar la vulnerabilidad y referencias a publicaciones o entradas de foros o blog donde se ha hecho pública la vulnerabilidad o se demuestra su explotación.
+
+Además suele también mostrarse un enlace directo a la información de la base de datos de vulnerabilidades del (NIST) en la que pueden conseguirse más detalles de la vulnerabilidad y su valoración. 
