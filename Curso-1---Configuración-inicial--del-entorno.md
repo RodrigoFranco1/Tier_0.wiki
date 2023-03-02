@@ -1,5 +1,5 @@
 
-## **Capitulo 3 - Sobre el entorno Linux.**
+## **Sobre el entorno Linux.**
 Linux es el sistema operativo más utilizado para hacking o pruebas de intrusión. Por lo tanto, debemos estar muy familiarizados con él. Si tenemos que preparar un sistema operativo, lo mejor es desarrollar un cierto estándar para que siempre nos lleve a la misma configuración a la que estamos acostumbrados.
 Supongamos que se nos pide realizar una prueba de penetración para probar la seguridad interna y externa de la red, si no hemos preparado un sistema de antemano, deberíamos hacerlo ahora a más tardar. De lo contrario, perderemos un tiempo valioso durante la prueba de penetración que podríamos haber utilizado para probar los diferentes componentes. 
 
