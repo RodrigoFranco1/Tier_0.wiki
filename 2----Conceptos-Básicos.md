@@ -149,7 +149,7 @@ Como las aplicaciones web tienden a estar abiertas para la interacción pública
 
 Muchos tipos de vulnerabilidades pueden afectar a las aplicaciones web. A menudo escucharemos o veremos referencias al OWASP Top 10. 
 
-Esta es una lista estandarizada de las 10 principales vulnerabilidades de aplicaciones web (solo aplicaciones web) mantenidas por el Open Web Application Security Project (OWASP). Esta lista se considera la parte superior 10 vulnerabilidades más peligrosas y no es una lista exhaustiva de todas las posibles vulnerabilidades de aplicaciones web. Las metodologías de evaluación de la seguridad de las aplicaciones web a menudo se basan en el top 10 de la OWASP como punto de partida para las principales categorías de defectos que un evaluador debe verificar. La lista actual de OWASP Top 10 es:
+Esta es una lista estandarizada de las 10 principales vulnerabilidades de aplicaciones web (solo aplicaciones web) mantenidas por el Open Web Application Security Project (OWASP). Esta lista se considera la parte superior 10 vulnerabilidades más peligrosas y no es una lista exhaustiva de todas las posibles vulnerabilidades de aplicaciones web. Las metodologías de evaluación de la seguridad de las aplicaciones web a menudo se basan en el top 10 de la OWASP como punto de partida para las principales categorías de defectos que un evaluador debe verificar. La lista actual de OWASP Top 10 se puede consultar en el siguiente [Link](https://owasp.org/Top10/es/)
 
 ### CVE 
 
