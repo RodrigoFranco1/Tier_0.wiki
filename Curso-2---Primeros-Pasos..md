@@ -129,16 +129,16 @@ Medidas Cautelares
 
 Las empresas deben cumplir con las normas de seguridad de datos dependiendo del tipo de datos involucrados. Estos incluyen, pero no se limitan a:
 
-(NIST) - Instituto Nacional de Normas y Tecnología 	
-(CIS Controls) - Centro de Controles de Seguridad de Internet
-(ISO) - Organización Internacional de Normalización 	
-(PCI-DSS) - El estándar de seguridad de datos de la industria de tarjetas de pago
-(RGPD) - Reglamento General de Protección de Datos 	
-(COBIT) - Objetivos de Control para la Información y Tecnologías Relacionadas
-(FedRAMP) - El Programa Federal de Gestión de Riesgos y Autorizaciones 	
-(ITAR) - Reglamento de tráfico internacional de armas
-(AICPA) - Instituto Americano de Contadores Públicos 	
-(Estándares CIP de NERC) - Estándares de protección de infraestructura crítica de NERC
+* (NIST) - Instituto Nacional de Normas y Tecnología 	
+* (CIS Controls) - Centro de Controles de Seguridad de Internet
+* (ISO) - Organización Internacional de Normalización 	
+* (PCI-DSS) - El estándar de seguridad de datos de la industria de tarjetas de pago
+* (RGPD) - Reglamento General de Protección de Datos 	
+* (COBIT) - Objetivos de Control para la Información y Tecnologías Relacionadas
+* (FedRAMP) - El Programa Federal de Gestión de Riesgos y Autorizaciones 	
+* (ITAR) - Reglamento de tráfico internacional de armas
+* (AICPA) - Instituto Americano de Contadores Públicos 	
+* (Estándares CIP de NERC) - Estándares de protección de infraestructura crítica de NERC
 
 
 ## **Capitulo 3 - Sobre el entorno Linux.**
