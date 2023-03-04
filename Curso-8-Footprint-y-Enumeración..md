@@ -121,10 +121,7 @@ También puede suceder que solo necesitemos escanear una pequeña parte de una r
 Si estas direcciones IP están una al lado de la otra, también podemos definir el rango en el octeto respectivo.
 
 ![image](https://user-images.githubusercontent.com/115948997/221910273-195fd5d1-d2a0-411a-bde5-cbfe08355681.png)
-
-
  
-
 ## Footprint de servicios FTP
 
 El protocolo de transferencia de archivos (FTP) es uno de los protocolos más antiguos de Internet. El FTP se ejecuta dentro de la capa de aplicación de la pila de protocolos TCP/IP. 
@@ -149,15 +146,6 @@ El FTP conoce diferentes comandos y códigos de estado. No todos estos comandos 
 Normalmente, necesitamos credenciales para usar FTP en un servidor. También necesitamos saber que FTP es un protocolo de texto claro que a veces puede ser "espiado" si las condiciones en la red son correctas.
 
 Sin embargo, también existe la posibilidad de que un servidor ofrezca FTP anónimo, donde el operador del servidor permite a cualquier usuario cargar o descargar archivos a través de FTP sin usar credenciales. Dado que hay riesgos de seguridad asociados con un servidor FTP público, las opciones para los usuarios suelen ser limitadas en los perfiles anónimos.
-
-### Comandos para trabajar con FTP
-
-* connect - Establece el host remoto, y opcionalmente el puerto, para las transferencias de archivos.
-* get - Transfiere un archivo o conjunto de archivos desde el host remoto al host local.
-* put - Transfiere un archivo o conjunto de archivos desde el host local al host remoto.
-* quit o exit - Sale de ftp.
-* status -  Muestra el estado actual de ftp, incluyendo el modo de transferencia actual (ascii o binario), estado de conexión y así sucesivamente.
-* verbose - Activa o desactiva el modo detallado, que muestra información adicional durante la transferencia de archivos.
 
 ### Configuraciones peligrosas en un servidor FTP. 
 
@@ -185,3 +173,47 @@ Una de las configuraciones más comunes de los servidores FTP es permitir el acc
 
 **Incluso si no podemos descargarlos, a veces solo listar el contenido es suficiente para generar más ideas y anotar información que nos ayudará en otro enfoque.**
 
+### Comandos para trabajar con FTP
+
+* connect - Establece el host remoto, y opcionalmente el puerto, para las transferencias de archivos.
+* get - Transfiere un archivo o conjunto de archivos desde el host remoto al host local.
+* put - Transfiere un archivo o conjunto de archivos desde el host local al host remoto.
+* quit o exit - Sale de ftp.
+* status -  Muestra el estado actual de ftp, incluyendo el modo de transferencia actual (ascii o binario), estado de conexión y así sucesivamente.
+* verbose - Activa o desactiva el modo detallado, que muestra información adicional durante la transferencia de archivos.
+
+### Enumeración FTP - Login anónimo y enumeración del contenido. 
+
+* **$> ftp 10.129.14.136**
+
+![image](https://user-images.githubusercontent.com/115948997/222853532-34177d5c-6ad1-4ee4-aba5-936757d11505.png)
+
+Sin embargo, para obtener la primera visión general de la configuración del servidor, podemos usar el siguiente comando:
+
+* **ftp> status** 
+
+![image](https://user-images.githubusercontent.com/115948997/222859959-512746cd-eb08-460d-9b6d-817196d763ac.png)
+
+Enlistar los archivos de forma recursiva también es un excelente método para explotar la mayor cantidad de directorios y archivos disponibles y lo podemos hacer con el siguiente comando: 
+
+* **ftp> ls -R**
+
+![image](https://user-images.githubusercontent.com/115948997/222860522-844f5325-ffc0-4f36-9ad5-f75d9812924f.png)
+
+### Enumeración FTP - Carga y Descarga de contenido. 
+
+Descargar archivos desde un servidor FTP es una de las características principales, así como subir archivos creados por nosotros. Esto nos permite, por ejemplo, usar vulnerabilidades LFI para hacer que el host ejecute comandos del sistema. 
+
+Aparte de los archivos, podemos ver, descargar e inspeccionar, esto es importante por que los ataques también son posibles con los registros FTP, lo que lleva a la ejecución remota de comandos (RCE). Esto se aplica a todos los servicios que podemos detectar durante nuestra fase de enumeración.
+
+Para descargar un archivo en particular podemos ejecutar el siguiente comando: 
+
+* **ftp> get nombre-archivo.txt**
+
+![image](https://user-images.githubusercontent.com/115948997/222861025-30b4a4c7-b609-4c6b-80a2-354dcb1f5a58.png)
+
+Para descargar TODOS los archivos disponibles de un servidor ftp nos servimos de la utilidad wget dando como resultado el siguiente comando: 
+
+* **wget -m --no-passive ftp://[usuario]:[password]@[ip/server]**
+
+![image](https://user-images.githubusercontent.com/115948997/222861785-cf41f921-e989-4b1b-8c19-7c027799461e.png)
