@@ -217,3 +217,4 @@ Para descargar TODOS los archivos disponibles de un servidor ftp nos servimos de
 * **wget -m --no-passive ftp://[usuario]:[password]@[ip/server]**
 
 ![image](https://user-images.githubusercontent.com/115948997/222861785-cf41f921-e989-4b1b-8c19-7c027799461e.png)
+
