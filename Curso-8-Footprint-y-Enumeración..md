@@ -223,3 +223,6 @@ Así como podemos descargar archivos en el servicio, también podemos cargar un 
 * **ftp> put archivo.txt** 
 
 ![image](https://user-images.githubusercontent.com/115948997/223201523-eaa35230-5418-4183-922b-94492233d21a.png)
+
+## Footprint de servicios SMB
+
