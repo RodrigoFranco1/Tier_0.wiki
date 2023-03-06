@@ -33,10 +33,9 @@ Los principios de la enumeración son:
 3. Siempre hay formas de obtener más información. 
 4. Comprende el objetivo.
 
-## Enumeración con Nmap. 
+# Enumeración con Nmap. 
 
 ![image](https://user-images.githubusercontent.com/115948997/221697486-1d28d29b-4d7e-4839-bc4d-250e573e8918.png)
-
 
 Network Mapper (Nmap) es una herramienta de análisis de redes de código abierto y auditoría de seguridad escrita en C, C++, Python y Lua. 
 
@@ -122,7 +121,7 @@ Si estas direcciones IP están una al lado de la otra, también podemos definir 
 
 ![image](https://user-images.githubusercontent.com/115948997/221910273-195fd5d1-d2a0-411a-bde5-cbfe08355681.png)
  
-## Footprint de servicios FTP
+# Footprint de servicios FTP
 
 El protocolo de transferencia de archivos (FTP) es uno de los protocolos más antiguos de Internet. El FTP se ejecuta dentro de la capa de aplicación de la pila de protocolos TCP/IP. 
 Estos protocolos también funcionan con el apoyo de navegadores o clientes de correo electrónico para realizar sus servicios. 
@@ -224,5 +223,5 @@ Así como podemos descargar archivos en el servicio, también podemos cargar un 
 
 ![image](https://user-images.githubusercontent.com/115948997/223201523-eaa35230-5418-4183-922b-94492233d21a.png)
 
-## Footprint de servicios SMB
+# Footprint de servicios SMB
 
