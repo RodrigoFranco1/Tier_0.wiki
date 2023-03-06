@@ -218,3 +218,8 @@ Para descargar TODOS los archivos disponibles de un servidor ftp nos servimos de
 
 ![image](https://user-images.githubusercontent.com/115948997/222861785-cf41f921-e989-4b1b-8c19-7c027799461e.png)
 
+Así como podemos descargar archivos en el servicio, también podemos cargar un archivo, acción que en el futuro nos podrías servir para explotar vulnerabilidades de File Inclusión:
+
+* **ftp> put archivo.txt** 
+
+![image](https://user-images.githubusercontent.com/115948997/223201523-eaa35230-5418-4183-922b-94492233d21a.png)
