@@ -434,7 +434,7 @@ La información que ya hemos obtenido con rpcclient también se puede obtener ut
 
 ![image](https://user-images.githubusercontent.com/115948997/223352843-0696e5a6-e469-4317-8a47-ffa96debd9e6.png)
 
-**CrackMapExec: **
+**CrackMapExec:**
 
 `$> crackmapexec smb 10.129.14.128 --shares -u '' -p ''`
 
@@ -445,7 +445,7 @@ Esta herramienta automatiza muchas de las consultas que mostramos en estas lectu
 
 Podemos instalar la herramienta usando github desde su [repositorio oficial](https://github.com/cddmp/enum4linux-ng.git). 
 
-**Instalación del repo: **
+**Instalación del repo:**
 
 `$> git clone https://github.com/cddmp/enum4linux-ng.git`
 
@@ -455,7 +455,7 @@ Podemos instalar la herramienta usando github desde su [repositorio oficial](htt
 
 ![image](https://user-images.githubusercontent.com/115948997/223354136-e6eee64a-6951-4533-989a-19029c43a23e.png)
 
-**Ejecución de la herramienta **
+**Ejecución de la herramienta**
 
 $> ./enum4linux-ng.py 10.129.14.128 -A
 
