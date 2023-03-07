@@ -333,3 +333,9 @@ Si no estamos familiarizados con el programa, podemos usar el comando help en el
 `smbclient> help`
 
 ![image](https://user-images.githubusercontent.com/115948997/223344061-e0a5de2f-efbe-4e91-83d9-ce9b1af173ba.png)
+
+Una vez que hemos descubierto archivos o carpetas interesantes, podemos descargarlos usando el comando get, además, smbclient también nos permite ejecutar comandos de sistema usando un signo de exclamación al principio (![comando]). 
+
+`smbclient> get archivo.txt `
+
+`smbclient> ![comando]`
