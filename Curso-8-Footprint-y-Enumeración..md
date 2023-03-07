@@ -328,7 +328,8 @@ Podemos ver que ahora tenemos cinco opciones diferentes en el servidor Samba. Lo
 Podemos acceder a los directorios que nos puedan parecer interesantes, vamos a iniciar sesión e inspeccionar alguno utilizando el mismo programa de smbclient. 
 Si no estamos familiarizados con el programa, podemos usar el comando help en el inicio de sesión exitoso, enumerando todos los comandos posibles que podemos ejecutar.
 
-`$> smbclient //10.129.14.128/notes`
+`$> smbclient //10.129.14.128/recurso-interesante`
+
 `smbclient> help`
 
 ![image](https://user-images.githubusercontent.com/115948997/223344061-e0a5de2f-efbe-4e91-83d9-ce9b1af173ba.png)
