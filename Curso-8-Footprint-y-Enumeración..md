@@ -461,5 +461,25 @@ Podemos instalar la herramienta usando github desde su [repositorio oficial](htt
 
 ![image](https://user-images.githubusercontent.com/115948997/223354502-335b799a-31c0-4d4c-8c94-510623fc28b9.png)
 
-# Enumeración de servicios DNS
+# Footprint de servicios DNS
 
+El Domain Name Service / Sistema de Nombres de Dominio (DNS), es una parte integral de Internet, mediante los nombres de dominio, como github.com o hackthebox.com, podemos llegar a los servidores web a los que el proveedor de alojamiento ha asignado una o más direcciones IP específicas. 
+
+El DNS es un sistema para resolver nombres de computadoras en direcciones IP, Los servidores DNS distribuidos globalmente traducen los nombres de dominio a direcciones IP y por lo tanto controlan a qué servidor puede llegar un usuario a través de un dominio en particular. Simplificado, podemos imaginarlo como una biblioteca con muchas guías telefónicas diferentes donde no tenemos que memorizar cada numero, simplemente buscar la referencia por nombre de negocio o persona. 
+
+![image](https://user-images.githubusercontent.com/115948997/223463022-203b06c3-5443-4133-8243-b5a49df42fcd.png)
+
+Hay varios tipos de servidores DNS que se utilizan en todo el mundo:
+
+* DNS Root Server - Los servidores raíz del DNS son responsables de los dominios de nivel superior (TLD). Como última instancia, solo se solicitan si el servidor de nombres no responde. Por lo tanto, un servidor raíz es una interfaz central entre los usuarios y el contenido en Internet, ya que vincula el dominio y la dirección IP. 
+El Internet Corporation for Assigned Names and Numbers (ICANN) coordina el trabajo de los servidores de nombres raíz y hay 13 servidores raíz de este tipo en todo el mundo. 
+
+* Authoritative Nameserver - Estos servidores tienen autoridad únicamente para una zona en particular. Solo responden a consultas de su área de responsabilidad, y su información es vinculante. Si un servidor de nombres autoritativo no puede responder a la consulta de un cliente, el servidor de nombres raíz toma el control en ese momento.
+
+* Non-authoritative Nameserver - Estos servidores no son responsables de una zona DNS en particular. En simplemente recopilan información sobre zonas DNS específicas, que se realiza mediante consultas DNS recursivas o iterativas.
+
+* Caching DNS Server - Los servidores DNS almacenan en caché información de otros servidores DNS durante un período especificado. El servidor de nombres autoritativo determina la duración de este almacenamiento.
+
+* Forwarding Server - Estos realizan solo una función: reenvían consultas DNS a otro servidor DNS.
+
+* Resolvers - Los Resolvers no son servidores DNS autoritativos, pero realizan la resolución de nombres localmente en el equipo o enrutador.
