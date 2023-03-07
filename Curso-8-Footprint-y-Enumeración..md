@@ -372,4 +372,22 @@ rpcclient nos ofrece muchas peticiones diferentes con las que podemos ejecutar f
 * enumdomusers - Enumera todos los usuarios del dominio.
 * queryuser [RID] - Proporciona información sobre un usuario específico.
 
+### Ejemplos de ejecución rpcclient. 
+
+![image](https://user-images.githubusercontent.com/115948997/223348556-a5695469-e36f-48e3-b732-2845e191d350.png)
+
+![image](https://user-images.githubusercontent.com/115948997/223348628-5730b6f4-02b4-4fad-904e-e82afc084f1b.png)
+
+Estos ejemplos nos muestran qué información puede filtrarse a los usuarios anónimos una vez que tiene acceso a un servicio de red, solo se necesita un error para darles permisos o demasiada visibilidad para poner toda la red en riesgo.
+
+Lo que es más importante, el acceso anónimo dichos servicios también puede llevar al descubrimiento de otros usuarios, que pueden ser atacados con fuerza bruta. Los seres humanos son más propensos a errores que los procesos informáticos correctamente configurados, y la falta de conciencia de seguridad y la pereza a menudo conduce a contraseñas débiles que se pueden descifrar fácilmente. 
+
+Veamos cómo podemos enumerar usuarios usando rpcclient.
+
+rpcclient > enumdomusers
+
+rpcclient > queryuser [rid]
+
+![image](https://user-images.githubusercontent.com/115948997/223349387-38fcaf01-ca9f-44f8-bdde-ffbe38f3a51c.png)
+
 
