@@ -233,6 +233,8 @@ Gracias al proyecto de software libre Samba, también hay una solución que perm
 
 El protocolo SMB permite al cliente comunicarse con otros usuarios en la misma red para acceder a los archivos o servicios compartidos con el, pero, es necesario que el otro sistema también disponga del protocolo de red y esté utilizando una aplicación de servidor SMB. 
 
+![image](https://user-images.githubusercontent.com/115948997/223335637-5651f651-29bd-4487-892f-111cfe3e7e92.png)
+
 Un servidor SMB puede proporcionar partes arbitrarias de su sistema de archivos local como recursos compartidos.
 Por lo tanto, la jerarquía visible para un cliente SMB es "parcialmente" independiente de la estructura real del servidor. 
 
@@ -266,6 +268,9 @@ Debes saber que puede haber varios grupos de trabajo en la red, de hecho, IBM de
 
 En un entorno NetBIOS, cuando una máquina se conecta, necesita un nombre, que se realiza a través del llamado "NetBIOS Name Server", donde cada equipo reserva su hostname en la red y el servidor de nombres NetBIOS (NBNS) se utiliza para su recaudación.
 
+![image](https://user-images.githubusercontent.com/115948997/223337224-1017ff16-b909-4937-b864-1f0e65105609.png)
+
+
 ### Configuraciones por defecto. 
 
 Como podemos imaginar, Samba ofrece una amplia gama de ajustes que podemos configurar. De nuevo, podemos definir la configuración a través de un archivo de texto donde podemos obtener una visión general de algunos de los ajustes.
@@ -295,8 +300,18 @@ Veamos algunas de las configuraciones para entender cómo se configuran los recu
 ### Configuraciones Peligrosas.
 
 Algunos de los ajustes anteriores traen algunas opciones sensibles, sin embargo, supongamos que cuestionamos la configuración que aparece a continuación y nos preguntamos como podría beneficiar a los empleados de la organización. En ese caso, veremos qué ventajas y desventajas para la configuración.
-
 Tomemos la configuración "browseable = yes" como ejemplo, si como administradores adoptamos esta configuración, los empleados de la compañía tendrán la comodidad de poder ver las carpetas individuales con el contenido ya que muchas carpetas se utilizan finalmente para una mejor organización y estructura. 
 
 Si el empleado puede navegar a través de las acciones, el atacante también podrá hacerlo después de un acceso exitoso.
+
+* browseable = yes - Permitir la lista de acciones disponibles en la acción actual?
+* read only = no - Prohibir la creación y modificación de archivos?
+* writable = yes - Permite a los usuarios crear y modificar archivos
+* guest ok = yes - Permite conectarse al servicio sin usar una contraseña
+* enable privileges = yes - Privilegios asignados a un SID específico
+* create mask = 0777 - ¿Qué permisos se deben asignar a los archivos recién creados?
+* directory mask = 0777 - ¿Qué permisos se deben asignar a los directorios recién creados?
+* logon script = script.sh - ¿Qué script necesita ser ejecutado en el inicio de sesión del usuario?
+* magic script = script.sh - ¿Qué script debe ejecutarse cuando se cierra el script?
+* magic output = script.out - ¿Dónde se debe almacenar la salida del script mágico?
 
