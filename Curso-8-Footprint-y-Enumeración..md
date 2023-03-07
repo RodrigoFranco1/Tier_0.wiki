@@ -400,4 +400,27 @@ Veamos cómo podemos enumerar usuarios usando rpcclient.
 
 ![image](https://user-images.githubusercontent.com/115948997/223349387-38fcaf01-ca9f-44f8-bdde-ffbe38f3a51c.png)
 
+A continuación, podemos utilizar los resultados para identificar el RID del grupo, que luego podemos utilizar para recuperar información de todo el grupo.
+
+`rpcclient > querygroup [group_rid]`
+
+![image](https://user-images.githubusercontent.com/115948997/223350231-a5910e82-6b8d-4153-96c7-2f5fd49e75d4.png)
+
+Sin embargo, también puede suceder que no todos los comandos estén disponibles para nosotros, y tenemos algunas restricciones basadas en el usuario que estamos usando para acceder. 
+
+Sin embargo, la consulta del  "queryuser RID" está permitida mayormente si es basada en el RID. Así que podemos usar el rpcclient para forzar los RIDs a obtener información.
+
+Debido a que probablemente no sepamos que RID corresponde a cada usuario, sabemos que obtendremos información al respecto tan pronto como consultemos un RID asignado. Hay varias formas y herramientas que podemos utilizar para esto. 
+
+Para permanecer con la herramienta rpcclient, podemos crear un bucle For usando Bash Script donde enviamos un comando al servicio y filtrando los resultados.
+
+`for i in $(seq 500 1100);do rpcclient -N -U "" 10.129.14.128 -c "queryuser 0x$(printf '%x\n' $i)" | grep "User Name\|user_rid\|group_rid" && echo "";done`
+
+![image](https://user-images.githubusercontent.com/115948997/223351968-8f8326dd-105a-4202-bbe1-00c17b176d88.png)
+
+Una alternativa a esto sería un script en Python de Impacket llamado samrdump.py.
+
+![image](https://user-images.githubusercontent.com/115948997/223352118-912a306e-75f8-4d97-a4a9-6fbda40f73c4.png)
+
+
 
