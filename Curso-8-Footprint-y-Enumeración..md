@@ -315,3 +315,20 @@ Si el empleado puede navegar a través de las acciones, el atacante también pod
 * magic script = script.sh - ¿Qué script debe ejecutarse cuando se cierra el script?
 * magic output = script.out - ¿Dónde se debe almacenar la salida del script mágico?
 
+### Enumeración de SMB - Conexión y navegación por el servicio. 
+
+Existen multiples herramientas con las cuales podemos interactuar con el servicio SMB, la primer interacción que podemos realizar con este servicio es probar enlistar los recursos compartidos (-L) mediante una conexión con inicio de sesión nulo (-N) usando la utilidad smbclient, esta sesión es un acceso anónimo que no requiere de usuarios existentes o contraseñas válidas.
+
+`$> smbclient -N -L //[dirección-ip]`
+
+![image](https://user-images.githubusercontent.com/115948997/223342724-33cbca55-d46c-4b8a-9488-504a68462bf7.png)
+
+Podemos ver que ahora tenemos cinco opciones diferentes en el servidor Samba. Los recursos print$ y IPC$ ya están incluidos por defecto en la configuración básica, como ya hemos visto. 
+
+Podemos acceder a los directorios que nos puedan parecer interesantes, vamos a iniciar sesión e inspeccionar alguno utilizando el mismo programa de smbclient. 
+Si no estamos familiarizados con el programa, podemos usar el comando help en el inicio de sesión exitoso, enumerando todos los comandos posibles que podemos ejecutar.
+
+`$> smbclient //10.129.14.128/notes`
+`smbclient> help`
+
+![image](https://user-images.githubusercontent.com/115948997/223344061-e0a5de2f-efbe-4e91-83d9-ce9b1af173ba.png)
