@@ -342,3 +342,14 @@ Una vez que hemos descubierto archivos o carpetas interesantes, podemos descarga
 
 ![image](https://user-images.githubusercontent.com/115948997/223345637-524fe019-487d-493a-9532-ed8182e81825.png)
 
+Desde el punto de vista administrativo, podemos comprobar diferentes conexiones usando el comando smbstatus. 
+Aparte de la versión del servicio, también podemos ver quién, desde qué host y qué recurso tenemos clientes conectados. 
+Esto es especialmente importante una vez que hemos entrado en una subred (quizás incluso una aislada) a la que los demás pueden acceder.
+
+Por ejemplo, con la seguridad a nivel de dominio, el servidor samba actúa como miembro de un dominio de Windows. Cada dominio tiene al menos un controlador de dominio (DC), generalmente un servidor Windows NT que proporciona autenticación de contraseña, este controlador de dominio proporciona al grupo de trabajo un servidor de contraseñas definitivo. 
+
+Los controladores de dominio realizan un seguimiento de los usuarios y las contraseñas en su propio módulo de autenticación de seguridad (SAM) y autentican a cada usuario cuando inician sesión por primera vez y desean acceder al recurso compartido de otra máquina.
+
+![image](https://user-images.githubusercontent.com/115948997/223346356-4f9efeef-262a-446d-8314-d1ef2a023c38.png)
+
+
