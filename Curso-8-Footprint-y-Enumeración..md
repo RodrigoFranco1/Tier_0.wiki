@@ -63,7 +63,7 @@ Interacción con el servicio de destino (Nmap Scripting Engine)
 
 ### Syntaxis General: 
 
-* **$> nmap [tipo de escaneo] [opciones] [objetivo]**
+`$> nmap [tipo de escaneo] [opciones] [objetivo]`
 
 Nmap ofrece muchas técnicas de escaneo diferentes, haciendo diferentes tipos de conexiones y usando paquetes estructurados diferentes para enviar. Aquí podemos ver todas las técnicas de escaneo que ofrece Nmap:
 
@@ -90,7 +90,7 @@ Cuando necesitamos realizar una prueba de penetración interna para toda la red 
 Hay muchas opciones que Nmap proporciona para determinar si nuestro objetivo está vivo o no. El método de descubrimiento de host más eficaz es utilizar solicitudes de eco ICMP, que vamos a examinar.
 Siempre se recomienda almacenar cada escaneo. Esto se puede usar más tarde para la comparación, la documentación y los informes. Después de todo, diferentes herramientas pueden producir diferentes resultados. Por lo tanto, puede ser beneficioso distinguir qué herramienta produce qué resultados.
 
-* **$> sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5**
+`$> sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5`
 
 * 10.129.2.0/24 Rango de la red objetivo.
 * -sn | Desactiva el escaneo de puertos.
@@ -226,3 +226,4 @@ Así como podemos descargar archivos en el servicio, también podemos cargar un 
 # Footprint de servicios SMB
 
 El Server Message Block (SMB) es un protocolo cliente-servidor que regula el acceso a archivos y directorios completos y otros recursos de red como impresoras, enrutadores o interfaces liberados para la red.
+
