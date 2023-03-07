@@ -103,7 +103,7 @@ Este método de escaneo funciona solo si los firewalls de los hosts lo permiten.
 ### Escaneando multiples hosts
 Si usamos la misma técnica de escaneo en la lista predefinida, el comando se verá así:
 
-* **$> sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d" " -f5**
+`$> sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d" " -f5`
 
 ![image](https://user-images.githubusercontent.com/115948997/221776386-cb6420ac-7d97-4a49-a244-f599d6c2c9ea.png)
 
@@ -183,19 +183,19 @@ Una de las configuraciones más comunes de los servidores FTP es permitir el acc
 
 ### Enumeración FTP - Login anónimo y enumeración del contenido. 
 
-* **$> ftp 10.129.14.136**
+`$> ftp 10.129.14.136`
 
 ![image](https://user-images.githubusercontent.com/115948997/222853532-34177d5c-6ad1-4ee4-aba5-936757d11505.png)
 
 Sin embargo, para obtener la primera visión general de la configuración del servidor, podemos usar el siguiente comando:
 
-* **ftp> status** 
+`ftp> status`
 
 ![image](https://user-images.githubusercontent.com/115948997/222859959-512746cd-eb08-460d-9b6d-817196d763ac.png)
 
 Enlistar los archivos de forma recursiva también es un excelente método para explotar la mayor cantidad de directorios y archivos disponibles y lo podemos hacer con el siguiente comando: 
 
-* **ftp> ls -R**
+`ftp> ls -R`
 
 ![image](https://user-images.githubusercontent.com/115948997/222860522-844f5325-ffc0-4f36-9ad5-f75d9812924f.png)
 
@@ -207,19 +207,19 @@ Aparte de los archivos, podemos ver, descargar e inspeccionar, esto es important
 
 Para descargar un archivo en particular podemos ejecutar el siguiente comando: 
 
-* **ftp> get nombre-archivo.txt**
+`ftp> get nombre-archivo.txt`
 
 ![image](https://user-images.githubusercontent.com/115948997/222861025-30b4a4c7-b609-4c6b-80a2-354dcb1f5a58.png)
 
 Para descargar TODOS los archivos disponibles de un servidor ftp nos servimos de la utilidad wget dando como resultado el siguiente comando: 
 
-` **wget -m --no-passive ftp://[usuario]:[password]@[ip/server]**`
+`wget -m --no-passive ftp://[usuario]:[password]@[ip/server]`
 
 ![image](https://user-images.githubusercontent.com/115948997/222861785-cf41f921-e989-4b1b-8c19-7c027799461e.png)
 
 Así como podemos descargar archivos en el servicio, también podemos cargar un archivo, acción que en el futuro nos podrías servir para explotar vulnerabilidades de File Inclusión:
 
-* **ftp> put archivo.txt** 
+`ftp> put archivo.txt`
 
 ![image](https://user-images.githubusercontent.com/115948997/223201523-eaa35230-5418-4183-922b-94492233d21a.png)
 
