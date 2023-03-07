@@ -352,7 +352,7 @@ Los controladores de dominio realizan un seguimiento de los usuarios y las contr
 
 ![image](https://user-images.githubusercontent.com/115948997/223346356-4f9efeef-262a-446d-8314-d1ef2a023c38.png)
 
-###Enumeración de SMB - Recopilación de información.
+### Enumeración de SMB - Recopilación de información.
 
 Ahora vamos a recurrir a otras herramientas que nos permitan interactuar manualmente con SMB y enviar solicitudes específicas para la información. Una de las herramientas útiles para esto es rpcclient. Esta es una herramienta para realizar funciones MS-RPC.
 
