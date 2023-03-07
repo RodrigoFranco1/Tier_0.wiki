@@ -227,3 +227,76 @@ Así como podemos descargar archivos en el servicio, también podemos cargar un 
 
 El Server Message Block (SMB) es un protocolo cliente-servidor que regula el acceso a archivos y directorios completos y otros recursos de red como impresoras, enrutadores o interfaces liberados para la red.
 
+El área de aplicación principal del protocolo ha sido la serie de sistemas operativos Windows en particular, cuyos servicios de red admiten SMB de manera compatible, lo que significa que los dispositivos con nuevas versiones pueden comunicarse fácilmente con los dispositivos que tienen un sistema operativo Windows más antiguo instalado. 
+
+Gracias al proyecto de software libre Samba, también hay una solución que permite el uso de SMB en distribuciones Linux y Unix y, por lo tanto, es posible la comunicación multiplataforma a través de SMB.
+
+El protocolo SMB permite al cliente comunicarse con otros usuarios en la misma red para acceder a los archivos o servicios compartidos con el, pero, es necesario que el otro sistema también disponga del protocolo de red y esté utilizando una aplicación de servidor SMB. 
+
+Un servidor SMB puede proporcionar partes arbitrarias de su sistema de archivos local como recursos compartidos.
+Por lo tanto, la jerarquía visible para un cliente SMB es "parcialmente" independiente de la estructura real del servidor. 
+
+Los derechos de acceso están definidos por listas de control de acceso (ACL) yse pueden controlar de una manera detallada en base a atributos, tales como: ejecutar, leer y acceso completo, estos permisos pueden ser asignados tanto para usuarios individuales como para grupos de usuarios. 
+
+Las ACL se definen en función de los recursos compartidos y, por lo tanto, no corresponden a los derechos asignados localmente en el servidor.
+
+Como se mencionó anteriormente, hay una variante alternativa al servidor SMB, llamado Samba, desarrollado para el sistema operativo basado en Unix. Samba implementa el protocolo de red Common Internet File System (CIFS). 
+
+En otras palabras, CIFS es una implementación del protocolo SMB, que fue creado por Microsoft. Esto le permite al servicio Samba comunicarse con los sistemas Windows que implementan SMB a esto generalmente se conoce como SMB/CIFS. 
+
+Sin embargo, CIFS es la extensión del protocolo SMB. Así que cuando pasamos comandos SMB a través de Samba a un servicio NetBIOS más antiguo, por lo general este se conecta al servidor Samba a través de los puertos TCP 137, 138, 139, pero CIFS utiliza únicamente el puerto TCP 445.
+
+Hay varias versiones de SMB, incluyendo versiones obsoletas que todavía se utilizan en infraestructuras específicas que han sufrido múltiples cambios con cada nueva versión.
+
+* CIFS Windows NT 4.0 - Comunicación a través de la interfaz NetBIOS
+* SMB 1.0 Windows 2000 - Conexión directa vía TCP
+* SMB 2.0 Windows Vista, Windows Server 2008 - Actualizaciones de rendimiento, firma de mensajes mejorada, función de almacenamiento en caché
+* SMB 2.1 Windows 7, Windows Server 2008 R2 - Mecanismos de bloqueo
+* SMB 3.0 Windows 8, Windows Server 2012 - Conexiones multicanal, cifrado de extremo a extremo, acceso de almacenamiento remoto
+* SMB 3.0.2 Windows 8.1, Windows Server 2012 R2	
+* SMB 3.1.1 Windows 10 - comprobación de integridad de Windows Server 2016, cifrado AES-128
+
+Con la versión 3 de SMB, el servidor Samba recibió la capacidad de ser miembro por defecto en los dominios de Active Directory y con la versión 4, Samba incluso proporciona un controlador de dominio de Active Directory. 
+
+Samba posee varios deamons llamados para este propósito. El demonio de servidor SMB (smbd) perteneciente a Samba proporciona las dos primeras funcionalidades, mientras que el demonio de bloque de mensajes NetBIOS (nmbd) implementa las dos últimas funcionalidades.
+ 
+Ahora que sabemos que Samba es adecuado para sistemas Linux y Windows. En una red, cada host participa en el mismo grupo de trabajo (WORKGROUP), un grupo de trabajo es un nombre de grupo que identifica una colección de equipos y sus recursos en una red SMB. 
+
+Debes saber que puede haber varios grupos de trabajo en la red, de hecho, IBM desarrolló una interfaz de programación de aplicaciones (API) para equipos de red llamada Network Basic Input/Output System (NetBIOS), la API de NetBIOS proporcionó un plano de una aplicación para conectar y compartir datos con otros equipos. 
+
+En un entorno NetBIOS, cuando una máquina se conecta, necesita un nombre, que se realiza a través del llamado "NetBIOS Name Server", donde cada equipo reserva su hostname en la red y el servidor de nombres NetBIOS (NBNS) se utiliza para su recaudación.
+
+### Configuraciones por defecto. 
+
+Como podemos imaginar, Samba ofrece una amplia gama de ajustes que podemos configurar. De nuevo, podemos definir la configuración a través de un archivo de texto donde podemos obtener una visión general de algunos de los ajustes.
+
+Estas configuraciones se ven como las siguientes:
+
+![image](https://user-images.githubusercontent.com/115948997/223326828-543f6d4d-05af-4622-a57f-eccfb34b2b54.png)
+
+En la imagen podemos ver configuraciones globales y dos recursos compartidos que están destinados a impresoras. 
+
+Los parámetros globales son la configuración del servidor SMB que se utiliza para todos los recursos compartidos existentes, sin embargo, la configuración global se puede sobrescribir, y con alta probabilidad de que sea incorrectamente. 
+
+Veamos algunas de las configuraciones para entender cómo se configuran los recursos compartidos en Samba.
+
+* [sharename] - El nombre del recurso compartido de red.
+* workgroup = WORKGROUP/DOMAIN - Grupo de trabajo que aparecerá cuando los clientes consulten.
+* path = /ruta/aqui/  - El directorio al que se debe dar acceso al usuario.
+* server string = STRING - Cadena que aparecerá cuando se inicie una conexión.
+* unix password sync = yes - ¿Usa la contraseña del sistema como la contraseña de SMB?
+* usershare allow guests = yes - ¿Permitir a usuarios no autenticados acceder a compartidos definidos?
+* map to guest = bad user - ¿Qué hacer cuando una solicitud de inicio de sesión de usuario no coincide con un usuario válido de UNIX?
+* browseable = yes - ¿Debería aparecer esta acción en la lista de acciones disponibles?
+* guest ok = yes - ¿Permite conectarse al servicio sin usar una contraseña?
+* read only = yes - ¿Permite a los usuarios leer solo archivos?
+* create mask = 0700 - ¿Qué permisos se deben establecer para los archivos recién creados?
+
+### Dangerous Settings
+
+Algunos de los ajustes anteriores traen algunas opciones sensibles, sin embargo, supongamos que cuestionamos la configuración que aparece a continuación y nos preguntamos como podría beneficiar a los empleados de la organización. En ese caso, veremos qué ventajas y desventajas para la configuración.
+
+Tomemos la configuración "browseable = yes" como ejemplo, si como administradores adoptamos esta configuración, los empleados de la compañía tendrán la comodidad de poder ver las carpetas individuales con el contenido ya que muchas carpetas se utilizan finalmente para una mejor organización y estructura. 
+
+Si el empleado puede navegar a través de las acciones, el atacante también podrá hacerlo después de un acceso exitoso.
+
