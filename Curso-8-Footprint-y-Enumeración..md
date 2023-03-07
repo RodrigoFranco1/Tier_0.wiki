@@ -339,3 +339,6 @@ Una vez que hemos descubierto archivos o carpetas interesantes, podemos descarga
 `smbclient> get archivo.txt `
 
 `smbclient> ![comando]`
+
+![image](https://user-images.githubusercontent.com/115948997/223345637-524fe019-487d-493a-9532-ed8182e81825.png)
+
