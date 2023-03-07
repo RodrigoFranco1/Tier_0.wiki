@@ -406,6 +406,8 @@ A continuación, podemos utilizar los resultados para identificar el RID del gru
 
 ![image](https://user-images.githubusercontent.com/115948997/223350231-a5910e82-6b8d-4153-96c7-2f5fd49e75d4.png)
 
+### Herramientas alternativas para enumerar SMB
+
 Sin embargo, también puede suceder que no todos los comandos estén disponibles para nosotros, y tenemos algunas restricciones basadas en el usuario que estamos usando para acceder. 
 
 Sin embargo, la consulta del  "queryuser RID" está permitida mayormente si es basada en el RID. Así que podemos usar el rpcclient para forzar los RIDs a obtener información.
@@ -414,7 +416,9 @@ Debido a que probablemente no sepamos que RID corresponde a cada usuario, sabemo
 
 Para permanecer con la herramienta rpcclient, podemos crear un bucle For usando Bash Script donde enviamos un comando al servicio y filtrando los resultados.
 
-`for i in $(seq 500 1100);do rpcclient -N -U "" 10.129.14.128 -c "queryuser 0x$(printf '%x\n' $i)" | grep "User Name\|user_rid\|group_rid" && echo "";done`
+El script debería verse algo así:  
+
+`for i in $(seq 500 1100);do rpcclient -N -U "" [ip-target] -c "queryuser 0x$(printf '%x\n' $i)" | grep "User Name\|user_rid\|group_rid" && echo "";done`
 
 ![image](https://user-images.githubusercontent.com/115948997/223351968-8f8326dd-105a-4202-bbe1-00c17b176d88.png)
 
@@ -422,5 +426,38 @@ Una alternativa a esto sería un script en Python de Impacket llamado samrdump.p
 
 ![image](https://user-images.githubusercontent.com/115948997/223352118-912a306e-75f8-4d97-a4a9-6fbda40f73c4.png)
 
+La información que ya hemos obtenido con rpcclient también se puede obtener utilizando otras herramientas, como por ejemplo, las herramientas SMBMap y CrackMapExec también son ampliamente utilizadas y útiles para la enumeración de servicios SMB.
 
+**SMBmap:**
+
+`$> smbmap -H [ip-target]`
+
+![image](https://user-images.githubusercontent.com/115948997/223352843-0696e5a6-e469-4317-8a47-ffa96debd9e6.png)
+
+**CrackMapExec: **
+
+`$> crackmapexec smb 10.129.14.128 --shares -u '' -p ''`
+
+![image](https://user-images.githubusercontent.com/115948997/223353154-f15907c9-7ec3-446a-a8ca-62eb11f43fe9.png)
+
+No debemos olvidarnos del basto repertorio de herramienta desarrolladas por la comunidad, una que vale la pena mencionar es la llamada enum4linux-ng, que se basa en una herramienta más antigua llamada enum4linux. 
+Esta herramienta automatiza muchas de las consultas que mostramos en estas lecturas, (pero no todas), y puede devolver una gran cantidad de información útil.
+
+Podemos instalar la herramienta usando github desde su [repositorio oficial](https://github.com/cddmp/enum4linux-ng.git). 
+
+**Instalación del repo: **
+
+`$> git clone https://github.com/cddmp/enum4linux-ng.git`
+
+`$> cd enum4linux-ng`
+
+`$> pip3 install -r requirements.txt`
+
+![image](https://user-images.githubusercontent.com/115948997/223354136-e6eee64a-6951-4533-989a-19029c43a23e.png)
+
+**Ejecución de la herramienta **
+
+$> ./enum4linux-ng.py 10.129.14.128 -A
+
+![image](https://user-images.githubusercontent.com/115948997/223354502-335b799a-31c0-4d4c-8c94-510623fc28b9.png)
 
