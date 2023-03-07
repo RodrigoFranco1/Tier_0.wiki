@@ -352,4 +352,24 @@ Los controladores de dominio realizan un seguimiento de los usuarios y las contr
 
 ![image](https://user-images.githubusercontent.com/115948997/223346356-4f9efeef-262a-446d-8314-d1ef2a023c38.png)
 
+###Enumeración de SMB - Recopilación de información.
+
+Ahora vamos a recurrir a otras herramientas que nos permitan interactuar manualmente con SMB y enviar solicitudes específicas para la información. Una de las herramientas útiles para esto es rpcclient. Esta es una herramienta para realizar funciones MS-RPC.
+
+La llamada de procedimiento remoto (RPC) es un concepto y, por lo tanto, también una herramienta central para realizar estructuras operativas y de trabajo compartido en redes y arquitecturas cliente-servidor. El proceso de comunicación a través de RPC incluye parámetros de paso y el retorno de un valor de función, usando el rpcclient también agregaremos el inicio de sesión nulo con -U "".
+
+`$> rpcclient -U "" [ip-target]`
+
+![image](https://user-images.githubusercontent.com/115948997/223347431-0590a193-b309-4577-8944-8146e5e3dc34.png)
+
+rpcclient nos ofrece muchas peticiones diferentes con las que podemos ejecutar funciones específicas en el servidor SMB para obtener información y podemos encontrar una lista completa de todas estas funciones en la página de manual de rpcclient.
+
+* srvinfo - información del servidor.
+* enumdomains - Enumera todos los dominios desplegados en la red.
+* querydominfo - Proporciona información de dominio, servidor y usuario de dominios desplegados.
+* netshareenumall - Enumera todas las acciones disponibles.
+* netsharegetinfo [recurso] - Proporciona información sobre una acción específica.
+* enumdomusers - Enumera todos los usuarios del dominio.
+* queryuser [RID] - Proporciona información sobre un usuario específico.
+
 
