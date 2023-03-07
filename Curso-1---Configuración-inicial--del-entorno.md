@@ -98,7 +98,7 @@ Para comenzar a instalar actualizaciones en nuestro host, necesitaremos el módu
 
 Con este comando le estaremos solicitando al sistema que nos muestre en formato de lista las configuraciones de la política de ejecución para los diferentes alcances del sistema, tras verificar nuestra Política de ejecución de sistemas para asegurarnos de que podemos descargar, cargar y ejecutar módulos y scripts. En nuestro caso, no queremos que este cambio sea permanente, por lo que solo cambiaremos la (ExecutionPolicy) para el alcance del Proceso (Process).
 
-`PS C:\htb> Set-ExecutionPolicy Unrestricted -Scope Process`
+`PS C:\User> Set-ExecutionPolicy Unrestricted -Scope Process`
 
 ![pw2](https://user-images.githubusercontent.com/115948997/221125900-b6d65370-45c4-4124-9cb7-b19ec3b69a77.PNG)
 
@@ -113,6 +113,7 @@ Podemos hacerlo con el siguiente comando:
 ![pw3](https://user-images.githubusercontent.com/115948997/221126529-95329809-01b0-452e-859b-7f0ac8b47507.PNG)
 
 Una vez completada la instalación del módulo, podemos importarlo y ejecutar nuestras actualizaciones: 
+
 `1. PS C:\User> Import-Module PSWindowsUpdate`
 
 `2. PS C:\User> Install-WindowsUpdate -AcceptAll`
@@ -155,11 +156,11 @@ Dado que vamos a utilizar esta plataforma como un host de pruebas de penetració
 Windows Defender escaneará y pondrá en cuarentena o eliminará cualquier cosa que considere potencialmente dañina.
 Para asegurarnos de que Defender no estropee nuestros planes, agregaremos algunas reglas de exclusión para garantizar que nuestras herramientas permanezcan en su lugar, por aquí te dejo 3 folder que deberías colocar en las exclusiones.
 
-`1. C:\Users\your user here\AppData\Local\Temp\chocolatey\`
+`1. C:\Users\Username\AppData\Local\Temp\chocolatey\`
 
-`2. C:\Users\your user here\Documents\git-repos\`
+`2. C:\Users\Username\Documents\git-repos\`
 
-`3. C:\Users\your user here\Documents\scripts\`
+`3. C:\Users\Username\Documents\scripts\`
 
 Estas tres carpetas son solo un comienzo pero a medida que agregamos más herramientas y scripts es posible que tengamos que agregar más exclusiones. 
 Para excluir estos archivos, ejecutaremos un comando de PowerShell: 
