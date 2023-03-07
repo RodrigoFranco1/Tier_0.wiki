@@ -43,7 +43,7 @@ APT utiliza repositorios (fuentes de los paquetes), que se depositan en el direc
 
 El comando que vamos a utilizar para actualizar el sistema e instalar los paquetes en esta primera ocasión (y cada 15 días por lo menos) será el siguiente: 
 _________________________________________________________________________________________________________________________________________________
-* **$> sudo apt update -y && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean -y**                                        
+`$> sudo apt update -y && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean -y       `                          
 
 ![kaliupdate](https://user-images.githubusercontent.com/115948997/220852351-feffd84a-8ca3-48a4-9b4f-ef42c1e4f59e.PNG)
 _________________________________________________________________________________________________________________________________________________
@@ -92,13 +92,13 @@ La plataforma de evaluación de desarrolladores viene preconfigurada con:
 Para mantener nuestro uso de línea de comandos en practica, trabajaremos en utilizar la línea de comandos siempre que sea posible.
 Para comenzar a instalar actualizaciones en nuestro host, necesitaremos el módulo PSWindowsUpdate. Pero para poder adquirirlo primero requerimos configurar las políticas de ejecución de comandos del CLI de Powershell , abriremos una ventana de administrador de Powershell y emitiremos los siguientes comandos:
 
-* **PS C:\Users\User> Get-ExecutionPolicy -List** 
+`PS C:\Users\User> Get-ExecutionPolicy -List`
 
 ![pw1](https://user-images.githubusercontent.com/115948997/221124585-8f7c9482-bfcc-49bb-8751-bf4904629514.PNG)
 
 Con este comando le estaremos solicitando al sistema que nos muestre en formato de lista las configuraciones de la política de ejecución para los diferentes alcances del sistema, tras verificar nuestra Política de ejecución de sistemas para asegurarnos de que podemos descargar, cargar y ejecutar módulos y scripts. En nuestro caso, no queremos que este cambio sea permanente, por lo que solo cambiaremos la (ExecutionPolicy) para el alcance del Proceso (Process).
 
-* **PS C:\htb> Set-ExecutionPolicy Unrestricted -Scope Process**
+`PS C:\htb> Set-ExecutionPolicy Unrestricted -Scope Process`
 
 ![pw2](https://user-images.githubusercontent.com/115948997/221125900-b6d65370-45c4-4124-9cb7-b19ec3b69a77.PNG)
 
@@ -108,14 +108,16 @@ Ahora que tenemos nuestro conjunto (ExecutionPolicy), instalemos el módulo PSWi
 
 Podemos hacerlo con el siguiente comando:
 
-* **PS C:\User> Install-Module PSWindowsUpdate** 
+`PS C:\User> Install-Module PSWindowsUpdate`
 
 ![pw3](https://user-images.githubusercontent.com/115948997/221126529-95329809-01b0-452e-859b-7f0ac8b47507.PNG)
 
 Una vez completada la instalación del módulo, podemos importarlo y ejecutar nuestras actualizaciones: 
-1. **PS C:\User> Import-Module PSWindowsUpdate**
-2. **PS C:\User> Install-WindowsUpdate -AcceptAll**
-3. **PS C:\User> Restart-Computer -Force**
+`1. PS C:\User> Import-Module PSWindowsUpdate`
+
+`2. PS C:\User> Install-WindowsUpdate -AcceptAll`
+
+`3. PS C:\User> Restart-Computer -Force`
 
 ![pw4](https://user-images.githubusercontent.com/115948997/221127409-48201d8f-dd47-4c85-969d-458f9bcb3b92.PNG)
 
@@ -126,20 +128,20 @@ Chocolatey nos permitirá instalar las herramientas que necesitamos de una sola 
 
 El siguiente comando es bastante largo así que se cuidadoso si planeas escribirlo a mano: 
 
-* **PS C:\User> Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))**
+`PS C:\User> Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))`
 
 ![image](https://user-images.githubusercontent.com/115948997/221129638-5e2b755d-4ff4-45d8-b4e5-417d58dff9c2.png)
 
 A continuación, actualizaremos chocolatey y comenzaremos a instalar paquetes. Para asegurarnos de que no surjan problemas, se recomienda reiniciar periódicamente nuestro host.
 
-* **PS C:\User> choco upgrade chocolatey -y**
+`PS C:\User> choco upgrade chocolatey -y`
 
 ![image](https://user-images.githubusercontent.com/115948997/221130303-bbd2a9a8-c1b2-455e-a0d4-4ce19a96eff5.png)
 
 
 Ahora que estamos seguros de chocolatey está al día vamos a ejecutar nuestros paquetes. Podemos usar choco para instalar paquetes emitiendo el comando choco install [pkg1] [pkg2] [pkg3] que lista el paquete que necesita uno por uno separado por espacios.
 
-* **PS C:\user> choco install python vscode git wsl2 openssh openvpn**
+`PS C:\user> choco install python vscode git wsl2 openssh openvpn`
 
 ![image](https://user-images.githubusercontent.com/115948997/221131130-2828348e-84d7-4029-920e-851b9fc54a12.png)
 
@@ -153,14 +155,16 @@ Dado que vamos a utilizar esta plataforma como un host de pruebas de penetració
 Windows Defender escaneará y pondrá en cuarentena o eliminará cualquier cosa que considere potencialmente dañina.
 Para asegurarnos de que Defender no estropee nuestros planes, agregaremos algunas reglas de exclusión para garantizar que nuestras herramientas permanezcan en su lugar, por aquí te dejo 3 folder que deberías colocar en las exclusiones.
 
-1. **C:\Users\your user here\AppData\Local\Temp\chocolatey\**
-2. **C:\Users\your user here\Documents\git-repos\**
-3. **C:\Users\your user here\Documents\scripts\**
+`1. C:\Users\your user here\AppData\Local\Temp\chocolatey\`
+
+`2. C:\Users\your user here\Documents\git-repos\`
+
+`3. C:\Users\your user here\Documents\scripts\`
 
 Estas tres carpetas son solo un comienzo pero a medida que agregamos más herramientas y scripts es posible que tengamos que agregar más exclusiones. 
 Para excluir estos archivos, ejecutaremos un comando de PowerShell: 
 
-* **PS C:\User> Add-MpPreference -ExclusionPath "C:\Users\your user here\AppData\Local\Temp\chocolatey\"**
+`PS C:\User> Add-MpPreference -ExclusionPath "C:\Users\your user here\AppData\Local\Temp\chocolatey\"`
 
 ![image](https://user-images.githubusercontent.com/115948997/221132549-147b6c78-88aa-4bb2-b338-ce4a0072ed9c.png)
 
