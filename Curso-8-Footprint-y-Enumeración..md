@@ -213,7 +213,7 @@ Para descargar un archivo en particular podemos ejecutar el siguiente comando:
 
 Para descargar TODOS los archivos disponibles de un servidor ftp nos servimos de la utilidad wget dando como resultado el siguiente comando: 
 
-* **wget -m --no-passive ftp://[usuario]:[password]@[ip/server]**
+`* **wget -m --no-passive ftp://[usuario]:[password]@[ip/server]**`
 
 ![image](https://user-images.githubusercontent.com/115948997/222861785-cf41f921-e989-4b1b-8c19-7c027799461e.png)
 
@@ -225,3 +225,4 @@ Así como podemos descargar archivos en el servicio, también podemos cargar un 
 
 # Footprint de servicios SMB
 
+El Server Message Block (SMB) es un protocolo cliente-servidor que regula el acceso a archivos y directorios completos y otros recursos de red como impresoras, enrutadores o interfaces liberados para la red.
