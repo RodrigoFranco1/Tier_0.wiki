@@ -374,7 +374,17 @@ rpcclient nos ofrece muchas peticiones diferentes con las que podemos ejecutar f
 
 ### Ejemplos de ejecución rpcclient. 
 
+`rpcclient > srvinfo`
+
+`rpcclient > enumdomains`
+
+`rpcclient > querydominfo`
+
 ![image](https://user-images.githubusercontent.com/115948997/223348556-a5695469-e36f-48e3-b732-2845e191d350.png)
+
+`rpcclient > netshareenumall`
+
+`rpcclient > netsharegetinfo [recurso-compartido]`
 
 ![image](https://user-images.githubusercontent.com/115948997/223348628-5730b6f4-02b4-4fad-904e-e82afc084f1b.png)
 
@@ -384,9 +394,9 @@ Lo que es más importante, el acceso anónimo dichos servicios también puede ll
 
 Veamos cómo podemos enumerar usuarios usando rpcclient.
 
-rpcclient > enumdomusers
+`rpcclient > enumdomusers`
 
-rpcclient > queryuser [rid]
+`rpcclient > queryuser [rid]`
 
 ![image](https://user-images.githubusercontent.com/115948997/223349387-38fcaf01-ca9f-44f8-bdde-ffbe38f3a51c.png)
 
