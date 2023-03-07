@@ -292,7 +292,7 @@ Veamos algunas de las configuraciones para entender cómo se configuran los recu
 * read only = yes - ¿Permite a los usuarios leer solo archivos?
 * create mask = 0700 - ¿Qué permisos se deben establecer para los archivos recién creados?
 
-### Dangerous Settings
+### Configuraciones Peligrosas.
 
 Algunos de los ajustes anteriores traen algunas opciones sensibles, sin embargo, supongamos que cuestionamos la configuración que aparece a continuación y nos preguntamos como podría beneficiar a los empleados de la organización. En ese caso, veremos qué ventajas y desventajas para la configuración.
 
