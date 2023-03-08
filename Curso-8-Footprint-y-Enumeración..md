@@ -483,3 +483,45 @@ El Internet Corporation for Assigned Names and Numbers (ICANN) coordina el traba
 * Forwarding Server - Estos realizan solo una función: reenvían consultas DNS a otro servidor DNS.
 
 * Resolvers - Los Resolvers no son servidores DNS autoritativos, pero realizan la resolución de nombres localmente en el equipo o enrutador.
+
+El DNS está (por lo regular) sin cifrar. Por lo tanto, los dispositivos de la WLAN local y los proveedores de Internet pueden interactuar o espiar las consultas DNS. 
+
+Dado que esto plantea un riesgo de privacidad, ahora hay algunas soluciones para el cifrado DNS. De forma predeterminada, los profesionales de seguridad de TI aplican DNS sobre TLS (DoT) o DNS sobre HTTPS (DoH) aquí, además, el protocolo de red NSCrypt también cifra el tráfico entre el equipo y el servidor DNS.
+
+Sin embargo, el DNS no solo vincula nombres de equipo y direcciones IP. También almacena y produce información adicional sobre los servicios asociados con un dominio, por ejemplo, una consulta DNS también se puede utilizar para determinar qué equipo sirve como servidor de correo electrónico para el dominio en cuestión o cómo se llaman los servidores de nombres de dominio.
+
+En la siguiente imagen podemos observar los diferentes niveles según el nivel de jerarquía de los servidores de domino.
+
+![image](https://user-images.githubusercontent.com/115948997/223600272-c9fde228-9b65-4d86-b842-2b8a886385b6.png)
+
+**Registros DNS**
+
+Existen diferentes registros DNS que se utilizan para lanzar o estructurar peticiones a los servidores web que pueden resultar en diferentes tareas. 
+
+* A - Devuelve una dirección IPv4 del dominio solicitado como resultado.
+* AAAA - Devuelve una dirección IPv6 del dominio solicitado.
+* MX - Devuelve los servidores de correo responsables como resultado.
+* NS - Devuelve los servidores DNS (servidores de nombres) del dominio.
+* TXT - Este registro puede contener información diversa. El todoterreno se puede utilizar, por ejemplo, para validar la consola de búsqueda de Google o validar certificados SSL. Además, las entradas SPF y DMARC están configuradas para validar el tráfico de correo y protegerlo del spam.
+* CNAME - Este registro sirve como alias. Si el dominio www.hackthebox.eu debe apuntar a la misma IP, y creamos un registro A para uno y un registro CNAME para el otro.
+* PTR - El registro PTR funciona al revés (búsqueda inversa). Convierte direcciones IP en nombres de dominio válidos.
+* SOA - Proporciona información sobre la zona DNS correspondiente y la dirección de correo electrónico del contacto administrativo.
+
+El registro SOA se encuentra en el archivo de zona de un dominio y especifica quién es responsable del funcionamiento del dominio y cómo se administra la información DNS para el dominio.
+
+### Uso de los registros DNS para recopilar información 
+
+Podemos utilizar la herramienta dig para realizar un DNS lookup utilizando los registros DNS para solicitar la información deseada al servidor: 
+
+`$> dig [registro] [domino]`
+
+![image](https://user-images.githubusercontent.com/115948997/223603262-7a2e0709-b19f-4b7e-a3e0-705cfcb8f68d.png)
+
+### Configuraciones por defecto. 
+
+Existen muchos tipos de configuración diferentes para DNS. Por lo tanto, solo discutiremos los más importantes para ilustrar mejor el principio funcional (desde un punto de vista administrativo). Todos los servidores DNS funcionan con tres tipos diferentes de archivos de configuración:
+Un archivo de zona es un archivo de texto que describe una zona DNS con el formato de archivo BIND. En otras palabras, es un punto de delegación en el árbol de DNS. 
+
+Un archivo de zona describe una zona completamente. Debe haber precisamente un registro SOA y al menos un registro NS. El registro de recursos SOA generalmente se encuentra al principio de un archivo de zona. El objetivo principal de estas reglas globales es mejorar la legibilidad de los archivos de zona.
+Un error de sintaxis generalmente resulta en que todo el archivo de zona se considere inutilizable. El servidor de nombres se comporta de manera similar como si esta zona no existiera. Responde a consultas DNS con un mensaje de error SERVFAIL.
+
