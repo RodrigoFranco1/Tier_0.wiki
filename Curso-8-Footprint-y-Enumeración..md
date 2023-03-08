@@ -520,8 +520,17 @@ Podemos utilizar la herramienta dig para realizar un DNS lookup utilizando los r
 ### Configuraciones por defecto. 
 
 Existen muchos tipos de configuración diferentes para DNS. Por lo tanto, solo discutiremos los más importantes para ilustrar mejor el principio funcional (desde un punto de vista administrativo). Todos los servidores DNS funcionan con tres tipos diferentes de archivos de configuración:
+
+* archivos de configuración DNS locales
+* archivos de zona
+* archivos de resolución inversa de nombres
+
 Un archivo de zona es un archivo de texto que describe una zona DNS con el formato de archivo BIND. En otras palabras, es un punto de delegación en el árbol de DNS. 
 
-Un archivo de zona describe una zona completamente. Debe haber precisamente un registro SOA y al menos un registro NS. El registro de recursos SOA generalmente se encuentra al principio de un archivo de zona. El objetivo principal de estas reglas globales es mejorar la legibilidad de los archivos de zona.
-Un error de sintaxis generalmente resulta en que todo el archivo de zona se considere inutilizable. El servidor de nombres se comporta de manera similar como si esta zona no existiera. Responde a consultas DNS con un mensaje de error SERVFAIL.
+Un archivo de zona describe una zona completamente. Debe haber precisamente un registro SOA y al menos un registro NS. El registro de recursos SOA generalmente se encuentra al principio de un archivo de zona. 
+
+El objetivo principal de estas reglas globales es mejorar la legibilidad de los archivos de zona.
+Un error de sintaxis generalmente resulta en que todo el archivo de zona se considere inutilizable, el servidor de nombres se comporta de manera similar como si esta zona no existiera. 
+
+Responde a consultas DNS con un mensaje de error SERVFAIL.
 
