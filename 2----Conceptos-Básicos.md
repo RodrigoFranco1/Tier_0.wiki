@@ -136,6 +136,7 @@ Hay 65.535 puertos TCP y 65.535 puertos UDP diferentes, cada uno denotado por un
 *   443         (TCP)       SSL/TLS (HTTPS)  (Hypertext Transfer Protocol Secure /Protocolo seguro de transferencia de hipertexto)
 *   445             (TCP)   SMB    (Server Message Block / Protocolo del Bloque de mensajes del servidor)
 *   3389            (TCP)   RDP    (Remote Desktop Protocol / Protocolo de escritorio remoto)
+*   1433            (TCP)   TDS     (Tabular Data Stream (Databases))
 
 ## ¿Qué es un Servidor Web?
 
