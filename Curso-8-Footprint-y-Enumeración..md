@@ -529,3 +529,77 @@ Esto a menudo lleva a que se liberen elementos para que partes de la infraestruc
 * **allow-transfer - Define qué hosts pueden recibir transferencias de zona desde el servidor DNS.**
 * **zone-statistics - Recopila datos estadísticos de zonas.**
 
+### Enumeración del servicio - Recopilación de Información. 
+
+La enumeración en los servidores DNS se realiza como resultado de las solicitudes que enviamos. Por lo tanto, en primer lugar, el servidor DNS puede ser consultado sobre qué otros servidores de nombres son conocidos. 
+
+Hacemos esto usando el registro NS y la especificación del servidor DNS que queremos consultar usando el carácter @ . Esto se debe a que si hay otros servidores DNS, también podemos usarlos y consultar los registros. Sin embargo, otros servidores DNS pueden configurarse de manera diferente y, además, pueden ser permanentes para otras zonas.
+
+**Petición NS por Query**
+
+`$> dig ns [domain] @[ip-domain]`
+
+![image](https://user-images.githubusercontent.com/115948997/224059237-6a286f25-aedc-423a-89fb-b1d1a717ff03.png)
+
+A veces también es posible consultar la versión de un servidor DNS usando una consulta de clase CHAOS y tipo TXT. Sin embargo, esta entrada debe existir en el servidor DNS. Para ello, podríamos usar el siguiente comando:
+
+**Petición de Versión por Query**
+
+$> dig CH TXT version.bind [ip-domain]
+
+![image](https://user-images.githubusercontent.com/115948997/224059712-ac8d0ed8-21f6-4e04-bfeb-9c880973e410.png)
+
+
+**Todas las peticiones por Query**
+
+Podemos usar la opción ANY para ver todos los registros disponibles. Esto hará que el servidor nos muestre todas las entradas disponibles que esté dispuesto a revelar. Es importante tener en cuenta que no se mostrarán las entradas de zonas.
+
+`$> dig any [domain] @[ip-dominio]`
+
+![image](https://user-images.githubusercontent.com/115948997/224067609-971b4878-ab29-4207-9a67-f561b109c4ba.png)
+
+**Peticiones asincrónicas por query**
+
+La transferencia de zona se refiere a la transferencia de zonas a otro servidor en DNS, que generalmente ocurre sobre el puerto TCP 53. Este procedimiento se abrevia Asynchronous Full Transfer Zone (AXFR). 
+
+Dado que un fallo de DNS generalmente tiene graves consecuencias para una empresa, el archivo de zona se mantiene casi invariablemente idéntico en varios servidores de nombres.
+
+Cuando se realicen cambios, se debe garantizar que todos los servidores tengan los mismos datos. La sincronización entre los servidores involucrados se realiza por transferencia de zona. Usando una clave secreta rndc-key, los servidores se aseguran de comunicarse con su propio maestro o esclavo. 
+
+La transferencia de zona implica la mera transferencia de archivos o registros y la detección de discrepancias en los conjuntos de datos de los servidores involucrados.
+
+Los datos originales de una zona se encuentran en un servidor DNS, que se llama el servidor de nombres principal de esta zona. Sin embargo, para aumentar la confiabilidad, realizar una distribución de carga simple, o proteger el primario de ataques, uno o más servidores adicionales se instalan en la práctica en casi todos los casos, que se llaman servidores de nombres secundarios para esta zona. Para algunos dominios de nivel superior (TLD), es obligatorio hacer accesibles los archivos de zona de los dominios de segundo nivel en al menos dos servidores.
+
+Las entradas DNS generalmente solo se crean, modifican o eliminan en el primario. Esto se puede hacer editando manualmente el archivo de zona correspondiente o automáticamente mediante una actualización dinámica desde una base de datos. Un servidor DNS que sirve como fuente directa para sincronizar un archivo de zona se llama maestro. Un servidor DNS que obtiene datos de zona de un maestro se llama esclavo. Un primario es siempre un maestro, mientras que un secundario puede ser tanto un esclavo como un maestro.
+
+El esclavo obtiene el registro SOA de la zona relevante del maestro a ciertos intervalos, el llamado tiempo de actualización, generalmente una hora, y compara los números de serie. Si el número de serie del registro SOA del maestro es mayor que el del esclavo, los conjuntos de datos ya no coinciden.
+
+$> dig axfr [domain] @[ip-domain]
+
+![image](https://user-images.githubusercontent.com/115948997/224069611-528c2c40-7bef-4b9f-a720-c0ed1b6275cb.png)
+
+**Peticiones asincrónicas por query (desde segmento interno)**
+
+$> dig axfr [domain] @[ip-domain]
+
+![image](https://user-images.githubusercontent.com/115948997/224069953-fe4e0c34-9580-4f99-b754-3ae7f5212211.png)
+
+**Uso de un script personalizado para enumerar dominios y subdominios**
+
+Usando una de las listas de dominos de alto nivel más comunes tenemos el siguiente script que utiliza una lista de Seclists:
+
+`for sub in $(cat /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $[dominio u subdominio] @[ip-dominio]| grep -v ';\|SOA' | sed -r '/^\s*$/d' | grep $sub | tee -a subdomains.txt;done`
+
+El script anterior, nos puede dar una salida similar a: 
+
+![image](https://user-images.githubusercontent.com/115948997/224071172-60b624b7-03e1-4018-a095-98532b0ca44b.png)
+
+**Usando una herramienta automatizada para enumerar subdominios**
+
+DNSenum realiza una búsqueda de DNS inversa y una búsqueda de transferencia de zona para obtener una lista de nombres de subdominios y direcciones IP asociadas. También puede realizar búsquedas de registros DNS específicos, como registros de correo electrónico (MX) y registros de servidor de nombres (NS), y puede realizar ataques de fuerza bruta para descubrir nombres de subdominios ocultos.
+
+**$> dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb**
+
+![image](https://user-images.githubusercontent.com/115948997/224072022-6aa54340-4ae7-41fe-977b-15df77f012de.png)
+
+# Footprint de servicios mysql
