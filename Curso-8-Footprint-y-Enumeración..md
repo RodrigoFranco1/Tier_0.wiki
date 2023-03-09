@@ -509,7 +509,20 @@ Existen diferentes registros DNS que se utilizan para lanzar o estructurar petic
 
 El registro SOA se encuentra en el archivo de zona de un dominio y especifica quién es responsable del funcionamiento del dominio y cómo se administra la información DNS para el dominio.
 
-### Uso de los registros DNS para recopilar información 
+### Los archivos de zona. 
+
+Los archivos de zona hacen referencia a archivos de texto plano utilizados por el sistema de nombres de dominio (DNS) **para almacenar información sobre un dominio en particular. Estos archivos contienen registros de recursos (RR) que especifican información sobre los nombres de host y las direcciones IP asociadas con un dominio.**
+
+Un archivo de zona típico contiene registros para el nombre de dominio y todos sus subdominios, así como registros para los servidores de nombres autorizados que proporcionan información sobre el dominio. Los archivos de zona también pueden contener registros de recursos adicionales, como registros MX para el correo electrónico y registros TXT para la información de verificación de dominio.
+
+Los archivos de zona se utilizan en conjunto con los servidores de nombres de dominio para resolver las consultas de DNS de los clientes. Cuando un cliente solicita la dirección IP de un nombre de dominio en particular, el servidor de nombres de dominio busca en los archivos de zona correspondientes para encontrar la información solicitada y devuelve la respuesta al cliente.
+
+Los archivos de zona se pueden editar manualmente utilizando un editor de texto o una herramienta de edición de zona, o se pueden generar automáticamente utilizando herramientas de administración de DNS. Es importante asegurarse de que los archivos de zona sean precisos y estén actualizados para garantizar un funcionamiento adecuado del DNS y evitar problemas de resolución de nombres.
+
+![image](https://user-images.githubusercontent.com/115948997/224075300-919422de-4f34-4e0a-8e27-a4316828d253.png)
+
+
+### Uso de los registros DNS. 
 
 Podemos utilizar la herramienta dig para realizar un DNS lookup utilizando los registros DNS para solicitar la información deseada al servidor: 
 
