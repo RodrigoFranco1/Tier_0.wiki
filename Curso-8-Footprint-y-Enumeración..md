@@ -574,13 +574,13 @@ Las entradas DNS generalmente solo se crean, modifican o eliminan en el primario
 
 El esclavo obtiene el registro SOA de la zona relevante del maestro a ciertos intervalos, el llamado tiempo de actualización, generalmente una hora, y compara los números de serie. Si el número de serie del registro SOA del maestro es mayor que el del esclavo, los conjuntos de datos ya no coinciden.
 
-$> dig axfr [domain] @[ip-domain]
+`$> dig axfr [domain] @[ip-domain]`
 
 ![image](https://user-images.githubusercontent.com/115948997/224069611-528c2c40-7bef-4b9f-a720-c0ed1b6275cb.png)
 
 **Peticiones asincrónicas por query (desde segmento interno)**
 
-$> dig axfr [domain] @[ip-domain]
+`$> dig axfr [domain] @[ip-domain]`
 
 ![image](https://user-images.githubusercontent.com/115948997/224069953-fe4e0c34-9580-4f99-b754-3ae7f5212211.png)
 
@@ -598,7 +598,7 @@ El script anterior, nos puede dar una salida similar a:
 
 DNSenum realiza una búsqueda de DNS inversa y una búsqueda de transferencia de zona para obtener una lista de nombres de subdominios y direcciones IP asociadas. También puede realizar búsquedas de registros DNS específicos, como registros de correo electrónico (MX) y registros de servidor de nombres (NS), y puede realizar ataques de fuerza bruta para descubrir nombres de subdominios ocultos.
 
-**$> dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb**
+`$> dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb`
 
 ![image](https://user-images.githubusercontent.com/115948997/224072022-6aa54340-4ae7-41fe-977b-15df77f012de.png)
 
