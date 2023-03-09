@@ -111,7 +111,7 @@ Si usamos la misma técnica de escaneo en la lista predefinida, el comando se ve
 
 En este ejemplo, solo 3 de 7 hosts están activos. Recuerde, esto puede significar que los otros hosts ignoran las solicitudes de eco ICMP predeterminadas debido a sus configuraciones de firewall. Dado que Nmap no recibe una respuesta, marcando esos hosts como inactivos.
 
-### Escaneo de múltiples 
+### Escaneo de múltiples IP
 
 También puede suceder que solo necesitemos escanear una pequeña parte de una red. Una alternativa al método que utilizamos la última vez es especificar varias direcciones IP.
 
