@@ -178,7 +178,10 @@ Un exploit es un código o técnica que aprovecha una vulnerabilidad en un softw
 
 Un payload es la parte maliciosa de un ataque que realiza una acción no deseada en el sistema objetivo. Los payloads pueden incluir una amplia variedad de acciones maliciosas, desde la extracción de datos hasta la instalación de puertas traseras para un acceso futuro no autorizado.
 
+### Script 
 
+Un script es un conjunto de instrucciones o comandos que se escriben en un lenguaje de programación para realizar una tarea específica en un sistema informático. 
+Los scripts pueden automatizar tareas repetitivas, procesar datos o realizar operaciones complejas.
 
 
 
