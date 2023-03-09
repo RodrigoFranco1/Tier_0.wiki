@@ -517,20 +517,15 @@ Podemos utilizar la herramienta dig para realizar un DNS lookup utilizando los r
 
 ![image](https://user-images.githubusercontent.com/115948997/223603262-7a2e0709-b19f-4b7e-a3e0-705cfcb8f68d.png)
 
-### Configuraciones por defecto. 
+### Configuraciones Peligrosas. 
 
-Existen muchos tipos de configuración diferentes para DNS. Por lo tanto, solo discutiremos los más importantes para ilustrar mejor el principio funcional (desde un punto de vista administrativo). Todos los servidores DNS funcionan con tres tipos diferentes de archivos de configuración:
+Hay muchas maneras en que un servidor DNS puede ser atacado. Por ejemplo, una lista de vulnerabilidades dirigidas al servidor BIND9 se puede encontrar en  [SecurityTrails](https://securitytrails.com/blog/most-popular-types-dns-attacks) que proporciona una breve lista de los ataques más populares en los servidores DNS.
 
-* archivos de configuración DNS locales
-* archivos de zona
-* archivos de resolución inversa de nombres
+Algunas de las configuraciones que podemos ver a continuación conducen a estas vulnerabilidades, entre muchas otras. Debido a que el DNS puede volverse complicado y es fácil que los errores se introduzcan en este servicio, lo que obliga a un administrador a solucionar el problema hasta que encuentre una solución exacta. 
+Esto a menudo lleva a que se liberen elementos para que partes de la infraestructura funcionen según lo planeado y deseado. En tales casos, la funcionalidad tiene mayor prioridad que la seguridad, lo que conduce a errores de configuración y diferentes vulnerabilidades.
 
-Un archivo de zona es un archivo de texto que describe una zona DNS con el formato de archivo BIND. En otras palabras, es un punto de delegación en el árbol de DNS. 
-
-Un archivo de zona describe una zona completamente. Debe haber precisamente un registro SOA y al menos un registro NS. El registro de recursos SOA generalmente se encuentra al principio de un archivo de zona. 
-
-El objetivo principal de estas reglas globales es mejorar la legibilidad de los archivos de zona.
-Un error de sintaxis generalmente resulta en que todo el archivo de zona se considere inutilizable, el servidor de nombres se comporta de manera similar como si esta zona no existiera. 
-
-Responde a consultas DNS con un mensaje de error SERVFAIL.
+* **allow-query - Define qué hosts pueden enviar solicitudes al servidor DNS.**
+* **allow-recursion - Define qué hosts pueden enviar solicitudes recursivas al servidor DNS.**
+* **allow-transfer - Define qué hosts pueden recibir transferencias de zona desde el servidor DNS.**
+* **zone-statistics - Recopila datos estadísticos de zonas.**
 
