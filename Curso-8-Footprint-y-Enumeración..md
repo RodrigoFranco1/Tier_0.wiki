@@ -598,7 +598,7 @@ El script anterior, nos puede dar una salida similar a:
 
 DNSenum realiza una búsqueda de DNS inversa y una búsqueda de transferencia de zona para obtener una lista de nombres de subdominios y direcciones IP asociadas. También puede realizar búsquedas de registros DNS específicos, como registros de correo electrónico (MX) y registros de servidor de nombres (NS), y puede realizar ataques de fuerza bruta para descubrir nombres de subdominios ocultos.
 
-`$> dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb`
+`$> dnsenum --dnsserver [ip-domain] --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-110000.txt [domain]`
 
 ![image](https://user-images.githubusercontent.com/115948997/224072022-6aa54340-4ae7-41fe-977b-15df77f012de.png)
 
