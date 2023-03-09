@@ -157,3 +157,28 @@ Esta es una lista estandarizada de las 10 principales vulnerabilidades de aplica
 El Common Vulnerabilities and Exposures (CVE, Vulnerabilidades y exposiciones comunes), es una lista de información registrada sobre vulnerabilidades conocidas, en la que cada referencia tiene un número de identificación CVE-ID, descripción de la vulnerabilidad, que versiones del software están afectadas, posible solución al fallo (si existe) o como configurar para mitigar la vulnerabilidad y referencias a publicaciones o entradas de foros o blog donde se ha hecho pública la vulnerabilidad o se demuestra su explotación.
 
 Además suele también mostrarse un enlace directo a la información de la base de datos de vulnerabilidades del (NIST) en la que pueden conseguirse más detalles de la vulnerabilidad y su valoración. 
+
+### Amenaza
+
+Una amenaza es cualquier evento o circunstancia que tiene el potencial de causar daño o comprometer la seguridad de un sistema o una organización. Las amenazas pueden provenir de fuentes internas o externas, y pueden ser intencionales o no intencionales.
+
+### Vulnerabilidad
+
+Una vulnerabilidad es una debilidad o defecto en un sistema o software que puede ser explotado para comprometer su seguridad. Las vulnerabilidades pueden ser explotadas por atacantes para realizar acciones maliciosas, como acceder a información confidencial o tomar el control del sistema.
+
+### Malware
+
+Malware es un término genérico que se refiere a cualquier software malicioso diseñado para dañar, comprometer o controlar un sistema informático sin el conocimiento o consentimiento del usuario. Los tipos comunes de malware incluyen virus, troyanos, gusanos y spyware.
+
+### Exploit
+
+Un exploit es un código o técnica que aprovecha una vulnerabilidad en un software o sistema para lograr un comportamiento no deseado o malicioso. Los exploits a menudo se utilizan para comprometer la seguridad de un sistema y permitir que un atacante gane acceso no autorizado.
+
+### Payload 
+
+Un payload es la parte maliciosa de un ataque que realiza una acción no deseada en el sistema objetivo. Los payloads pueden incluir una amplia variedad de acciones maliciosas, desde la extracción de datos hasta la instalación de puertas traseras para un acceso futuro no autorizado.
+
+
+
+
+
