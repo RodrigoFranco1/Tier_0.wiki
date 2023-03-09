@@ -15,23 +15,23 @@ Los principios de enumeración se basan en algunas preguntas que facilitarán to
 
 Sin embargo, incluso lo que no podemos ver es relevante para nosotros y puede ser de gran importancia. La diferencia aquí es que empezamos a ver los componentes y aspectos que no son visibles a primera vista con nuestra experiencia.
 
-* ¿Qué podemos ver?
-* ¿Qué razones existen para verlo?
-* ¿Qué significa el hecho de ver lo que vemos?
-* ¿Qué ganamos con ello?
-* ¿Cómo vamos a usarlo?
-* ¿Qué no podemos ver?
-* ¿Qué razones puede haber para que no veamos?
-* ¿Qué significa el hecho de no poder ver lo que buscamos?
+* **¿Qué podemos ver?**
+* **¿Qué razones existen para verlo?**
+* **¿Qué significa el hecho de ver lo que vemos?**
+* **¿Qué ganamos con ello?**
+* **¿Cómo vamos a usarlo?**
+* **¿Qué no podemos ver?**
+* **¿Qué razones puede haber para que no veamos?**
+* **¿Qué significa el hecho de no poder ver lo que buscamos?**
 
 Un aspecto importante que no debe confundirse aquí es que siempre hay excepciones a las normas. Sin embargo, los principios no cambian. Otra ventaja de estos principios es que podemos ver en las tareas prácticas que no nos faltan habilidades de prueba de penetración sino comprensión técnica cuando de repente no sabemos cómo proceder porque nuestra tarea principal no es explotar las máquinas sino encontrar cómo pueden ser explotado.
 
 Los principios de la enumeración son: 
 
-1. Hay más de lo que parece, considera varios puntos de vista.
-2. Distinguir entre lo que vemos y lo que no vemos.
-3. Siempre hay formas de obtener más información. 
-4. Comprende el objetivo.
+**1. Hay más de lo que parece, considera varios puntos de vista.**
+**2. Distinguir entre lo que vemos y lo que no vemos.**
+**3. Siempre hay formas de obtener más información. **
+**4. Comprende el objetivo.**
 
 # Enumeración con Nmap. 
 
@@ -43,23 +43,23 @@ Está diseñado para escanear redes e identificar qué hosts están disponibles 
 
 La herramienta es una de las herramientas más utilizadas por los administradores de redes y especialistas en seguridad informática. Se utiliza para:
 
-* Auditoría de los aspectos de seguridad de las redes
-* Simular pruebas de penetración
-* Compruebe los ajustes y configuraciones de firewall e IDS
-* Tipos de conexiones posibles
-* Cartografía de redes
-* Análisis de respuesta
-* Identificar los puertos abiertos
-* Evaluación de la vulnerabilidad también.
+* **Auditoría de los aspectos de seguridad de las redes**
+* **Simular pruebas de penetración**
+* **Compruebe los ajustes y configuraciones de firewall e IDS**
+* **Tipos de conexiones posibles**
+* **Cartografía de redes**
+* **Análisis de respuesta**
+* **Identificar los puertos abiertos**
+* **Evaluación de la vulnerabilidad también.**
 
 ### Arquitectura de Nmap
 Nmap ofrece muchos tipos diferentes de escaneos que se pueden utilizar para obtener varios resultados sobre nuestros objetivos. Básicamente, Nmap se puede dividir en las siguientes técnicas de escaneo:
 
-Descubrimiento del anfitrión
-Exploración de puertos
-Enumeración y detección de servicio
-Detección de SO
-Interacción con el servicio de destino (Nmap Scripting Engine)
+* **Descubrimiento del anfitrión**
+* **Exploración de puertos**
+* **Enumeración y detección de servicio**
+* **Detección de SO**
+* **Interacción con el servicio de destino (Nmap Scripting Engine)**
 
 ### Syntaxis General: 
 
@@ -68,20 +68,20 @@ Interacción con el servicio de destino (Nmap Scripting Engine)
 Nmap ofrece muchas técnicas de escaneo diferentes, haciendo diferentes tipos de conexiones y usando paquetes estructurados diferentes para enviar. Aquí podemos ver todas las técnicas de escaneo que ofrece Nmap:
 
 TÉCNICAS DE ESCANEO:
-*   -sS/sT/sA/sW/sM: exploraciones TCP SYN/Connect()/ACK/Window/Maimon
-*   -sU: análisis UDP
-*   -sN/sF/sX: escaneos TCP Null, FIN y Xmas
-*   --scanflags <flags>: Personalizar banderas de escaneo TCP
-*   -sI <zombie host[:probeport]>: Exploración inactiva
-*   -sY/sZ: análisis SCTP INIT/COOKIE-ECHO
-*   -sO: exploración del protocolo IP
-*   -b <FTP relay host>: FTP bounce scan
+* **-sS/sT/sA/sW/sM: exploraciones TCP SYN/Connect()/ACK/Window/Maimon**
+* **-sU: análisis UDP**
+* **-sN/sF/sX: escaneos TCP Null, FIN y Xmas**
+* **--scanflags <flags>: Personalizar banderas de escaneo TCP**
+* **-sI <zombie host[:probeport]>: Exploración inactiva**
+* **-sY/sZ: análisis SCTP INIT/COOKIE-ECHO**
+* **-sO: exploración del protocolo IP**
+* **-b <FTP relay host>: FTP bounce scan**
 
 Por ejemplo, el escaneo TCP-SYN (-sS) es una de las configuraciones por defecto a menos que hayamos definido lo contrario y también es uno de los métodos de escaneo más populares. Este método de escaneo permite escanear varios miles de puertos por segundo. El escaneo TCP-SYN envía un paquete con la bandera SYN y, por lo tanto, nunca completa el handshake de tres vías, lo que resulta en no establecer una conexión TCP completa al puerto escaneado.
 
-* Si nuestro objetivo envía un paquete marcado SYN-ACK al puerto escaneado, Nmap detecta que el puerto está abierto.
-* Si el paquete recibe un indicador RST, es un indicador de que el puerto está cerrado.
-* Si Nmap no recibe un paquete de vuelta, lo mostrará como filtrado. Dependiendo de la configuración del firewall, ciertos paquetes pueden ser eliminados o ignorados por el firewall.
+* **Si nuestro objetivo envía un paquete marcado SYN-ACK al puerto escaneado, Nmap detecta que el puerto está abierto.**
+* **Si el paquete recibe un indicador RST, es un indicador de que el puerto está cerrado.**
+* **Si Nmap no recibe un paquete de vuelta, lo mostrará como filtrado. Dependiendo de la configuración del firewall, ciertos paquetes pueden ser eliminados o ignorados por el firewall.**
 
 ### Descubrimiento de Hosts: 
 
@@ -92,9 +92,9 @@ Siempre se recomienda almacenar cada escaneo. Esto se puede usar más tarde para
 
 `$> sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5`
 
-* 10.129.2.0/24 Rango de la red objetivo.
-* -sn | Desactiva el escaneo de puertos.
-* -oA tnet | Almacena los resultados en todos los formatos a partir del nombre 'tnet'.
+* **10.129.2.0/24 Rango de la red objetivo.**
+* **-sn | Desactiva el escaneo de puertos.**
+* **-oA tnet | Almacena los resultados en todos los formatos a partir del nombre 'tnet'.**
 
 ![image](https://user-images.githubusercontent.com/115948997/221775819-be1ed3f7-411e-4bc1-bb54-438f47e502f0.png)
 
@@ -153,12 +153,12 @@ Hay muchas configuraciones relacionadas con la seguridad que podemos hacer en ca
 Uno de estos mecanismos de autenticación es el usuario anónimo, esto se utiliza a menudo para permitir que todos en la red interna compartan archivos y datos sin acceder a los ordenadores de los demás. 
 En el archivo de configuración de vsFTPd, la configuración opcional que se puede agregar para el inicio de sesión anónimo y sus interacciones se ven así:
 
-* anonymous_enable=YES Permite el inicio de sesión anónimo
-* anon_upload_enable=YES Permite subir archivos de forma anónima
-* anon_mkdir_write_enable=YES Permite a los anónimos crear nuevos directorios
-* no_anon_password=YES No pedir una contraseña anónima
-* anon_root=/home/username/ftp Directorio para anónimo.
-* write_enable=YES Permitir el uso de comandos FTP: STOR, DELE, RNFR, RNTO, MKD, RMD, APPE y SITE
+* **anonymous_enable=YES Permite el inicio de sesión anónimo**
+* **anon_upload_enable=YES Permite subir archivos de forma anónima**
+* **anon_mkdir_write_enable=YES Permite a los anónimos crear nuevos directorios**
+* **no_anon_password=YES No pedir una contraseña anónima**
+* **anon_root=/home/username/ftp Directorio para anónimo.**
+* **write_enable=YES Permitir el uso de comandos FTP: STOR, DELE, RNFR, RNTO, MKD, RMD, APPE y SITE**
 
 ![image](https://user-images.githubusercontent.com/115948997/221689513-9ae54694-c625-4041-b049-53ceb4b9c29c.png)
 
@@ -174,12 +174,12 @@ Una de las configuraciones más comunes de los servidores FTP es permitir el acc
 
 ### Comandos para trabajar con FTP
 
-* connect - Establece el host remoto, y opcionalmente el puerto, para las transferencias de archivos.
-* get - Transfiere un archivo o conjunto de archivos desde el host remoto al host local.
-* put - Transfiere un archivo o conjunto de archivos desde el host local al host remoto.
-* quit o exit - Sale de ftp.
-* status -  Muestra el estado actual de ftp, incluyendo el modo de transferencia actual (ascii o binario), estado de conexión y así sucesivamente.
-* verbose - Activa o desactiva el modo detallado, que muestra información adicional durante la transferencia de archivos.
+* **connect - Establece el host remoto, y opcionalmente el puerto, para las transferencias de archivos.**
+* **get - Transfiere un archivo o conjunto de archivos desde el host remoto al host local.**
+* **put - Transfiere un archivo o conjunto de archivos desde el host local al host remoto.**
+* **quit o exit - Sale de ftp.**
+* **status -  Muestra el estado actual de ftp, incluyendo el modo de transferencia actual (ascii o binario), estado de conexión y así sucesivamente.**
+* **verbose - Activa o desactiva el modo detallado, que muestra información adicional durante la transferencia de archivos.**
 
 ### Enumeración FTP - Login anónimo y enumeración del contenido. 
 
@@ -250,13 +250,13 @@ Sin embargo, CIFS es la extensión del protocolo SMB. Así que cuando pasamos co
 
 Hay varias versiones de SMB, incluyendo versiones obsoletas que todavía se utilizan en infraestructuras específicas que han sufrido múltiples cambios con cada nueva versión.
 
-* CIFS Windows NT 4.0 - Comunicación a través de la interfaz NetBIOS
-* SMB 1.0 Windows 2000 - Conexión directa vía TCP
-* SMB 2.0 Windows Vista, Windows Server 2008 - Actualizaciones de rendimiento, firma de mensajes mejorada, función de almacenamiento en caché
-* SMB 2.1 Windows 7, Windows Server 2008 R2 - Mecanismos de bloqueo
-* SMB 3.0 Windows 8, Windows Server 2012 - Conexiones multicanal, cifrado de extremo a extremo, acceso de almacenamiento remoto
-* SMB 3.0.2 Windows 8.1, Windows Server 2012 R2	
-* SMB 3.1.1 Windows 10 - comprobación de integridad de Windows Server 2016, cifrado AES-128
+* **CIFS Windows NT 4.0 - Comunicación a través de la interfaz NetBIOS**
+* **SMB 1.0 Windows 2000 - Conexión directa vía TCP**
+* **SMB 2.0 Windows Vista, Windows Server 2008 - Actualizaciones de rendimiento, firma de mensajes mejorada, función de almacenamiento en caché**
+* **SMB 2.1 Windows 7, Windows Server 2008 R2 - Mecanismos de bloqueo**
+* **SMB 3.0 Windows 8, Windows Server 2012 - Conexiones multicanal, cifrado de extremo a extremo, acceso de almacenamiento remoto**
+* **SMB 3.0.2 Windows 8.1, Windows Server 2012 R2	**
+* **SMB 3.1.1 Windows 10 - comprobación de integridad de Windows Server 2016, cifrado AES-128**
 
 Con la versión 3 de SMB, el servidor Samba recibió la capacidad de ser miembro por defecto en los dominios de Active Directory y con la versión 4, Samba incluso proporciona un controlador de dominio de Active Directory. 
 
@@ -285,17 +285,17 @@ Los parámetros globales son la configuración del servidor SMB que se utiliza p
 
 Veamos algunas de las configuraciones para entender cómo se configuran los recursos compartidos en Samba.
 
-* [sharename] - El nombre del recurso compartido de red.
-* workgroup = WORKGROUP/DOMAIN - Grupo de trabajo que aparecerá cuando los clientes consulten.
-* path = /ruta/aqui/  - El directorio al que se debe dar acceso al usuario.
-* server string = STRING - Cadena que aparecerá cuando se inicie una conexión.
-* unix password sync = yes - ¿Usa la contraseña del sistema como la contraseña de SMB?
-* usershare allow guests = yes - ¿Permitir a usuarios no autenticados acceder a compartidos definidos?
-* map to guest = bad user - ¿Qué hacer cuando una solicitud de inicio de sesión de usuario no coincide con un usuario válido de UNIX?
-* browseable = yes - ¿Debería aparecer esta acción en la lista de acciones disponibles?
-* guest ok = yes - ¿Permite conectarse al servicio sin usar una contraseña?
-* read only = yes - ¿Permite a los usuarios leer solo archivos?
-* create mask = 0700 - ¿Qué permisos se deben establecer para los archivos recién creados?
+* **[sharename] - El nombre del recurso compartido de red.**
+* **workgroup = WORKGROUP/DOMAIN - Grupo de trabajo que aparecerá cuando los clientes consulten.**
+* **path = /ruta/aqui/  - El directorio al que se debe dar acceso al usuario.**
+* **server string = STRING - Cadena que aparecerá cuando se inicie una conexión.**
+* **unix password sync = yes - ¿Usa la contraseña del sistema como la contraseña de SMB?**
+* **usershare allow guests = yes - ¿Permitir a usuarios no autenticados acceder a compartidos definidos?**
+* **map to guest = bad user - ¿Qué hacer cuando una solicitud de inicio de sesión de usuario no coincide con un usuario válido de UNIX?**
+* **browseable = yes - ¿Debería aparecer esta acción en la lista de acciones disponibles?**
+* **guest ok = yes - ¿Permite conectarse al servicio sin usar una contraseña?**
+* **read only = yes - ¿Permite a los usuarios leer solo archivos?**
+* **create mask = 0700 - ¿Qué permisos se deben establecer para los archivos recién creados?**
 
 ### Configuraciones Peligrosas.
 
@@ -304,16 +304,16 @@ Tomemos la configuración "browseable = yes" como ejemplo, si como administrador
 
 Si el empleado puede navegar a través de las acciones, el atacante también podrá hacerlo después de un acceso exitoso.
 
-* browseable = yes - Permitir la lista de acciones disponibles en la acción actual?
-* read only = no - Prohibir la creación y modificación de archivos?
-* writable = yes - Permite a los usuarios crear y modificar archivos
-* guest ok = yes - Permite conectarse al servicio sin usar una contraseña
-* enable privileges = yes - Privilegios asignados a un SID específico
-* create mask = 0777 - ¿Qué permisos se deben asignar a los archivos recién creados?
-* directory mask = 0777 - ¿Qué permisos se deben asignar a los directorios recién creados?
-* logon script = script.sh - ¿Qué script necesita ser ejecutado en el inicio de sesión del usuario?
-* magic script = script.sh - ¿Qué script debe ejecutarse cuando se cierra el script?
-* magic output = script.out - ¿Dónde se debe almacenar la salida del script mágico?
+* **browseable = yes - Permitir la lista de acciones disponibles en la acción actual?**
+* **read only = no - Prohibir la creación y modificación de archivos?**
+* **writable = yes - Permite a los usuarios crear y modificar archivos**
+* **guest ok = yes - Permite conectarse al servicio sin usar una contraseña**
+* **enable privileges = yes - Privilegios asignados a un SID específico**
+* **create mask = 0777 - ¿Qué permisos se deben asignar a los archivos recién creados?**
+* **directory mask = 0777 - ¿Qué permisos se deben asignar a los directorios recién creados?**
+* **logon script = script.sh - ¿Qué script necesita ser ejecutado en el inicio de sesión del usuario?**
+* **magic script = script.sh - ¿Qué script debe ejecutarse cuando se cierra el script?**
+* **magic output = script.out - ¿Dónde se debe almacenar la salida del script mágico?**
 
 ### Enumeración de SMB - Conexión y navegación por el servicio. 
 
@@ -364,13 +364,13 @@ La llamada de procedimiento remoto (RPC) es un concepto y, por lo tanto, tambié
 
 rpcclient nos ofrece muchas peticiones diferentes con las que podemos ejecutar funciones específicas en el servidor SMB para obtener información y podemos encontrar una lista completa de todas estas funciones en la página de manual de rpcclient.
 
-* srvinfo - información del servidor.
-* enumdomains - Enumera todos los dominios desplegados en la red.
-* querydominfo - Proporciona información de dominio, servidor y usuario de dominios desplegados.
-* netshareenumall - Enumera todas las acciones disponibles.
-* netsharegetinfo [recurso] - Proporciona información sobre una acción específica.
-* enumdomusers - Enumera todos los usuarios del dominio.
-* queryuser [RID] - Proporciona información sobre un usuario específico.
+* **srvinfo - información del servidor.**
+* **enumdomains - Enumera todos los dominios desplegados en la red.**
+* **querydominfo - Proporciona información de dominio, servidor y usuario de dominios desplegados.**
+* **netshareenumall - Enumera todas las acciones disponibles.**
+* **netsharegetinfo [recurso] - Proporciona información sobre una acción específica.**
+* **enumdomusers - Enumera todos los usuarios del dominio.**
+* **queryuser [RID] - Proporciona información sobre un usuario específico.**
 
 ### Ejemplos de ejecución rpcclient. 
 
@@ -471,18 +471,18 @@ El DNS es un sistema para resolver nombres de computadoras en direcciones IP, Lo
 
 Hay varios tipos de servidores DNS que se utilizan en todo el mundo:
 
-* DNS Root Server - Los servidores raíz del DNS son responsables de los dominios de nivel superior (TLD). Como última instancia, solo se solicitan si el servidor de nombres no responde. Por lo tanto, un servidor raíz es una interfaz central entre los usuarios y el contenido en Internet, ya que vincula el dominio y la dirección IP. 
-El Internet Corporation for Assigned Names and Numbers (ICANN) coordina el trabajo de los servidores de nombres raíz y hay 13 servidores raíz de este tipo en todo el mundo. 
+* **DNS Root Server - Los servidores raíz del DNS son responsables de los dominios de nivel superior (TLD). Como última instancia, solo se solicitan si el servidor de nombres no responde. Por lo tanto, un servidor raíz es una interfaz central entre los usuarios y el contenido en Internet, ya que vincula el dominio y la dirección IP. **
+* **El Internet Corporation for Assigned Names and Numbers (ICANN) coordina el trabajo de los servidores de nombres raíz y hay 13 servidores raíz de este tipo en todo el mundo.**
 
-* Authoritative Nameserver - Estos servidores tienen autoridad únicamente para una zona en particular. Solo responden a consultas de su área de responsabilidad, y su información es vinculante. Si un servidor de nombres autoritativo no puede responder a la consulta de un cliente, el servidor de nombres raíz toma el control en ese momento.
+* **Authoritative Nameserver - Estos servidores tienen autoridad únicamente para una zona en particular. Solo responden a consultas de su área de responsabilidad, y su información es vinculante. Si un servidor de nombres autoritativo no puede responder a la consulta de un cliente, el servidor de nombres raíz toma el control en ese momento.**
 
-* Non-authoritative Nameserver - Estos servidores no son responsables de una zona DNS en particular. En simplemente recopilan información sobre zonas DNS específicas, que se realiza mediante consultas DNS recursivas o iterativas.
+* **Non-authoritative Nameserver - Estos servidores no son responsables de una zona DNS en particular. En simplemente recopilan información sobre zonas DNS específicas, que se realiza mediante consultas DNS recursivas o iterativas.**
 
-* Caching DNS Server - Los servidores DNS almacenan en caché información de otros servidores DNS durante un período especificado. El servidor de nombres autoritativo determina la duración de este almacenamiento.
+* **Caching DNS Server - Los servidores DNS almacenan en caché información de otros servidores DNS durante un período especificado. El servidor de nombres autoritativo determina la duración de este almacenamiento.**
 
-* Forwarding Server - Estos realizan solo una función: reenvían consultas DNS a otro servidor DNS.
+* **Forwarding Server - Estos realizan solo una función: reenvían consultas DNS a otro servidor DNS.**
 
-* Resolvers - Los Resolvers no son servidores DNS autoritativos, pero realizan la resolución de nombres localmente en el equipo o enrutador.
+* **Resolvers - Los Resolvers no son servidores DNS autoritativos, pero realizan la resolución de nombres localmente en el equipo o enrutador.**
 
 El DNS está (por lo regular) sin cifrar. Por lo tanto, los dispositivos de la WLAN local y los proveedores de Internet pueden interactuar o espiar las consultas DNS. 
 
@@ -498,14 +498,14 @@ En la siguiente imagen podemos observar los diferentes niveles según el nivel d
 
 Existen diferentes registros DNS que se utilizan para lanzar o estructurar peticiones a los servidores web que pueden resultar en diferentes tareas. 
 
-* A - Devuelve una dirección IPv4 del dominio solicitado como resultado.
-* AAAA - Devuelve una dirección IPv6 del dominio solicitado.
-* MX - Devuelve los servidores de correo responsables como resultado.
-* NS - Devuelve los servidores DNS (servidores de nombres) del dominio.
-* TXT - Este registro puede contener información diversa. El todoterreno se puede utilizar, por ejemplo, para validar la consola de búsqueda de Google o validar certificados SSL. Además, las entradas SPF y DMARC están configuradas para validar el tráfico de correo y protegerlo del spam.
-* CNAME - Este registro sirve como alias. Si el dominio www.hackthebox.eu debe apuntar a la misma IP, y creamos un registro A para uno y un registro CNAME para el otro.
-* PTR - El registro PTR funciona al revés (búsqueda inversa). Convierte direcciones IP en nombres de dominio válidos.
-* SOA - Proporciona información sobre la zona DNS correspondiente y la dirección de correo electrónico del contacto administrativo.
+* **A - Devuelve una dirección IPv4 del dominio solicitado como resultado.**
+* **AAAA - Devuelve una dirección IPv6 del dominio solicitado.**
+* **MX - Devuelve los servidores de correo responsables como resultado.**
+* **NS - Devuelve los servidores DNS (servidores de nombres) del dominio.**
+* **TXT - Este registro puede contener información diversa. El todoterreno se puede utilizar, por ejemplo, para validar la consola de búsqueda de Google o validar certificados SSL. Además, las entradas SPF y DMARC están configuradas para validar el tráfico de correo y protegerlo del spam.**
+* **CNAME - Este registro sirve como alias. Si el dominio www.hackthebox.eu debe apuntar a la misma IP, y creamos un registro A para uno y un registro CNAME para el otro.**
+* **PTR - El registro PTR funciona al revés (búsqueda inversa). Convierte direcciones IP en nombres de dominio válidos.**
+* **SOA - Proporciona información sobre la zona DNS correspondiente y la dirección de correo electrónico del contacto administrativo.**
 
 El registro SOA se encuentra en el archivo de zona de un dominio y especifica quién es responsable del funcionamiento del dominio y cómo se administra la información DNS para el dominio.
 
