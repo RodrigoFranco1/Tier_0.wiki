@@ -139,3 +139,22 @@ Además de personalizar el mensaje, podemos personalizar su entorno terminal con
 El prompt de bash también se puede personalizar y cambiar a nuestras propias necesidades. El ajuste del prompt de bash está fuera del alcance de este módulo. 
 Sin embargo, podemos ver el [bashrcgenerator](https://bashrcgenerator.com) y la [Powerline](https://github.com/powerline/powerline), que nos da la posibilidad de adaptar nuestra rapidez a nuestras necesidades.
 
+# Uso de comandos para conseguir ayuda
+
+Siempre tropezaremos con herramientas cuyos parámetros no conocemos de memoria o herramientas que nunca hemos trabajado antes. 
+Por lo tanto, es vital saber cómo podemos obtener una guía para familiarizarnos con esas herramientas. 
+
+Las dos primeras formas son las páginas de manual y las funciones de ayuda, siempre es una buena idea familiarizarnos con la herramienta que queremos probar. También aprenderemos algunos trucos posibles con algunas de las herramientas que pensamos que no eran posibles. En las páginas de manual, encontraremos explicaciones detalladas sobre la herramienta y sus argumentos.
+
+### man 
+
+`$> man <herramienta>`
+
+![image](https://user-images.githubusercontent.com/115948997/224373690-272e447c-873b-4c4f-93ec-0f37e63d7ef1.png)
+
+### Argumento --help
+
+`$> <herramienta> --help`
+
+![image](https://user-images.githubusercontent.com/115948997/224373993-362d2394-5bb7-4b8e-a4da-d9e2972926f5.png)
+
