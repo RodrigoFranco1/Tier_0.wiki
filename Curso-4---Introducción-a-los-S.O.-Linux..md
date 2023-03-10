@@ -38,4 +38,32 @@ El sistema operativo Android general que se ejecuta en teléfonos inteligentes y
 * Window Manager - También conocido como interfaz gráfica de usuario (GUI). Hay muchas opciones, incluyendo GNOME, KDE, MATE, Unity y Cinnamon. Un entorno de escritorio generalmente tiene varias aplicaciones, incluidos los navegadores web y de archivos. Estos permiten al usuario acceder y administrar las características y servicios esenciales y de acceso frecuente de un sistema operativo.
 * Utilidades - Las aplicaciones o utilidades son programas que realizan funciones particulares para el usuario u otro programa.
 
+# Arquitectura Linux
+
+**El sistema operativo Linux se puede dividir en capas:**
+
+* Hardware - Dispositivos periféricos como la RAM del sistema, el disco duro, la CPU y otros.
+* Núcleo - El núcleo del sistema operativo Linux cuya función es virtualizar y controlar recursos comunes de hardware como CPU, memoria asignada, datos accedidos y otros. El kernel da a cada proceso sus propios recursos virtuales y previene/mitiga conflictos entre diferentes procesos.
+* Shell - Una interfaz de línea de comandos (CLI), también conocida como shell en la que un usuario puede introducir comandos para ejecutar las funciones del núcleo.
+* Utilidades - del sistema Pone a disposición del usuario toda la funcionalidad del sistema operativo.
+
 ![image](https://user-images.githubusercontent.com/115948997/224355576-5442f76f-c405-495c-b7a7-5baff88b87f8.png)
+
+# **Jerarquía del Sistema de Archivos. **
+El sistema operativo Linux está estructurado en una jerarquía tipo árbol y está documentado en el Filesystem Hierarchy Standard (FHS). Linux está estructurado con los siguientes directorios estándar de nivel superior:
+
+* / - El directorio de nivel superior es el sistema de archivos raíz y contiene todos los archivos necesarios para arrancar el sistema operativo antes de montar otros sistemas de archivos, así como los archivos necesarios para arrancar los otros sistemas de archivos. Después del arranque, todos los demás sistemas de archivos se montan en puntos de montaje estándar como subdirectorios de la raíz.
+* /bin - Contiene los comandos binarios esenciales.
+* /boot - Consiste en el gestor de arranque estático, el ejecutable del kernel y los archivos necesarios para arrancar el sistema operativo Linux.
+* /dev - Contiene archivos de dispositivos para facilitar el acceso a cada dispositivo de hardware conectado al sistema.
+* /etc - Archivos de configuración del sistema local. Los archivos de configuración para aplicaciones instaladas también se pueden guardar aquí.
+* /home - Cada usuario del sistema tiene un subdirectorio aquí para almacenamiento.
+* /lib - Archivos de biblioteca compartida necesarios para el arranque del sistema.
+* /media - Los dispositivos de medios extraíbles externos tales como unidades USB se montan aquí.
+* /mnt - Punto de montaje temporal para sistemas de archivos normales.
+* /opt - Los archivos opcionales como las herramientas de terceros se pueden guardar aquí.
+* /root - El directorio de inicio para el usuario root.
+* /sbin - Este directorio contiene ejecutables usados para la administración del sistema (archivos binarios del sistema).
+* /tmp - El sistema operativo y muchos programas usan este directorio para almacenar archivos temporales. Este directorio generalmente se borra al arrancar el sistema y puede eliminarse en otros momentos sin previo aviso.
+* /usr - Contiene ejecutables, bibliotecas, archivos man, etc.
+* /var - Este directorio contiene archivos de datos variables como archivos de registro, buzones de correo electrónico, archivos relacionados con aplicaciones web, archivos cron y más.
