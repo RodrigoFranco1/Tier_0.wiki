@@ -170,6 +170,8 @@ También tenemos una versión corta de esta opción con -h
 
 Dado que vamos a trabajar con muchos sistemas Linux diferentes, necesitamos aprender la estructura y la información sobre el sistema, sus procesos, configuraciones de red, usuarios, directorios, configuraciones de usuario y los parámetros correspondientes.
 
+## Lista de comandos
+
 Aquí hay una lista de las herramientas necesarias que nos ayudarán a obtener la información anterior. La mayoría de ellas están instaladas por defecto.
 
 * whoami - Muestra el nombre de usuario actual.
@@ -189,7 +191,7 @@ Aquí hay una lista de las herramientas necesarias que nos ayudarán a obtener l
 * lsof - Listas de archivos abiertos.
 * lspci - Lista los dispositivos PCI.
 
-Algunos ejemplos: 
+## Algunos ejemplos: 
 
 `$> hostname`
 
