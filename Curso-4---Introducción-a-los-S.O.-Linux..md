@@ -86,7 +86,7 @@ El shell más utilizado en Linux es el Bourne-Again Shell **(BASH)**, y es parte
 El shell nos da muchas más posibilidades de interactuar con programas y procesos para obtener información más rápido, además, muchos procesos se pueden automatizar fácilmente con scripts pequeños o más grandes que hacen el trabajo manual mucho más fácil.
 Además de Bash, también existen otras conchas como Tcsh/Csh, Ksh, Zsh, Fish shell y otros.
 
-## Descripción del Prompt
+### Descripción del Prompt
 
 El prompt es una cadena de caracteres que se muestra en la pantalla del terminal que indica que el sistema está listo para nuestra entrada de datos. Normalmente incluye información como el usuario actual, el nombre del equipo y el directorio de trabajo actual. El indicador se muestra generalmente en una nueva línea, y el cursor se coloca después del indicador, listo para que el usuario comience a escribir un comando.
 
@@ -146,14 +146,14 @@ Por lo tanto, es vital saber cómo podemos obtener una guía para familiarizarno
 
 Las dos primeras formas son las páginas de manual y las funciones de ayuda, siempre es una buena idea familiarizarnos con la herramienta que queremos probar. También aprenderemos algunos trucos posibles con algunas de las herramientas que pensamos que no eran posibles.
 
-## man 
+### man 
 En las páginas de manual, encontraremos explicaciones detalladas sobre la herramienta y sus argumentos.
 
 `$> man <herramienta>`
 
 ![image](https://user-images.githubusercontent.com/115948997/224373690-272e447c-873b-4c4f-93ec-0f37e63d7ef1.png)
 
-## Argumento --help
+### Argumento --help
 El argumento help, encontraremos explicaciones resumidas y ejemplos de uso sobre la herramienta y sus argumentos.
 
 `$> <herramienta> --help`
@@ -170,7 +170,7 @@ También tenemos una versión corta de esta opción con -h
 
 Dado que vamos a trabajar con muchos sistemas Linux diferentes, necesitamos aprender la estructura y la información sobre el sistema, sus procesos, configuraciones de red, usuarios, directorios, configuraciones de usuario y los parámetros correspondientes.
 
-## Lista de comandos
+### Lista de comandos
 
 Aquí hay una lista de las herramientas necesarias que nos ayudarán a obtener la información anterior. La mayoría de ellas están instaladas por defecto.
 
@@ -191,7 +191,7 @@ Aquí hay una lista de las herramientas necesarias que nos ayudarán a obtener l
 * lsof - Listas de archivos abiertos.
 * lspci - Lista los dispositivos PCI.
 
-## Algunos ejemplos: 
+### Algunos ejemplos: 
 
 `$> hostname`
 
