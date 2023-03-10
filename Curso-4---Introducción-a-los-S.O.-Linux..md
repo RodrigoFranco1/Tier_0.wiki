@@ -144,17 +144,23 @@ Sin embargo, podemos ver el [bashrcgenerator](https://bashrcgenerator.com) y la 
 Siempre tropezaremos con herramientas cuyos parámetros no conocemos de memoria o herramientas que nunca hemos trabajado antes. 
 Por lo tanto, es vital saber cómo podemos obtener una guía para familiarizarnos con esas herramientas. 
 
-Las dos primeras formas son las páginas de manual y las funciones de ayuda, siempre es una buena idea familiarizarnos con la herramienta que queremos probar. También aprenderemos algunos trucos posibles con algunas de las herramientas que pensamos que no eran posibles. En las páginas de manual, encontraremos explicaciones detalladas sobre la herramienta y sus argumentos.
+Las dos primeras formas son las páginas de manual y las funciones de ayuda, siempre es una buena idea familiarizarnos con la herramienta que queremos probar. También aprenderemos algunos trucos posibles con algunas de las herramientas que pensamos que no eran posibles.
 
 ## man 
+En las páginas de manual, encontraremos explicaciones detalladas sobre la herramienta y sus argumentos.
 
 `$> man <herramienta>`
 
 ![image](https://user-images.githubusercontent.com/115948997/224373690-272e447c-873b-4c4f-93ec-0f37e63d7ef1.png)
 
 ## Argumento --help
+El argumento help, encontraremos explicaciones resumidas y ejemplos de uso sobre la herramienta y sus argumentos.
 
 `$> <herramienta> --help`
 
 ![image](https://user-images.githubusercontent.com/115948997/224373993-362d2394-5bb7-4b8e-a4da-d9e2972926f5.png)
 
+También tenemos una versión corta de esta opción con -h 
+`$> <herramienta> -h`
+
+![image](https://user-images.githubusercontent.com/115948997/224374953-60503d67-d1c1-405f-8e14-7cc6b2373b65.png)
