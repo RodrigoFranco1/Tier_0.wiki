@@ -67,3 +67,75 @@ El sistema operativo Linux está estructurado en una jerarquía tipo árbol y es
 * /tmp - El sistema operativo y muchos programas usan este directorio para almacenar archivos temporales. Este directorio generalmente se borra al arrancar el sistema y puede eliminarse en otros momentos sin previo aviso.
 * /usr - Contiene ejecutables, bibliotecas, archivos man, etc.
 * /var - Este directorio contiene archivos de datos variables como archivos de registro, buzones de correo electrónico, archivos relacionados con aplicaciones web, archivos cron y más.
+
+![image](https://user-images.githubusercontent.com/115948997/224357676-aedc1134-87e7-47a8-ac05-9c544dede11d.png)
+
+# Introducción a Shell
+
+Es crucial aprender a usar el shell de Linux, ya que si queremos administrar alguno de estos sistemas en algún momento, nos veremos con la necesidad de saber utilizar el cli, además de que son mas comunes los servidores y herramientas en este sistema en los entornos empresariales y de desarrollo. 
+
+Linux es menos propenso a errores en comparación con los servidores de Windows. Por ejemplo, los servidores web a menudo se basan en Linux. Saber cómo usar el sistema operativo para controlarlo efectivamente requiere comprender y dominar la parte esencial de Linux, el Shell. Cuando cambiamos de Windows a Linux por primera vez, se ve algo como esto:
+
+![image](https://user-images.githubusercontent.com/115948997/224359905-71e40d71-04b7-46a5-a1c1-6d1483b4d2c7.png)
+
+Un terminal Linux, también llamado shell o línea de comandos, proporciona una interfaz de entrada/salida (I/O) basada en texto entre los usuarios y el núcleo de un sistema operativo. El término consola también es típico pero no se refiere a una ventana sino a una pantalla en modo texto.
+
+En la ventana de terminal, se pueden ejecutar comandos para controlar el sistema. Podemos pensar en una shell como una interfaz gráfica de usuario basada en texto en la que ingresamos comandos para realizar acciones como navegar a otros directorios, trabajar con archivos y obtener información del sistema, pero con muchas más funcionalidades.
+
+El shell más utilizado en Linux es el Bourne-Again Shell **(BASH)**, y es parte del proyecto GNU. Todo lo que hacemos a través de una interfaz gráfica de usuario lo podemos hacer con la shell. 
+El shell nos da muchas más posibilidades de interactuar con programas y procesos para obtener información más rápido, además, muchos procesos se pueden automatizar fácilmente con scripts pequeños o más grandes que hacen el trabajo manual mucho más fácil.
+Además de Bash, también existen otras conchas como Tcsh/Csh, Ksh, Zsh, Fish shell y otros.
+
+### Descripción del Prompt de la shell
+
+El prompt es una cadena de caracteres que se muestra en la pantalla del terminal que indica que el sistema está listo para nuestra entrada de datos. Normalmente incluye información como el usuario actual, el nombre del equipo y el directorio de trabajo actual. El indicador se muestra generalmente en una nueva línea, y el cursor se coloca después del indicador, listo para que el usuario comience a escribir un comando.
+
+Se puede personalizar para proporcionar información útil al usuario. El formato puede ser algo como esto:
+
+![image](https://user-images.githubusercontent.com/115948997/224361575-ff644a86-1377-4777-b7d3-72095278c8b3.png)
+
+Cuando nos encontremos en el directorio de inicio (home) para un usuario, el prompt estará marcado con una tilde <~> y será la carpeta predeterminada de trabajo al iniciar sesión.
+
+![image](https://user-images.githubusercontent.com/115948997/224362177-a933eade-2d3b-4d77-92d7-53d6d80943ed.png)
+
+También tendremos el signo de dólar, en este caso, significa un usuario en particular. Tan pronto como iniciamos sesión como usuario root, el carácter cambia de un <~> a un numeral <#> y se ve así:
+
+![image](https://user-images.githubusercontent.com/115948997/224363390-7a236f93-8be9-42ad-bfa3-a25807099ca4.png)
+
+Por ejemplo, cuando subimos y ejecutamos un shell en el sistema de destino, es posible que no veamos el nombre de usuario, el nombre de host y el directorio de trabajo actual. Esto puede deberse a que la variable PS1 del entorno no se ha configurado correctamente. En este caso, veremos las siguientes indicaciones:
+
+**Shell Privilegiada**
+
+![image](https://user-images.githubusercontent.com/115948997/224364042-1c1fa6b4-3e0c-4300-84ab-246e9f83aaaf.png)
+
+**Shell Sin Privilegios**
+
+![image](https://user-images.githubusercontent.com/115948997/224363954-dd82aded-4058-45df-ba2f-0b97da738f43.png)
+
+Además de proporcionar información básica como el usuario actual y el directorio de trabajo, podemos personalizar el prompt para mostrar otra información en el indicador, como la fecha y la hora, la dirección IP, el estado de salida del último comando y más. 
+Esto es especialmente útil para nosotros durante nuestras pruebas de penetración porque podemos utilizar diversas herramientas y posibilidades como el script o el archivo .bash_history para filtrar e imprimir todos los comandos que utilizamos y ordenarlos por fecha y hora. 
+
+Por ejemplo, el indicador podría configurarse para mostrar la ruta completa del directorio de trabajo actual en lugar del nombre del directorio actual, que también puede incluir la dirección IP del destino si trabajamos organizados.
+El prompt puede ser personalizado usando caracteres especiales y variables en el archivo de configuración del shell (.bashrc para el shell de Bash). 
+
+Por ejemplo, podemos usar: el carácter /u para representar el nombre de usuario actual,  /h para el nombre de host, y /w para el directorio de trabajo actual.
+
+* /d - Fecha (lun feb 6)
+* /D{%Y-%m-%d} - Fecha (AAAA-MM-DD)
+* /H - Nombre de host completo
+* /j - Número de puestos de trabajo gestionados por el shell
+* /n - Newline
+* /r - Retorno en carruaje
+* /s - Nombre de la concha
+* /t - Tiempo actual 24 horas (HH:MM:SS)
+* /T - Tiempo actual 12 horas (HH:MM:SS)
+* /@ - Hora actual
+* /u - Nombre de usuario actual
+* /w - Ruta completa del directorio de trabajo actual
+
+Personalizar el prompt puede ser una forma útil de hacer que su experiencia terminal sea más eficiente. También puede ser una herramienta útil para la solución de problemas, ya que puede proporcionar información importante sobre el estado del sistema en cualquier momento dado.
+
+Además de personalizar el mensaje, podemos personalizar su entorno terminal con diferentes esquemas de color, fuentes y otros ajustes para hacer que su entorno de trabajo sea más atractivo visualmente y más fácil de usar.
+El prompt de bash también se puede personalizar y cambiar a nuestras propias necesidades. El ajuste del prompt de bash está fuera del alcance de este módulo. 
+Sin embargo, podemos ver el [bashrcgenerator](https://bashrcgenerator.com) y la [Powerline](https://github.com/powerline/powerline), que nos da la posibilidad de adaptar nuestra rapidez a nuestras necesidades.
+
