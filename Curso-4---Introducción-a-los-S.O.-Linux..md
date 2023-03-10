@@ -161,6 +161,75 @@ El argumento help, encontraremos explicaciones resumidas y ejemplos de uso sobre
 ![image](https://user-images.githubusercontent.com/115948997/224373993-362d2394-5bb7-4b8e-a4da-d9e2972926f5.png)
 
 También tenemos una versión corta de esta opción con -h 
+
 `$> <herramienta> -h`
 
 ![image](https://user-images.githubusercontent.com/115948997/224374953-60503d67-d1c1-405f-8e14-7cc6b2373b65.png)
+
+# Comandos para Información del Sistema
+
+Dado que vamos a trabajar con muchos sistemas Linux diferentes, necesitamos aprender la estructura y la información sobre el sistema, sus procesos, configuraciones de red, usuarios, directorios, configuraciones de usuario y los parámetros correspondientes.
+
+Aquí hay una lista de las herramientas necesarias que nos ayudarán a obtener la información anterior. La mayoría de ellas están instaladas por defecto.
+
+* whoami - Muestra el nombre de usuario actual.
+* id - Devuelve la identidad de los usuarios
+* hostname - Establece o imprime el nombre del sistema host actual.
+* uname - Imprime información básica sobre el nombre del sistema operativo y el hardware del sistema.
+* pwd - Devuelve el nombre del directorio de trabajo.
+* ifconfig - La utilidad ifconfig se utiliza para asignar o ver una dirección a una interfaz de red y/o configurar los parámetros de la interfaz de red.
+* ip - Ip es una utilidad para mostrar o manipular enrutamiento, dispositivos de red, interfaces y túneles.
+* netstat - Muestra el estado de la red.
+* ss - Otra utilidad para investigar sockets.
+* ps - Muestra el estado del proceso.
+* who- muestra quién está conectado en el sistema.
+* env - Imprime el entorno o establece y ejecuta el comando.
+* lsblk - Lista los dispositivos de bloque.
+* lsusb - Lista los dispositivos USB
+* lsof - Listas de archivos abiertos.
+* lspci - Lista los dispositivos PCI.
+
+Algunos ejemplos: 
+
+`$> hostname`
+
+El comando hostname es bastante autoexplicativo y solo imprimirá el nombre del equipo en el que estamos conectados
+
+![image](https://user-images.githubusercontent.com/115948997/224376683-93d0b3a7-621e-4311-8af1-b986a0d579ac.png)
+
+`$> Whoami`
+
+Este comando rápido y fácil se puede utilizar en ambos sistemas Windows y Linux para obtener nuestro nombre de usuario actual. Durante una evaluación de seguridad, obtenemos acceso de shell inverso en un host, y uno de los primeros bits de conocimiento situacional que debemos hacer es averiguar qué usuario estamos ejecutando como. A partir de ahí, podemos averiguar si el usuario tiene privilegios especiales/ acceso.
+
+![image](https://user-images.githubusercontent.com/115948997/224377022-01ad17c7-2e41-4f46-8ddb-bc9ae0a4fe87.png)
+
+`$> id`
+
+El comando id se expande en el comando whoami e imprime nuestro host e identificaciones de grupo. Esto puede ser de interés para los probadores de penetración que buscan ver qué acceso puede tener un usuario y administradores de sistemas que buscan los permisos de cuentas de auditoría y membresía de grupo. 
+
+En la siguiente salida, el grupo hackthebox es de interés porque no es estándar, el grupo adm significa que el usuario puede leer archivos de registro en /var/log y potencialmente podría obtener acceso a información sensible, pertenencia en el grupo sudo es de particular interés ya que esto significa que nuestro usuario puede ejecutar algunos o todos los comandos como el usuario root. 
+
+Los derechos de Sudo podrían ayudarnos a escalar los privilegios o podría ser un signo para un administrador de sistemas de que puede necesitar auditar los permisos y las membresías de grupo para eliminar cualquier acceso que no sea necesario para que un usuario determinado lleve a cabo sus tareas diarias.
+
+![image](https://user-images.githubusercontent.com/115948997/224377923-16b16018-7775-4039-ab6c-c37061ed306e.png)
+
+`$> uname`
+
+Investiguemos el comando uname un poco más. Si escribimos man uname en nuestro terminal, mostraremos la página de manual del comando, que mostrará las posibles opciones que podemos ejecutar con el comando y los resultados.
+
+![image](https://user-images.githubusercontent.com/115948997/224378353-1930e251-49e3-454b-a5ed-29ac851a8ff6.png)
+
+Al ejecutar uname -a se imprimirá toda la información sobre la máquina en un orden específico: nombre del kernel, nombre de host, versión del kernel, hardware de la máquina y sistema operativo. La opción -a omitirá -p (tipo de procesador) y -i (plataforma de hardware) si estas son desconocidas. 
+
+![image](https://user-images.githubusercontent.com/115948997/224378754-f830d1f4-5a2d-4156-9431-0a33d41d7e9f.png)
+
+Desde el comando anterior, podemos ver que el nombre del kernel es Linux, el nombre del host es box, la versión del kernel es 4.15.0-99-generic, la versión del kernel es #100-Ubuntu SMP Wed Apr 22 20:32:56 UTC 2020, y así sucesivamente. 
+Ejecutar cualquiera de estas opciones por su cuenta nos dará la salida de información específica que nos interesa.
+
+# Comandos para Navegación por el Sistema
+
+La navegación es esencial, es como trabajar con el ratón en Windows, con él, nos movemos a través del sistema y trabajamos en directorios y con archivos, que necesitamos y queremos. Por lo tanto, utilizamos diferentes comandos y herramientas para imprimir información sobre un directorio o un archivo y podemos utilizar opciones avanzadas para optimizar la salida a nuestras necesidades.
+
+Una de las mejores maneras de aprender algo nuevo es experimentar con él, aquí cubrimos las secciones sobre navegar a través de Linux, crear, mover, editar y eliminar archivos y carpetas, encontrarlos en el sistema operativo, diferentes tipos de redirecciones y qué son los descriptores de archivos.
+También encontraremos atajos para hacer nuestro trabajo con el shell mucho más fácil y cómodo.
+
