@@ -86,7 +86,7 @@ El shell más utilizado en Linux es el Bourne-Again Shell **(BASH)**, y es parte
 El shell nos da muchas más posibilidades de interactuar con programas y procesos para obtener información más rápido, además, muchos procesos se pueden automatizar fácilmente con scripts pequeños o más grandes que hacen el trabajo manual mucho más fácil.
 Además de Bash, también existen otras conchas como Tcsh/Csh, Ksh, Zsh, Fish shell y otros.
 
-### Descripción del Prompt de la shell
+## Descripción del Prompt de la shell
 
 El prompt es una cadena de caracteres que se muestra en la pantalla del terminal que indica que el sistema está listo para nuestra entrada de datos. Normalmente incluye información como el usuario actual, el nombre del equipo y el directorio de trabajo actual. El indicador se muestra generalmente en una nueva línea, y el cursor se coloca después del indicador, listo para que el usuario comience a escribir un comando.
 
@@ -146,13 +146,13 @@ Por lo tanto, es vital saber cómo podemos obtener una guía para familiarizarno
 
 Las dos primeras formas son las páginas de manual y las funciones de ayuda, siempre es una buena idea familiarizarnos con la herramienta que queremos probar. También aprenderemos algunos trucos posibles con algunas de las herramientas que pensamos que no eran posibles. En las páginas de manual, encontraremos explicaciones detalladas sobre la herramienta y sus argumentos.
 
-### man 
+## man 
 
 `$> man <herramienta>`
 
 ![image](https://user-images.githubusercontent.com/115948997/224373690-272e447c-873b-4c4f-93ec-0f37e63d7ef1.png)
 
-### Argumento --help
+## Argumento --help
 
 `$> <herramienta> --help`
 
