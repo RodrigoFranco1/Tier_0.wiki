@@ -49,7 +49,7 @@ El sistema operativo Android general que se ejecuta en teléfonos inteligentes y
 
 ![image](https://user-images.githubusercontent.com/115948997/224355576-5442f76f-c405-495c-b7a7-5baff88b87f8.png)
 
-# **Jerarquía del Sistema de Archivos. **
+# **Jerarquía del Sistema de Archivos.**
 El sistema operativo Linux está estructurado en una jerarquía tipo árbol y está documentado en el Filesystem Hierarchy Standard (FHS). Linux está estructurado con los siguientes directorios estándar de nivel superior:
 
 * / - El directorio de nivel superior es el sistema de archivos raíz y contiene todos los archivos necesarios para arrancar el sistema operativo antes de montar otros sistemas de archivos, así como los archivos necesarios para arrancar los otros sistemas de archivos. Después del arranque, todos los demás sistemas de archivos se montan en puntos de montaje estándar como subdirectorios de la raíz.
