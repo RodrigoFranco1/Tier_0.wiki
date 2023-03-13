@@ -643,7 +643,7 @@ En un alojamiento web con base de datos MySQL, esto sirve como una instancia cen
 
 Los datos sensibles como contraseñas pueden ser almacenados en forma de texto plano por MySQL; sin embargo, generalmente están cifrados de antemano por los scripts PHP utilizando métodos seguros como One-Way-Encryption.
 
-# Configuración por defecto
+### Configuración por defecto
 
 La gestión de bases de datos SQL y sus configuraciones es un tema muy amplio. Es tan grande que hay profesiones enteras, como administrador de bases de datos, donde no se ocupan de casi nada más que bases de datos. 
 
@@ -654,7 +654,7 @@ Veamos la configuración por defecto de MySQL.
 
 ![image](https://user-images.githubusercontent.com/115948997/224586913-7facaed7-f339-43f5-ba88-0eea24a28022.png)
 
-# Configuraciones Peligrosas. 
+### Configuraciones Peligrosas. 
 
 Muchas cosas se pueden configurar mal con MySQL. Podemos ver con más detalle la referencia MySQL para determinar qué opciones se pueden hacer en la configuración del servidor. 
 Las principales opciones que son relevantes para la seguridad son:
