@@ -690,13 +690,13 @@ Este análisis es un excelente ejemplo de esto, ya que sabemos que el servidor M
 
 `$> mysql -u root -h 10.129.14.132`
 
+`mysql -u <user> -p<password> -h <IP address> `
+
 ![image](https://user-images.githubusercontent.com/115948997/224591148-3e50b0c9-769f-4097-93b1-98ef530a4a5e.png)
 
 Por ejemplo, si usamos una contraseña que hemos adivinado o encontrado a través de nuestra investigación, podremos iniciar sesión en el servidor MySQL y ejecutar algunos comandos.
 
 ### Interacción con la base de datos. 
-
-`mysql -u <user> -p<password> -h <IP address> `
 
 `show databases; `
 
