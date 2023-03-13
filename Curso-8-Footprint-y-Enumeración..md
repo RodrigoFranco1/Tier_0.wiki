@@ -616,3 +616,111 @@ DNSenum realiza una búsqueda de DNS inversa y una búsqueda de transferencia de
 ![image](https://user-images.githubusercontent.com/115948997/224072022-6aa54340-4ae7-41fe-977b-15df77f012de.png)
 
 # Footprint de servicios mysql
+
+MySQL es un sistema de gestión de bases de datos relacionales SQL de código abierto desarrollado y apoyado por Oracle, recordemos que una base de datos es simplemente una colección estructurada de datos organizada para facilitar su uso y recuperación. 
+
+La base de datos se controla utilizando el lenguaje de base de datos SQL. MySQL funciona según el principio cliente-servidor y consiste en un servidor MySQL y uno o más clientes MySQL. 
+El servidor MySQL es el sistema real de administración de bases de datos. Se encarga del almacenamiento y distribución de datos. 
+Los datos se almacenan en tablas con diferentes columnas, filas y tipos de datos. Estas bases de datos a menudo se almacenan en un solo archivo con la extensión de archivo .sql, por ejemplo, wordpress.sql.
+
+**Clientes MySQL**
+
+Los clientes MySQL pueden recuperar y editar los datos usando consultas estructuradas al motor de la base de datos, desde la inserción, eliminación, modificación y recuperación de datos se realiza utilizando el lenguaje de base de datos SQL. 
+
+Por lo tanto, MySQL es adecuado para gestionar muchas bases de datos diferentes a las que los clientes pueden enviar múltiples consultas simultáneamente. Dependiendo del uso de la base de datos, el acceso es posible a través de una red interna o la Internet pública.
+
+Uno de los mejores ejemplos de uso de la base de datos es el CMS WordPress, donde Wordpress almacena todos los mensajes creados, nombres de usuario y contraseñas en su propia base de datos, que solo es accesible desde el localhost. Sin embargo, también hay estructuras de base de datos que también se distribuyen en varios servidores.
+
+**Bases de datos MySQL**
+
+MySQL es ideal para aplicaciones como sitios web dinámicos, donde la sintaxis eficiente y la alta velocidad de respuesta son esenciales. A menudo se combina con un sistema operativo Linux, PHP y un servidor web Apache y también se conoce en esta combinación como LAMP (Linux, Apache, MySQL, PHP), o cuando se usa Nginx, como LEMP. 
+
+En un alojamiento web con base de datos MySQL, esto sirve como una instancia central en la que se almacena el contenido requerido por los scripts PHP. Entre estos se encuentran:
+
+* Encabezados - Textos - Meta tags - Formularios - Clientes - Nombres de usuario - Administradores - Moderadores
+* Direcciones de correo electrónico - Información de usuario - Permisos - Contraseñas -Enlaces externos/internos
+* Enlaces a archivos Contenidos específicos Valores
+
+Los datos sensibles como contraseñas pueden ser almacenados en forma de texto plano por MySQL; sin embargo, generalmente están cifrados de antemano por los scripts PHP utilizando métodos seguros como One-Way-Encryption.
+
+# Configuración por defecto
+
+La gestión de bases de datos SQL y sus configuraciones es un tema muy amplio. Es tan grande que hay profesiones enteras, como administrador de bases de datos, donde no se ocupan de casi nada más que bases de datos. 
+
+Estas estructuras se vuelven muy grandes rápidamente, y su planificación puede volverse complicada. Entre otras cosas, la gestión de bases de datos es una competencia básica para los desarrolladores de software, sino también analistas de seguridad de la información. 
+Cubrir completamente esta área iría más allá del alcance de este módulo. Por lo tanto, recomiendo que pruebes a configurar una instancia MySQL o MariaDB para experimentar con las diversas configuraciones para entender mejor la funcionalidad disponible y las opciones de configuración.
+
+Veamos la configuración por defecto de MySQL.
+
+![image](https://user-images.githubusercontent.com/115948997/224586913-7facaed7-f339-43f5-ba88-0eea24a28022.png)
+
+# Configuraciones Peligrosas. 
+
+Muchas cosas se pueden configurar mal con MySQL. Podemos ver con más detalle la referencia MySQL para determinar qué opciones se pueden hacer en la configuración del servidor. 
+Las principales opciones que son relevantes para la seguridad son:
+
+* user - Establece con qué usuario se ejecutará el servicio MySQL.
+* password - Establece la contraseña para el usuario MySQL.
+* admin_address - La dirección IP en la que escuchar las conexiones TCP/IP en la interfaz de red administrativa.
+* debug - Esta variable indica la configuración de depuración actual
+* sql_warnings - Esta variable controla si las instrucciones INSERT de una sola fila producen una cadena de información si se producen advertencias.
+* secure_file_priv - Esta variable se utiliza para limitar el efecto de las operaciones de importación y exportación de datos.
+
+La configuración de usuario, contraseña y admin_address son relevantes para la seguridad porque las entradas se hacen en texto sin formato. A menudo, los derechos para el archivo de configuración del servidor MySQL no se asignan correctamente. 
+
+Si obtenemos otra forma de leer archivos o incluso un shell, podemos ver el archivo y el nombre de usuario y contraseña para el servidor MySQL. Supongamos que no hay otras medidas de seguridad para evitar el acceso no autorizado. En ese caso, toda la base de datos y toda la información existente de los clientes, direcciones de correo electrónico, contraseñas y datos personales se pueden ver e incluso editar.
+
+Los ajustes debug y sql_warnings proporcionan información detallada en caso de errores, que son esenciales para el administrador pero no deben ser vistos por otros. 
+Esta información a menudo contiene contenido sensible, que podría ser detectado por ensayo y error para identificar nuevas posibilidades de ataque. Estos mensajes de error a menudo se muestran directamente en las aplicaciones web. En consecuencia, las inyecciones SQL podrían ser manipuladas incluso para que el servidor MySQL ejecute comandos del sistema.
+
+### Enumeración del servicio - Recopilación de Información. 
+
+Hay muchas razones por las que se puede acceder a un servidor MySQL desde una red externa. Sin embargo, está lejos de ser una de las mejores prácticas, y siempre podemos encontrar bases de datos a las que podamos llegar. 
+
+A menudo, estos ajustes solo estaban destinados a ser temporales, pero fueron olvidados por los administradores. Esta configuración del servidor también podría usarse como solución temporal debido a un problema técnico. Por lo general, el servidor MySQL se ejecuta en el puerto TCP 3306, y podemos escanear este puerto con Nmap para obtener información más detallada.
+
+### Escaneando el servicio con Nmap.
+
+![image](https://user-images.githubusercontent.com/115948997/224591351-94d5394b-d4a6-4e8d-b4b3-473b7d0c64d9.png)
+
+Como con todos nuestros escaneos, debemos tener cuidado con los resultados y confirmar manualmente la información obtenida porque parte de la información podría resultar ser un falso positivo. 
+Este análisis es un excelente ejemplo de esto, ya que sabemos que el servidor MySQL de destino no usa una contraseña vacía para la raíz de usuario, sino una contraseña fija. Podemos probar esto con el siguiente comando:
+ 
+### Conectandose con el servicio.
+
+`$> mysql -u root -h 10.129.14.132`
+
+![image](https://user-images.githubusercontent.com/115948997/224591148-3e50b0c9-769f-4097-93b1-98ef530a4a5e.png)
+
+Por ejemplo, si usamos una contraseña que hemos adivinado o encontrado a través de nuestra investigación, podremos iniciar sesión en el servidor MySQL y ejecutar algunos comandos.
+
+### Interacción con la base de datos. 
+
+`mysql -u <user> -p<password> -h <IP address> `
+
+`show databases; `
+
+`use <database>; `
+
+`show tables; `
+
+![image](https://user-images.githubusercontent.com/115948997/224592482-520fa5cd-b0b3-4761-a9d1-71760b8eb42d.png)
+
+Si miramos las bases de datos existentes, veremos que ya existen varias. Las bases de datos más importantes para el servidor MySQL son el esquema del sistema (sys) y el esquema de información (information_schema).
+El esquema del sistema (ys) contiene tablas, información y metadatos necesarios para la gestión de la base de datos. Puede encontrar más información sobre esta base de datos en el manual de referencia de MySQL.
+
+### Extracción de información. 
+
+`show tables; `
+
+`show columns from <table>; `
+
+`select * from <table>;`
+
+`select * from <table> where <column> = "<string>"; `
+
+![image](https://user-images.githubusercontent.com/115948997/224592843-a1bf831f-6d21-4b03-86c9-b8351a571309.png)
+
+Debemos saber cómo interactuar con diferentes bases de datos. Por lo tanto, recomendamos instalar y configurar un servidor MySQL en una de nuestras máquinas virtuales para la experimentación. También hay una sección de problemas de seguridad ampliamente cubierta en el [manual de referencia](https://dev.mysql.com/doc/refman/8.0/en/general-security-issues.html) que cubre las mejores prácticas para proteger los servidores MySQL. 
+
+Deberíamos usar esto al configurar nuestro servidor MySQL para entender mejor por qué algo podría no funcionar.
