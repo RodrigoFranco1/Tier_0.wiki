@@ -123,9 +123,47 @@ Medidas Cautelares
 * Tomar medidas para evitar causar daños a los sistemas o redes que se están probando
 * No acceder, utilizar o divulgar datos personales o cualquier otra información obtenida durante la prueba sin permiso
 * No interceptar comunicaciones electrónicas sin el consentimiento de una de las partes en la comunicación
-* No realizar pruebas en sistemas o redes que estén cubiertos por la Ley de Portabilidad y Responsabilidad de Seguros de Salud (HIPAA) sin la debida autorización
+* No realizar pruebas en sistemas o redes que estén cubiertos por la Ley de Portabilidad y Responsabilidad de Seguros de Salud (HIPAA) sin la debida autorización.
 
-### Regulaciones Comúnes. 
+### Análisis y Clasificación de Vulnerabilidades. 
+
+Una evaluación de vulnerabilidades tiene como objetivo identificar y categorizar los riesgos para las debilidades de seguridad identificadas en los activos dentro de un entorno. 
+Es importante señalar que hay poca o nula explotación manual durante este tipo de evaluación. Un análisis de vulnerabilidad también proporciona medidas correctivas para solucionar los problemas.
+
+El propósito de este tipo de evaluación es entender, identificar y categorizar el nivel de riesgo de los problemas más aparentes presentes en un entorno sin realmente llegar a explotarlos. Dependiendo del alcance de la evaluación, algunos clientes pueden pedirnos que validemos tantas vulnerabilidades como sea posible realizando una explotación mínimamente invasiva para confirmar los hallazgos del escáner y descartar falsos positivos. 
+Otros clientes solicitarán un informe de todos los hallazgos identificados por el escáner. 
+Al igual que con cualquier evaluación, es esencial aclarar el alcance y la intención de la evaluación de la vulnerabilidad antes de comenzar. 
+La gestión de vulnerabilidades es vital para ayudar a las organizaciones a identificar los puntos en su infraestructura, comprender el nivel de riesgo y calcular y priorizar las medidas correctivas.
+
+También es importante tener en cuenta que las organizaciones siempre deben probar los parches y actualizaciones de seguridad antes de empujarlos a su entorno para evitar interrupciones o incompatibilidades que pudieran atentar contra la disponibilidad de sus servicios.
+
+Las vulnerabilidades, las amenazas y los exploits juegan un papel en la medición del nivel de riesgo en las debilidades al determinar la probabilidad y el impacto de cada una de estas. 
+Por ejemplo, las vulnerabilidades que tienen un código de explotación fiable (exploit) y es probable que se utilicen para acceder a la red de una organización relativamente fácil, aumentarían significativamente el riesgo de un problema debido al impacto. Si un atacante tiene acceso a la red interna, podría potencialmente ver, editar o eliminar documentos sensibles cruciales para las operaciones comerciales de la organización. 
+Podemos utilizar una matriz de riesgo cualitativa para medir el riesgo basado en la probabilidad y el impacto con la tabla que se muestra a continuación.
+
+Impact = Impacto en caso de ser explotada | Likelihood = Probabilidad de ser explotada por una amenaza
+
+![image](https://user-images.githubusercontent.com/115948997/224866015-a8bc3887-c200-4fb3-8b95-866453763a49.png)
+
+En este ejemplo, podemos ver que una vulnerabilidad con baja probabilidad de ser explotada y bajo impacto de explotación sería el nivel de riesgo más bajo, mientras que una vulnerabilidad con una alta probabilidad de ser explotada y capaz de causar el mayor impacto en una organización representaría el mayor riesgo y deberá ser priorizada la remediación.
+
+### Common Vulnerability Scoring System (CVSS) 
+
+Hay varias maneras de calificar o calcular las calificaciones de gravedad de las vulnerabilidades. 
+El Common Vulnerability Scoring System (CVSS) es un estándar internacional de la industria para realizar estos cálculos. 
+
+Muchas herramientas de escaneo aplicarán estas puntuaciones a cada hallazgo como parte de los resultados del escaneo, pero es importante que entendamos cómo se derivan estas puntuaciones en caso de que necesitemos calcular una a mano o justificar la puntuación aplicada a una vulnerabilidad dada.
+
+El CVSS se utiliza a menudo junto con el llamado Microsoft DREAD. DREAD es un sistema de evaluación de riesgos desarrollado por Microsoft para ayudar a los profesionales de seguridad de TI a evaluar la gravedad de las amenazas y vulnerabilidades de seguridad. 
+Se utiliza para realizar un análisis de riesgos utilizando una escala de 10 puntos para evaluar la gravedad de las amenazas y vulnerabilidades de seguridad. Con esto, calculamos el riesgo de una amenaza o vulnerabilidad en base a cinco factores principales:
+
+* Daño Potencial
+* Facilidad de reprodución
+* Explotabilidad
+* Usuarios afectados
+* Detectabilidad
+
+### Regulaciones Comunes. 
 
 Las empresas deben cumplir con las normas de seguridad de datos dependiendo del tipo de datos involucrados. Estos incluyen, pero no se limitan a:
 
