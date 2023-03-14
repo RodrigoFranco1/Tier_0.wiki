@@ -11,6 +11,24 @@ Algunos ejemplos de aplicaciones web típicas incluyen servicios de correo elect
 
 ![image](https://user-images.githubusercontent.com/115948997/224885249-c982b856-4b78-441d-950f-95a9e16b8f1a.png)
 
+Las aplicaciones web no son exclusivas de proveedores gigantes como Google o Microsoft, pueden ser desarrolladas por cualquier desarrollador web y alojadas en línea en cualquiera de los servicios de alojamiento comunes, para ser utilizados por cualquier persona en Internet, es por eso que hoy en día tenemos millones de aplicaciones web en todo el Internet, con miles de millones de usuarios que interactúan con ellos todos los días.
+
+### Aplicaciones Web VS Sitios Web
+
+En el pasado, interactuamos con sitios web que son estáticos y no se pueden cambiar en tiempo real. 
+Esto significa que los sitios web tradicionales fueron creados estáticamente para representar información específica, y esta información no cambiaría con nuestra interacción. 
+Para cambiar el contenido del sitio web, la página correspondiente debe ser editada manualmente por los desarrolladores. Estos tipos de páginas estáticas no contienen funciones y, por lo tanto, no producen cambios en tiempo real. Ese tipo de sitio web también se conoce como Web 1.0.
+
+Por otro lado, la mayoría de los sitios web ejecutan aplicaciones web, o Web 2.0 que presenta contenido dinámico basado en la interacción del usuario. Otra diferencia significativa es que las aplicaciones web son completamente funcionales y pueden realizar varias funcionalidades para el usuario final, mientras que los sitios web carecen de este tipo de funcionalidad. 
+Otras diferencias clave entre los sitios web tradicionales y las aplicaciones web incluyen:
+
+* Diseño modular
+* Funcionamiento en cualquier tamaño de pantalla
+* Ejecución en cualquier plataforma sin optimización
+
+![image](https://user-images.githubusercontent.com/115948997/224885628-6a42a7f8-e99f-44cd-b097-799b087551e6.png)
+
+
 
 # Introducción a Peticiones Web
 
