@@ -60,10 +60,13 @@ El diagrama anterior presenta la anatomía de una solicitud HTTP a un nivel muy 
 
 **Nota super importante**: Nuestros navegadores suelen buscar primero los registros en el archivo local '/etc/hosts', y si el dominio solicitado no existe dentro de él, entonces se pondrían en contacto con otros servidores DNS. Podemos usar el '/etc/hosts' para agregar manualmente registros para la resolución de DNS, agregando la IP seguida del nombre de dominio.
 
-Una vez que el navegador obtiene la dirección IP vinculada al dominio solicitado, envía una solicitud GET al puerto HTTP predeterminado (por ejemplo: 80), pidiendo la ruta '/' root. 
-Luego, el servidor web recibe la solicitud y la procesa. De forma predeterminada, los servidores están configurados para devolver un archivo de índice cuando se recibe una solicitud del directorio raíz '/' .
+* Una vez que el navegador obtiene la dirección IP vinculada al dominio solicitado, envía una solicitud GET al puerto HTTP predeterminado (por ejemplo: 80), pidiendo la ruta '/' root. 
+* Luego, el servidor web recibe la solicitud y la procesa. De forma predeterminada, los servidores están configurados para devolver un archivo de índice cuando se recibe una solicitud del directorio raíz '/' .
 
-En este caso, el contenido de index.html es leído y devuelto por el servidor web como una respuesta HTTP. 
+* En este caso, el contenido de index.html es leído y devuelto por el servidor web como una respuesta HTTP. 
 
-La respuesta también contiene el código de estado http (ej. 200 OK), que indica que la solicitud se procesó correctamente. 
-Finalmente el navegador web muestra el contenido index.html y lo presenta al usuario.
+* La respuesta también contiene el código de estado http (ej. 200 OK), que indica que la solicitud se procesó correctamente. 
+* Finalmente el navegador web muestra el contenido index.html y lo presenta al usuario.
+
+### cURL 
+
