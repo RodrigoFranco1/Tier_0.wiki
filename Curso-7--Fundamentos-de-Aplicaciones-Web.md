@@ -79,6 +79,33 @@ Una vez que todos los componentes del front-end se prueban a fondo, normalmente 
 
 Normalmente evaluamos las aplicaciones web desde una perspectiva no autenticada y autenticada (si la aplicación tiene funcionalidad de inicio de sesión) para maximizar la cobertura y revisar cada posible escenario de ataque.
 
+### Sobre atacar aplicaciones web
+
+A día de hoy la mayoría de las empresas, sin importar el tamaño, tiene una o más aplicaciones web dentro de su perímetro externo. 
+Estas aplicaciones pueden ser de todo, desde sitios web estáticos simples a blogs impulsados por un "Content Management Systems (CMS)", como WordPress, hasta aplicaciones complicadas con funcionalidad de registro/ inicio de sesión que admite varios roles de usuario, desde usuarios básicos hasta administradores. 
+
+Hoy en día, no es muy común encontrar un host expuesto directamente vulnerable a través de un exploit público (como un servicio vulnerable o una vulnerabilidad de ejecución de código remoto de Windows (RCE), aunque sí llega a suceder). 
+Las aplicaciones web proporcionan una gran superficie de ataque, y su naturaleza dinámica significa que están cambiando constantemente (y se pasa por alto) que un cambio en el código relativamente simple puede introducir una vulnerabilidad catastrófica o una serie de vulnerabilidades que pueden ser encadenadas para obtener acceso a datos sensibles o ejecución remota de código en el servidor web u otros hosts en el entorno, como servidores de bases de datos.
+
+No es raro encontrar fallas que pueden conducir directamente a la ejecución de código, como un formulario de carga de archivos que permite la carga de código malicioso o una vulnerabilidad de inclusión de archivos que se puede aprovechar para obtener la ejecución remota de código. 
+Una vulnerabilidad bien conocida que todavía es bastante frecuente en varios tipos de aplicaciones web es la inyección SQL (SQLi). 
+
+Este tipo de vulnerabilidad surge del manejo inseguro de la información suministrada por el usuario y puede resultar en acceso a datos sensibles, lectura/escritura de archivos en el servidor de base de datos, e incluso ejecución remota de código.
+
+A menudo encontramos vulnerabilidades de inyección SQL en aplicaciones web que utilizan Active Directory para la autenticación. Si bien, generalmente no podemos aprovechar esto para extraer contraseñas (ya que Active Directory las administra), a menudo podemos extraer la mayoría o todas las direcciones de correo electrónico de usuarios de Active Directory, que a menudo son las mismas que sus nombres de usuario. 
+
+Estos datos se pueden utilizar para realizar un ataque de rociado de contraseñas (password spray) contra portales web que utilizan Active Directory para la autenticación, como VPN o Microsoft Outlook Web Access/ Microsoft 365. Un password spray exitoso a menudo puede resultar en acceso a datos confidenciales como correo electrónico o incluso un punto de acceso directamente en el entorno de la red corporativa.
+
+Este ejemplo muestra el daño que puede surgir de una sola vulnerabilidad de aplicación web, especialmente cuando está "encadenada" para extraer datos de una aplicación que se puede utilizar para atacar otras partes de la infraestructura externa de una empresa. 
+
+Un profesional de infosec completo debe tener un profundo conocimiento de las aplicaciones web y estar tan cómodo atacando aplicaciones web como realizando pruebas de penetración de red y ataques de Active Directory. 
+Un probador de penetración con una base sólida en aplicaciones web a menudo puede diferenciarse de sus compañeros y encontrar defectos que otros pueden pasar por alto. 
+
+Comience a familiarizarse con los ataques comunes de aplicaciones web y sus implicaciones. No te preocupes si alguno de estos términos suena extraño en este momento; se volverán más claros a medida que avances y apliques un enfoque iterativo al aprendizaje.
+
+Es imperativo estudiar las aplicaciones web en profundidad y familiarizarse con la forma en que funcionan pilas de aplicaciones diferentes. Veremos ataques a aplicaciones web repetidamente durante nuestro viaje por el curso y en evaluaciones de la vida real. 
+Vamos a sumergirnos y aprender la estructura/ función de las aplicaciones web para convertirnos en atacantes mejor informados, diferenciarnos de nuestros compañeros y encontrar defectos que otros puedan pasar por alto. 
+
 
 
 # Introducción a Peticiones Web
@@ -189,3 +216,9 @@ Si alguna vez necesitamos leer documentación más detallada, podemos usar man c
 En las próximas secciones, cubriremos la mayoría de las opciones anteriores y veremos donde podríamos usar cada una de ellas.
 
 
+Flaw	Real-world Scenario
+[SQL injection](https://owasp.org/www-community/attacks/SQL_Injection)	Obtaining Active Directory usernames and performing a password spraying attack against a VPN or email portal.
+[File Inclusion](https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion)	Reading source code to find a hidden page or directory which exposes additional functionality that can be used to gain remote code execution.
+[Unrestricted File Upload](https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload)	A web application that allows a user to upload a profile picture that allows any file type to be uploaded (not just images). This can be leveraged to gain full control of the web application server by uploading malicious code.
+[Insecure Direct Object Referencing (IDOR)](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html)	When combined with a flaw such as broken access control, this can often be used to access another user's files or functionality. An example would be editing your user profile browsing to a page such as /user/701/edit-profile. If we can change the 701 to 702, we may edit another user's profile!
+[Broken Access Control](https://owasp.org/www-project-top-ten/2017/A5_2017-Broken_Access_Control)	Another example is an application that allows a user to register a new account. If the account registration functionality is designed poorly, a user may perform privilege escalation when registering. Consider the POST request when registering a new user, which submits the data username=bjones&password=Welcome1&email=bjones@inlanefreight.local&roleid=3. What if we can manipulate the roleid parameter and change it to 0 or 1. We have seen real-world applications where this was the case, and it was possible to quickly register an admin user and access many unintended features of the web application.
