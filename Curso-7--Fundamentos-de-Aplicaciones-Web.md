@@ -1,5 +1,16 @@
 # Introducción a Aplicaciones Web
 
+### Introducción
+
+Las aplicaciones web son aplicaciones interactivas que se ejecutan en navegadores web, donde, generalmente adoptan una arquitectura cliente-servidor para ejecutar y manejar diferentes interacciones. 
+
+Por lo general, tienen componentes frontales (es decir, la interfaz del sitio web, o "lo que el usuario puede ver") que se ejecutan en el lado del cliente ( en el navegador) y otros componentes back-end (como el código fuente de la aplicación web) que se ejecutan en el lado del servidor (servidores y bases de datos).
+
+Esto permite a las organizaciones alojar aplicaciones potentes con un control casi completo en tiempo real sobre su diseño y funcionalidad, a la vez que es accesible en todo el mundo. 
+Algunos ejemplos de aplicaciones web típicas incluyen servicios de correo electrónico en línea como Gmail, minoristas en línea como Amazon y procesadores de palabras en línea como Google Docs.
+
+![image](https://user-images.githubusercontent.com/115948997/224885249-c982b856-4b78-441d-950f-95a9e16b8f1a.png)
+
 
 # Introducción a Peticiones Web
 
