@@ -163,6 +163,48 @@ Se utiliza para realizar un análisis de riesgos utilizando una escala de 10 pun
 * Usuarios afectados
 * Detectabilidad
 
+El modelo es esencial para la estrategia de seguridad de Microsoft y se utiliza para supervisar, evaluar y responder a las amenazas y vulnerabilidades de seguridad en los productos de Microsoft. También sirve como referencia para que los profesionales y administradores de seguridad de TI realicen su evaluación de riesgos y prioricen las amenazas y vulnerabilidades de seguridad.
+
+### Puntación o Calificación de Riesgo. 
+
+El sistema CVSS ayuda a categorizar el riesgo asociado con un problema y permite a las organizaciones priorizar los problemas en función de la calificación.
+
+Las mediciones del CVSS consisten en: Facilidad de explotación e impacto a la organización, la explotabilidad o facilidad de explotación se evalúa en base a los parámetros: 
+
+* AV - Access Vector - Vector de Acceso - Medio por el cual la vulnerabilidad se ataca
+* AC - Access Complexity - Complejidad de Acceso - Dificultad de la explotación 
+* A - Authentication - Autenticación - Permisos requeridos para explotar la vulnerabilidad
+
+![image](https://user-images.githubusercontent.com/115948997/224871091-07ead270-411b-4bec-99f5-fffa38169df1.png)
+
+Las métricas de impacto consisten en la triada de la CIA, incluyendo confidencialidad, integridad y disponibilidad.
+Las métricas de explotabilidad son una forma de evaluar los medios técnicos necesarios para explotar el problema utilizando las métricas siguientes:
+
+* Vector de ataque
+* Complejidad de Ataque
+* Privilegios necesarios
+* Interacción del usuario
+
+### ### Madurez del código de explotación 
+
+La métrica Exploit Code Maturity representa la probabilidad de que se explote un problema basado en la facilidad de las técnicas de explotación. Hay varios valores métricos asociados con esta métrica, incluyendo No Definido, Alto, Funcional, Prueba de Concepto y No Probado.
+
+Un valor 'No definido' se refiere a saltarse esta métrica en particular. Un valor 'Alto' representa un exploit trabajando constantemente para el problema y es fácilmente identificable con herramientas automatizadas. Un valor funcional indica que hay código de explotación disponible para el público. Una prueba de concepto demuestra que un código de explotación PoC está disponible, pero requeriría cambios para que un atacante explote el problema con éxito.
+
+### Nivel de Renediación
+El nivel de Remediación se utiliza para identificar la priorización de una vulnerabilidad. Los valores métricos asociados con esta métrica incluyen No definido, No disponible, Solución temporal y Corrección oficial.
+
+Un valor 'No definido' se refiere a saltarse esta métrica en particular. Un valor 'No disponible' indica que no hay parche disponible para la vulnerabilidad. Un valor 'Solución alternativa' indica una solución no oficial lanzada hasta un parche oficial por el proveedor. Un 'Arreglo Temporal' significa que un proveedor oficial ha proporcionado una solución temporal, pero no ha lanzado un parche para el problema. Una 'Corrección Oficial' indica que un proveedor ha lanzado un parche oficial para el problema para el público.
+
+### Informe Confianza
+Report Confidence representa la validación de la vulnerabilidad y la precisión de los detalles técnicos de la cuestión. Los valores métricos asociados con esta métrica incluyen No definido, Confirmado, Razonable y Desconocido.
+
+Un valor 'No definido' se refiere a saltarse esta métrica en particular. Un valor 'Confirmado' indica que hay varias fuentes con información detallada que confirma la vulnerabilidad. Un valor 'razonable' indica que las fuentes han publicado información sobre la vulnerabilidad. Sin embargo, no hay total confianza en que alguien lograría el mismo resultado debido a la falta de detalles de la reproducción de la hazaña para el problema.
+
+En el siguiente link puedes obtener una lista detallada de cada uno de los valores disponibles:
+[CVSS Index](https://nvd.nist.gov/vuln-metrics/cvss/v3-calculator) 
+
+
 ### Regulaciones Comunes. 
 
 Las empresas deben cumplir con las normas de seguridad de datos dependiendo del tipo de datos involucrados. Estos incluyen, pero no se limitan a:
