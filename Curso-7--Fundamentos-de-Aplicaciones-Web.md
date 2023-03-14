@@ -28,6 +28,57 @@ Otras diferencias clave entre los sitios web tradicionales y las aplicaciones we
 
 ![image](https://user-images.githubusercontent.com/115948997/224885628-6a42a7f8-e99f-44cd-b097-799b087551e6.png)
 
+### Aplicaciones Web vs. Aplicaciones del sistema operativo
+
+A diferencia de las aplicaciones nativas del sistema operativo (native OS), las aplicaciones web son independientes de la plataforma y pueden ejecutarse en un navegador en cualquier sistema operativo. 
+Estas aplicaciones web no tienen que instalarse en el sistema de un usuario porque estas aplicaciones web y su funcionalidad se ejecutan de forma remota en el servidor remoto y, por lo tanto, no consumen espacio en el disco duro del usuario final.
+
+Otra ventaja de las aplicaciones web sobre las aplicaciones nativas del sistema operativo es la unidad de versiones, todos los usuarios que acceden a una aplicación web utilizan la misma versión y la misma aplicación web, que pueden actualizarse y modificarse continuamente sin necesidad de enviar actualizaciones a cada usuario. 
+Las aplicaciones web se pueden actualizar en una sola ubicación (servidor web) sin desarrollar diferentes versiones para cada plataforma, lo que reduce drásticamente los costos de mantenimiento y soporte eliminando la necesidad de comunicar los cambios a todos los usuarios individualmente.
+
+Por otro lado, las aplicaciones nativas del sistema operativo tienen ciertas ventajas sobre las aplicaciones web, principalmente su velocidad de operación y la capacidad de utilizar bibliotecas nativas del sistema operativo y hardware local. 
+A medida que las aplicaciones nativas se construyen para utilizar bibliotecas nativas del sistema operativo, son mucho más rápidas de cargar e interactuar, además, las aplicaciones nativas suelen ser más capaces que las aplicaciones web, ya que tienen una integración más profunda con el sistema operativo y no se limitan solo a las capacidades del navegador.
+
+Sin embargo, las aplicaciones web híbridas y progresivas se están volviendo más comunes. Utilizan marcos modernos para ejecutar aplicaciones web utilizando capacidades y recursos nativos del sistema operativo, lo que los hace más rápidos que las aplicaciones web normales y más capaces.
+
+### La distribución de las aplicaciones web
+* * 
+Hay muchas aplicaciones web de código abierto utilizadas por organizaciones de todo el mundo que se pueden personalizar para satisfacer las necesidades de cada organización. Algunas aplicaciones web de código abierto comunes incluyen:
+
+* WordPress
+* OpenCart
+* Joomla
+
+También hay aplicaciones web de 'código cerrado' propietarias, que generalmente son desarrolladas por una organización determinada y luego vendidas a otra organización o utilizadas por organizaciones a través de un modelo de plan de suscripción. 
+Algunas aplicaciones web de código cerrado comunes incluyen:
+
+* Wix
+* Shopify
+* DotNetNuke
+
+### Riesgos de seguridad de las aplicaciones web
+
+Los ataques a aplicaciones web son frecuentes y representan un desafío para la mayoría de las organizaciones con presencia web, independientemente del tamaño, después de todo, por lo general son accesibles desde cualquier país por todo el mundo mediante una conexión a Internet y un navegador web,  ofreciendo una amplia superficie de ataque. 
+
+Hay muchas herramientas automatizadas para escanear y atacar aplicaciones web que, en las manos equivocadas, pueden causar daños significativos. 
+A medida que las aplicaciones web se vuelven más complicadas y avanzadas, también lo hace la posibilidad de que las vulnerabilidades críticas se incorporen en su diseño.
+
+Un ataque exitoso de aplicaciones web puede conducir a pérdidas significativas e interrupciones masivas en la operación del negocio. 
+Dado que las aplicaciones web se ejecutan en servidores que pueden alojar otra información confidencial y a menudo también están vinculados a bases de datos que contienen datos confidenciales de usuarios o empresas, todos estos datos podrían verse comprometidos si un sitio web es vulnerado con éxito.
+
+Esta es la razón por la que es fundamental para cualquier negocio que utiliza aplicaciones web probar adecuadamente estas aplicaciones y las posibles vulnerabilidades para que de ser necesario puedan parchear con prontitud mientras se comprueba que el parche corrige el defecto y no introduce inadvertidamente cualquier nuevos problemas.
+
+Las pruebas de penetración de aplicaciones web son una habilidad cada vez más crítica para aprender, Cualquier organización que busque proteger sus aplicaciones web orientadas a Internet (e internas) debe someterse a pruebas frecuentes de aplicaciones web e implementar prácticas de codificación seguras en cada etapa del ciclo de vida del desarrollo. 
+Para poder utilizar correctamente las aplicaciones web, necesitamos entender cómo funcionan, cómo se desarrollan y qué tipo de riesgo se encuentra en cada capa y componente de la aplicación dependiendo de las tecnologías que usan.
+
+Siempre nos encontraremos con varias aplicaciones web que están diseñadas y configuradas de manera diferente. 
+Uno de los métodos más actuales y ampliamente utilizados para probar aplicaciones web es la **Guía de pruebas de seguridad web de OWASP.**
+
+Uno de los procedimientos más comunes es comenzar revisando los componentes del front-end de una aplicación web, como HTML, CSS y JavaScript (también conocido como el front-end trinity o la trinidad del front-end), e intentar encontrar vulnerabilidades como "Sensitive Data Exposure" y "Cross-Site Scripting (XSS)". 
+Una vez que todos los componentes del front-end se prueban a fondo, normalmente revisaríamos la funcionalidad principal de la aplicación web y la interacción entre el navegador y el servidor web para enumerar las tecnologías que utiliza el servidor web y buscar fallas explotables. 
+
+Normalmente evaluamos las aplicaciones web desde una perspectiva no autenticada y autenticada (si la aplicación tiene funcionalidad de inicio de sesión) para maximizar la cobertura y revisar cada posible escenario de ataque.
+
 
 
 # Introducción a Peticiones Web
