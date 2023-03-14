@@ -207,6 +207,8 @@ En el siguiente link puedes obtener una lista detallada de cada uno de los valor
 
 ### Regulaciones Comunes. 
 
+![image](https://user-images.githubusercontent.com/115948997/224872066-7945c33b-d04c-4ede-9eb8-8df758b2b350.png)
+
 Las empresas deben cumplir con las normas de seguridad de datos dependiendo del tipo de datos involucrados. Estos incluyen, pero no se limitan a:
 
 * (NIST) - Instituto Nacional de Normas y Tecnología 	
