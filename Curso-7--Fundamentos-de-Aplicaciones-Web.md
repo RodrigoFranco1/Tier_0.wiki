@@ -106,7 +106,9 @@ Comience a familiarizarse con los ataques comunes de aplicaciones web y sus impl
 Es imperativo estudiar las aplicaciones web en profundidad y familiarizarse con la forma en que funcionan pilas de aplicaciones diferentes. Veremos ataques a aplicaciones web repetidamente durante nuestro viaje por el curso y en evaluaciones de la vida real. 
 Vamos a sumergirnos y aprender la estructura/ función de las aplicaciones web para convertirnos en atacantes mejor informados, diferenciarnos de nuestros compañeros y encontrar defectos que otros puedan pasar por alto. 
 
+# Diseño de Aplicaciones Web
 
+--- Pendiente
 
 # Introducción a Peticiones Web
 
