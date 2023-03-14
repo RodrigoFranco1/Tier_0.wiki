@@ -70,3 +70,42 @@ El diagrama anterior presenta la anatomía de una solicitud HTTP a un nivel muy 
 
 ### cURL 
 
+En este módulo, estaremos enviando solicitudes web a través de dos de las herramientas más importantes para cualquier pentester, un navegador web, como Chrome o Firefox, y la herramienta de línea de comandos cURL.
+
+cURL (URL del cliente) es una herramienta de línea de comandos y biblioteca que soporta principalmente HTTP junto con muchos otros protocolos, lo cual lo convierte en un buen candidato para scripts, así como la automatización, por lo que es esencial para el envío de varios tipos de solicitudes web desde la línea de comandos, que es necesario para muchos tipos de pruebas de penetración web.
+
+Podemos enviar una solicitud HTTP básica a cualquier URL usándola como argumento para cURL, como el siguiente:
+
+`$> curl dominio.com`
+
+![image](https://user-images.githubusercontent.com/115948997/224883556-688302a6-2a89-428d-95a7-a4aceae03f8e.png)
+
+Vemos que cURL no genera el código HTML/JavaScript/CSS, a diferencia de un navegador web, sino que lo imprime en su **formato raw**. 
+Sin embargo, como probadores de penetración, estamos principalmente interesados en el contexto de solicitud y respuesta, que generalmente se vuelve mucho más rápido y más conveniente que un navegador web.
+
+
+También podemos usar cURL para descargar una página o un archivo y mostrar el contenido en un archivo usando la bandera -O. 
+Si queremos especificar el nombre del archivo de salida, podemos usar el parámetro -o y especificar el nombre, de lo contrario, podemos usar -O y cURL usará el nombre del archivo remoto, como el siguiente: 
+
+`$> curl -O dominio.com/archivo.extensión`
+
+![image](https://user-images.githubusercontent.com/115948997/224884289-d1bfd58f-3e31-4641-af82-8d0b71335421.png)
+
+Como podemos ver, la salida no se imprimió esta vez, sino que se guardó en el archivo descargado como index.html. 
+Notamos que cURL todavía imprimía algún estado mientras procesaba la solicitud. 
+Podemos silenciar el estado con la opción -s, como la siguiente:
+
+`$> curl -O -s dominio.com/archivo.extensión`
+
+![image](https://user-images.githubusercontent.com/115948997/224884495-60a7d7cb-4fa9-4976-8e2f-63b704350181.png)
+
+Esta vez, cURL no imprimió nada, ya que la salida se guardó en el archivo index.html. Finalmente, podemos usar la bandera -h para ver qué otras opciones podemos usar con cURL:
+
+![image](https://user-images.githubusercontent.com/115948997/224884625-6788ec98-9356-41bd-8bab-00a5dc172a24.png)
+
+Como se menciona en el mensaje anterior, podemos usar --help all para imprimir un menú de ayuda más detallado, o --help [opción] (e.g. -h http) para imprimir la ayuda detallada de una bandera específica. 
+Si alguna vez necesitamos leer documentación más detallada, podemos usar man curl para ver la página completa del manual de cURL.
+
+En las próximas secciones, cubriremos la mayoría de las opciones anteriores y veremos donde podríamos usar cada una de ellas.
+
+
