@@ -159,4 +159,35 @@ Muchas herramientas pueden ayudarnos a buscar exploits públicos para las divers
 
 ### Searchsploit
 
+Luego de haber encontrado una versión vulnerable de algunos de los servicios o versiones, podemos usar la herramienta searchsploit para buscar una aplicación específica por su nombre, como:
+
+`$> searchsploit [servicio] [versión]`
+
+![image](https://user-images.githubusercontent.com/115948997/225814488-f53b95e4-aa24-4862-b711-0c1d61ed60ce.png)
+
+También podemos utilizar bases de datos de exploits en línea para buscar vulnerabilidades, como Exploit DB, Rapid7 DB o Vulnerability Lab.
+
 ### Metasploit Search Engine
+
+El Metasploit Framework (MSF) es una excelente herramienta para pentesters. Contiene muchos exploits incorporados para muchas vulnerabilidades públicas y proporciona una manera fácil de usar estos exploits contra objetivos vulnerables. 
+
+MSF tiene muchas otras características, como:
+* Ejecución de scripts de reconocimiento para enumerar hosts remotos y objetivos comprometidos.
+* Scripts de verificación para probar la existencia de una vulnerabilidad sin comprometer el objetivo.
+* Meterpreter, que es una gran herramienta para conectarse mediante shell y ejecutar comandos en los objetivos comprometidos
+* Muchas herramientas post-explotación y pivoteos
+
+Tomemos un ejemplo básico de la búsqueda de un exploit para una aplicación que estamos atacando y cómo explotarlo.
+
+Para ejecutar Metasploit, podemos usar el comando msfconsole:
+
+`$> msfconsole`
+
+![image](https://user-images.githubusercontent.com/115948997/225815009-a27d7062-999f-47af-a21d-5b97fafc476b.png)
+
+Una vez que tenemos Metasploit en ejecución, podemos buscar nuestra aplicación objetivo con el comando exploit de búsqueda. Por ejemplo, podemos buscar la vulnerabilidad SMB que identificamos anteriormente:
+
+![image](https://user-images.githubusercontent.com/115948997/225815236-e1d819c4-ce80-4d2f-8840-c6b74f48f31c.png)
+
+**Nota útil: La búsqueda puede aplicar filtros complejos como "search cve:2009 type:exploit". 
+Puedes ver todos los filtros con el comando "help search"**
