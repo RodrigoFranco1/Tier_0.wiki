@@ -124,3 +124,25 @@ Un código de estado HTTP de 200 revela que la solicitud del recurso se realizó
 
 Vale la pena familiarizarse con los diversos códigos de estado HTTP, que se pueden encontrar aquí: [https://developer.mozilla.org/es/docs/Web/HTTP/Status](https://developer.mozilla.org/es/docs/Web/HTTP/Status)
 
+Además te recomiendo descargar las listas de seclists para enumeración de DNS desde su repo para aumentar la velocidad de enumeración:
+[Repositorio con las worlists para dns](https://github.com/danielmiessler/SecLists)
+
+### Whatweb
+
+Podemos extraer la versión de servidores web, marcos de apoyo y aplicaciones utilizando la herramienta de línea de comandos whatweb. Esta información puede ayudarnos a identificar las tecnologías en uso y comenzar a buscar posibles vulnerabilidades.
+
+`$> whatweb [ip]/[url]`
+
+![image](https://user-images.githubusercontent.com/115948997/225799745-50c04f8b-138b-4c02-8d53-c650427d0517.png)
+
+Whatweb es una herramienta práctica y contiene mucha funcionalidad para automatizar la enumeración de aplicaciones web a través de un segmento de red.
+
+`$> whatweb [ip/24]`
+
+![image](https://user-images.githubusercontent.com/115948997/225799972-faa318d4-ed30-4b5d-a493-20614b96f643.png)
+
+No olvides al enumerar una pagina web que siempre es buena idea dar una revisada en: 
+
+* Archivos por default como: robots.txt, sitemap.xml, htcacces, etc.
+* La transparencia del sertificado SSL
+* El codigo fuente de la pagina.
