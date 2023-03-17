@@ -214,3 +214,13 @@ Un shell inverso es el tipo más común de shell, ya que es el método más ráp
 El primer paso es iniciar un escucha netcat en un puerto de nuestra elección:
 
 `$> nc -lvnp [puerto]`
+
+![image](https://user-images.githubusercontent.com/115948997/225816475-829c303f-0368-44bf-8573-feb382bada52.png)
+
+Las banderas que estamos usando son las siguientes:
+
+Bandera Descripción
+* -l - Modo de escucha, esperar a que una conexión se conecte a nosotros.
+* -v - Modo detallado, para saber cuándo recibimos una conexión.
+* -n - Deshabilitar la resolución de DNS y solo conectarse desde/a IPs, para acelerar la conexión.
+* -p - [puerto] El número de puerto netcat está escuchando, y la conexión inversa debe ser enviada a.
