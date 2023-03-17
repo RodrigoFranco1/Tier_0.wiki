@@ -192,3 +192,25 @@ Una vez que tenemos Metasploit en ejecución, podemos buscar nuestra aplicación
 **Nota útil: La búsqueda puede aplicar filtros complejos como "search cve:2009 type:exploit". 
 Puedes ver todos los filtros con el comando "help search"**
 
+# Tipos de Shell
+
+Una vez que comprometemos un sistema y explotamos una vulnerabilidad para ejecutar comandos en los hosts comprometidos de forma remota, generalmente necesitamos un método de comunicación con el sistema para no tener que seguir explotando la misma vulnerabilidad para ejecutar cada comando. 
+
+Para enumerar el sistema o tomar más control sobre él o dentro de su red, necesitamos una conexión confiable que nos dé acceso directo al shell del sistema, es decir, Bash o PowerShell, para que podamos investigar a fondo el sistema remoto para nuestro próximo movimiento.
+
+Una forma de conectarse a un sistema comprometido es a través de protocolos de red, como SSH para Linux o WinRM para Windows, que nos permitiría un inicio de sesión remoto al sistema comprometido. Sin embargo, a menos que obtengamos un conjunto de credenciales de inicio de sesión de trabajo, no podríamos utilizar estos métodos sin ejecutar comandos en el sistema remoto primero, para obtener acceso a estos servicios en primer lugar.
+
+El otro método para acceder a un host comprometido para el control y la ejecución remota de código es a través de shell.
+Como se discutió anteriormente, hay tres tipos principales de shell: 
+* Reverse Shell 
+* Bind Shell  
+* Web Shell. 
+Cada una de estas shells tiene un método diferente de comunicación con nosotros para aceptar y ejecutar los comandos.
+
+
+Un shell inverso es el tipo más común de shell, ya que es el método más rápido y más fácil para obtener control sobre un host comprometido. Una vez que identificamos una vulnerabilidad en el host remoto que permite el RCE, podemos iniciar un receptor netcat en nuestro equipo que escucha en un puerto específico, por ejemplo el puerto 1234. Con este receptor en su lugar, podemos ejecutar un comando de shell inverso que conecta el shell de sistemas remotos, es decir, Bash o PowerShell a nuestro oyente netcat, lo que nos da una conexión inversa sobre el sistema remoto.
+
+### Netcat Listener
+El primer paso es iniciar un escucha netcat en un puerto de nuestra elección:
+
+`$> nc -lvnp [puerto]`
