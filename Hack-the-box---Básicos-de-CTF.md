@@ -191,3 +191,4 @@ Una vez que tenemos Metasploit en ejecución, podemos buscar nuestra aplicación
 
 **Nota útil: La búsqueda puede aplicar filtros complejos como "search cve:2009 type:exploit". 
 Puedes ver todos los filtros con el comando "help search"**
+
