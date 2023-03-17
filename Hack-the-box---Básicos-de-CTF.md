@@ -25,7 +25,7 @@ Al atacar una caja o durante una evaluación del mundo real, a menudo obtenemos 
 
 Una conexión SSH suele ser mucho más estable que una conexión de shell inversa y a menudo se puede utilizar como un "host de salto" para enumerar y atacar a otros hosts en la red, podemos usar SSH para iniciar sesión remotamente en el servidor usando el nombre de usuario @ la IP del servidor remoto, de la siguiente manera:
 
-`ssh user@[ip]`
+`$> ssh user@[ip]`
 
 ![image](https://user-images.githubusercontent.com/115948997/225792570-a7f5138c-3b92-4306-84c9-a34266979c16.png)
 
@@ -34,4 +34,93 @@ También es posible leer claves privadas locales almacenadas en un sistema compr
 Como podemos ver, SSH es una excelente herramienta para conectarse de forma segura a una máquina remota. 
 También proporciona una forma de asignar puertos locales en la máquina remota a nuestro localhost, que puede ser útil a veces.
 
-### SSH
+### Netcat
+
+Netcat, ncat o nc, es una excelente herramienta de red para interactuar con puertos TCP/UDP y se puede usar para muchas cosas durante un pentest. 
+
+Su uso principal es para conectarse mediante shell, lo que discutiremos más adelante, además de eso, netcat se puede utilizar para conectarse a cualquier puerto de escucha e interactuar con el servicio que se ejecuta en ese puerto. 
+
+Por ejemplo, SSH está programado para manejar conexiones a través del puerto 22 para enviar todos los datos y claves, podemos conectarnos al puerto TCP 22 del SSH con netcat:
+
+`$> netcat [ip] [puerto]`
+
+`$> ncat [ip] [puerto]`
+
+`$> nc [ip] [puerto]`
+
+![image](https://user-images.githubusercontent.com/115948997/225793319-a662f5db-947e-4581-965e-4cad7427b54b.png)
+
+### Editor VIM
+
+Vim es un gran editor de texto que se puede utilizar para escribir código o editar archivos de texto en sistemas Linux y una de las grandes ventajas de usar Vim es que se basa completamente en el teclado, por lo que no tiene que usar el ratón, que (una vez que lo tengamos) aumentará significativamente su productividad y eficiencia en la escritura o edición de código. 
+
+Normalmente encontramos Vim o Vi instalado en sistemas Linux comprometidos, así que aprender a usarlo nos permite editar archivos incluso en sistemas remotos. 
+
+Vim también tiene muchas otras características, como extensiones y plugins, que pueden extender significativamente su uso y hacer un gran editor de código. 
+Veamos algunos de los conceptos básicos de Vim. 
+
+Para abrir un archivo con Vim, podemos agregar el nombre del archivo después:
+
+`$> vim /ruta/archivo.txt`
+
+`$> vi /ruta/archivo.txt`
+
+![image](https://user-images.githubusercontent.com/115948997/225794419-567d5ce4-8678-48aa-8fbe-6e78ed306a07.png)
+
+**Si queremos crear un nuevo archivo, introduzca el nuevo nombre de archivo, y Vim abrirá una nueva ventana con ese archivo. Una vez que abrimos un archivo, estamos en modo normal de solo lectura, lo que nos permite navegar y leer el archivo.**
+
+**Para editar el archivo, pulsamos i para entrar en el modo de inserción, mostrado por el argumento "-- INSERT --" en la parte inferior izquierda de la terminal de Vim. Después, podemos mover el cursor de texto y editar el archivo:**
+
+![image](https://user-images.githubusercontent.com/115948997/225794598-4422ab77-b29c-4ee1-ab5e-20fdc025e2f0.png)
+
+Una vez que hayamos terminado de editar un archivo, podemos pulsar la tecla de escape esc para salir del modo de inserción, volver al modo normal. Cuando estamos en modo normal, podemos usar las siguientes teclas para realizar algunos atajos útiles:
+
+* x - cortar caracter 
+* dw - cortar palabra
+* dd - Cortar línea completa
+* yw - Copiar palabra
+* yy - Copiar línea completa
+* p - Pegar
+
+* Nota útil: Podemos multiplicar cualquier comando para ejecutarlo varias veces añadiendo un número antes. Por ejemplo, '4yw' copiaría 4 palabras en lugar de una, y así sucesivamente :) .
+
+Si queremos guardar un archivo o salir de Vim, tenemos que usar el caracter ':' para entrar en modo comando y una vez que lo hagamos, podremos usar los siguientes comandos de Vim: 
+
+* :1 - Ir a la línea número 1.
+* :w - Escribir el archivo, (guardar)
+* :q - Salir
+* :q! - Salir sin guardar
+* :wq - Escribir y salir
+
+![image](https://user-images.githubusercontent.com/115948997/225795666-e2bbd66b-4b87-4ab7-9336-9d0f58f31c56.png)
+
+
+# Enumeración Web (sencillo)
+
+Al realizar el escaneo de servicios, a menudo nos encontraremos con servidores web que se ejecutan en los puertos 80 y 443. 
+
+Los servidores web alojan aplicaciones web (a veces más de 1) que  proporcionan una superficie de ataque considerable y un objetivo de muy alto valor durante una prueba de penetración. 
+
+La enumeración web adecuada es crítica, especialmente cuando una organización está exponiendo muchos servicios o esos servicios no están debidamente parcheados.
+
+### Gobuster
+
+Después de descubrir una aplicación web, siempre vale la pena comprobar para ver si podemos descubrir cualquier archivos o directorios ocultos en el servidor web que no están destinados al acceso público. 
+
+Podemos utilizar una herramienta como ffuf o GoBuster para realizar esta enumeración de directorios. A veces encontraremos funcionalidad oculta o páginas/ directorios que exponen datos sensibles que pueden ser aprovechados para acceder a la aplicación web o incluso la ejecución remota de código en el propio servidor web.
+
+Enumeración  de Directorios/Archivos
+
+GoBuster es una herramienta versátil que permite la enumeración de DNS, vhost y directory brute-forcing. 
+
+La herramienta tiene funcionalidad adicional, como la enumeración de buckets públicos de AWS S3. Para los propósitos de este módulo, estamos interesados en los modos de fuerza bruta de directorio (y archivo) especificados con el directorio switch. 
+Ejecutemos un análisis simple usando la wordlist dirb common.txt.
+
+`$> gobuster dir -u http://[IP]/[Dominio]/ -w /usr/share/dirb/wordlists/common.txt`
+
+![image](https://user-images.githubusercontent.com/115948997/225797360-9a8a244e-2a8a-4842-b35e-a878ee040eaf.png)
+
+Un código de estado HTTP de 200 revela que la solicitud del recurso se realizó correctamente, mientras que un código de estado HTTP 403 indica que está prohibido acceder al recurso y un código de estado 301 indica que estamos siendo redirigidos, que no es un caso de fallo. 
+
+Vale la pena familiarizarse con los diversos códigos de estado HTTP, que se pueden encontrar aquí: [https://developer.mozilla.org/es/docs/Web/HTTP/Status](https://developer.mozilla.org/es/docs/Web/HTTP/Status)
+
