@@ -146,3 +146,17 @@ No olvides al enumerar una pagina web que siempre es buena idea dar una revisada
 * Archivos por default como: robots.txt, sitemap.xml, htcacces, etc.
 * La transparencia del sertificado SSL
 * El codigo fuente de la pagina.
+
+# Exploits
+
+Una vez que identificamos los servicios que se ejecutan en los puertos identificados a partir de nuestra enumeración, el primer paso es buscar si alguna de las aplicaciones o servicios tienen vulnerabilidades públicas. 
+Se pueden encontrar exploits públicos para aplicaciones web y otras aplicaciones que se ejecutan en puertos abiertos, como SSH, FTP, SMB, etc.
+
+### Encontrando Exploits.
+Muchas herramientas pueden ayudarnos a buscar exploits públicos para las diversas aplicaciones y servicios que podemos encontrar durante la fase de enumeración. Una forma común es acudir a Google con el nombre de la aplicación y versión para ver si obtenemos algún resultado:
+
+![image](https://user-images.githubusercontent.com/115948997/225802925-65f70c16-495f-463e-aa97-f1f15dcb493d.png)
+
+### Searchsploit
+
+### Metasploit Search Engine
