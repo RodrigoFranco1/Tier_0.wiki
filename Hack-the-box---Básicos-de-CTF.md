@@ -370,18 +370,42 @@ Una vez que obtengamos acceso inicial a un host, queremos enumerar a fondo la ca
 
 Podemos encontrar muchas listas de verificación y hojas de trucos en línea que tienen una colección de controles que podemos ejecutar y los comandos para ejecutar estos controles. 
 
-Un excelente recurso es HackTricks, que tiene una excelente lista de verificación para la escalada de privilegios locales de Linux y Windows. Otro excelente repositorio es PayloadsAllTheThings, que también tiene listas de verificación para Linux y Windows. Debemos comenzar a experimentar con varios comandos y técnicas y familiarizarnos con ellos para entender múltiples debilidades que pueden llevar a aumentar nuestros privilegios.
+Un excelente recurso es [Hacktricks](https://book.hacktricks.xyz/generic-methodologies-and-resources/pentesting-network), que tiene una excelente lista de verificación para la escalada de privilegios locales de Linux y Windows. Otro excelente repositorio es [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings), que también tiene listas de verificación para Linux y Windows. Debemos comenzar a experimentar con varios comandos y técnicas y familiarizarnos con ellos para entender múltiples debilidades que pueden llevar a aumentar nuestros privilegios.
 
 ### Scripts de Enumeración. 
 
 Muchos de los comandos anteriores pueden ejecutarse automáticamente con un script para revisar el informe y buscar cualquier debilidad. Podemos ejecutar muchos scripts para enumerar automáticamente el servidor ejecutando comandos comunes que devuelven cualquier resultado interesante. 
 
-Algunos de los scripts comunes de enumeración de Linux incluyen LinEnum y linuxprivchecker, y para Windows incluyen Seatbelt y JAWS.
+Algunos de los scripts comunes de enumeración de Linux incluyen [LinEnum](https://github.com/rebootuser/LinEnum) y [linuxprivchecker](https://github.com/sleventyeleven/linuxprivchecker), y para Windows incluyen [Seatbelt ](https://github.com/GhostPack/Seatbelt)y [JAWS](https://github.com/411Hall/JAWS).
 
-Otra herramienta útil que podemos usar para la enumeración de servidores es el Privilege Escalation Awesome Scripts SUITE (PEASS), ya que está bien actualizado e incluye scripts para enumerar tanto Linux como Windows.
+Otra herramienta útil que podemos usar para la enumeración de servidores es el [Privilege Escalation Awesome Scripts SUITE (PEASS)](https://github.com/carlospolop/PEASS-ng), ya que está bien actualizado e incluye scripts para enumerar tanto Linux como Windows.
 
-Nota: Estos scripts ejecutarán muchos comandos conocidos por identificar vulnerabilidades y pueden crear mucho "ruido" que puede desencadenar software antivirus o software de monitoreo de seguridad que busca este tipo de eventos, esto puede impedir que los scripts se ejecuten o incluso desencadenar una alarma de que el sistema ha sido comprometido. 
+**Nota: Estos scripts ejecutarán muchos comandos conocidos por identificar vulnerabilidades y pueden crear mucho "ruido" que puede desencadenar software antivirus o software de monitoreo de seguridad que busca este tipo de eventos, esto puede impedir que los scripts se ejecuten o incluso desencadenar una alarma de que el sistema ha sido comprometido.**
 
-**En algunos casos, es posible que queramos hacer una enumeración manual en lugar de ejecutar scripts.**
+En algunos casos, es posible que queramos hacer una enumeración manual en lugar de ejecutar scripts.
 
 ![image](https://user-images.githubusercontent.com/115948997/225827105-a9f1495d-f177-4cf9-9c81-748213844ae4.png)
+
+Tomemos un ejemplo de cómo ejecutar el script de Linux desde PEASS llamado LinPEAS:
+
+![image](https://user-images.githubusercontent.com/115948997/226025083-87c6e870-8399-4726-8d26-cec3364d5bc6.png)
+
+Como podemos ver, una vez que el script se ejecuta, comienza a recopilar información y mostrarla en un excelente informe. Vamos a discutir algunas de las vulnerabilidades que debemos buscar en la salida de estos scripts.
+
+### Exploits de kernel
+
+Cada vez que nos encontramos con un servidor que ejecuta un sistema operativo antiguo, debemos empezar por buscar posibles vulnerabilidades del núcleo que puedan existir. Supongamos que el servidor no está siendo mantenido con las últimas actualizaciones y parches. En ese caso, es probable que sea vulnerable a exploits específicos del núcleo que se encuentran en versiones sin parchear de Linux y Windows.
+
+Por ejemplo, el script anterior nos mostró que la versión de Linux es 3.9.0-73-generic. Si googleamos exploits para esta versión o utilizamos searchsploit, encontraríamos un CVE-2016-5195, también conocido como [DirtyCow](https://github.com/dirtycow/dirtycow.github.io/wiki/PoCs). Podemos buscar y descargar el exploit de DirtyCow y ejecutarlo en el servidor para obtener acceso de root.
+
+El mismo concepto también se aplica a Windows, ya que hay muchas vulnerabilidades en versiones sin parches/ anteriores de Windows, con varias vulnerabilidades que se pueden utilizar para la escalada de privilegios. Debemos tener en cuenta que los exploits de kernel pueden causar inestabilidad en el sistema, y debemos tener mucho cuidado antes de ejecutarlos en sistemas de producción. 
+
+Es mejor probarlos en un entorno de laboratorio y solo ejecutarlos en sistemas de producción con aprobación explícita y coordinación con nuestro cliente.
+
+### Software Vulnerable Instalado.
+
+Otra cosa que debemos buscar es el software instalado. Por ejemplo, podemos usar el comando ` dpkg -l` en Linux o mirar el directorio C:/Program Files en Windows para ver qué software está instalado en el sistema. 
+Debemos buscar exploits públicos para cualquier software instalado, especialmente si se utilizan versiones anteriores, que contengan vulnerabilidades sin parchear. 
+
+![image](https://user-images.githubusercontent.com/115948997/226067271-0b13e77b-9f8e-468c-a153-751a621c0284.png)
+
