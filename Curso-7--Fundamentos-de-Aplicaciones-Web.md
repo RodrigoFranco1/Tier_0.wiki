@@ -117,9 +117,7 @@ Los diseños de aplicaciones web consisten en muchas capas diferentes que se pue
 * Infraestructura de una aplicación Web - Describe la estructura de los componentes necesarios, como la base de datos, necesaria para que la aplicación web funcione según lo previsto. Dado que la aplicación web se puede configurar para ejecutarse en un servidor separado, es esencial saber a qué servidor de base de datos necesita acceder.
 
 * Los componentes de una aplicación web - Representan todos los componentes con los que interactúa la aplicación web. Estos se dividen en las siguientes tres áreas: UI/UX, Cliente y Servidor.
-
 * Arquitectura de Aplicaciones Web - Comprende todas las relaciones entre los diversos componentes de aplicaciones web.
-
 * Infraestructura de aplicaciones Web
 
 Las aplicaciones web pueden usar muchas configuraciones de infraestructura diferentes. Estos también se llaman modelos. Los más comunes se pueden agrupar en los siguientes cuatro tipos:
@@ -151,10 +149,18 @@ Si cualquier aplicación web alojada en este servidor se ve comprometida en esta
 
 Además, si el servidor web se cae por cualquier razón, todas las aplicaciones web alojadas se vuelven completamente inaccesibles hasta que se resuelva el problema.
 
-Many Servers servidores - One DataBase
+Many Servers - One DataBase
 Este modelo separa la base de datos en su propio servidor de base de datos y permite al servidor de alojamiento de aplicaciones web acceder al servidor de base de datos para almacenar y recuperar datos. Puede ser visto como muchos servidores a una base de datos y un servidor a una base de datos, siempre y cuando la base de datos esté separada en su propio servidor de base de datos.
 
 ![image](https://user-images.githubusercontent.com/115948997/226152384-1370eea4-20f6-4f1c-8d1b-3446304320ed.png)
+
+Many servers - Many Data Bases
+
+Este modelo se basa en el modelo Muchos servidores, Una base de datos. Sin embargo, dentro del servidor de base de datos, los datos de cada aplicación web están alojados en una base de datos separada. La aplicación web solo puede acceder a datos privados y solo a datos comunes que se comparten entre aplicaciones web. También es posible alojar la base de datos de cada aplicación web en su servidor de base de datos independiente.
+
+![image](https://user-images.githubusercontent.com/115948997/226152873-9261de90-0db9-4c30-9203-d46a38984bae.png)
+
+Este diseño también es ampliamente utilizado para fines de redundancia, por lo que si cualquier servidor web o base de datos se desconecta, una copia de seguridad se ejecutará en su lugar para reducir el tiempo de inactividad tanto como sea posible. Aunque esto puede ser más difícil de implementar y puede requerir herramientas como equilibradores de carga para funcionar adecuadamente, esta arquitectura es una de las mejores opciones en términos de seguridad debido a sus medidas de control de acceso adecuadas y la segmentación adecuada de los activos.
 
 
 
