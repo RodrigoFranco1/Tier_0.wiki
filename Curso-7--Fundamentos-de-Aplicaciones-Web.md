@@ -108,7 +108,55 @@ Vamos a sumergirnos y aprender la estructura/ función de las aplicaciones web p
 
 # Diseño de Aplicaciones Web
 
---- Pendiente
+No hay dos aplicaciones web idénticas. Las empresas crean aplicaciones web para multitud de usos y audiencias. Las aplicaciones web se diseñan y programan de manera diferente, y la infraestructura back-end se puede configurar de muchas maneras diferentes. 
+
+Es importante entender las diversas formas en que las aplicaciones web pueden ejecutarse entre bastidores, la estructura de una aplicación web, sus componentes y cómo se pueden configurar dentro de la infraestructura de una empresa.
+
+Los diseños de aplicaciones web consisten en muchas capas diferentes que se pueden resumir con las siguientes tres categorías principales:
+
+* Infraestructura de una aplicación Web - Describe la estructura de los componentes necesarios, como la base de datos, necesaria para que la aplicación web funcione según lo previsto. Dado que la aplicación web se puede configurar para ejecutarse en un servidor separado, es esencial saber a qué servidor de base de datos necesita acceder.
+
+* Los componentes de una aplicación web - Representan todos los componentes con los que interactúa la aplicación web. Estos se dividen en las siguientes tres áreas: UI/UX, Cliente y Servidor.
+
+* Arquitectura de Aplicaciones Web - Comprende todas las relaciones entre los diversos componentes de aplicaciones web.
+
+* Infraestructura de aplicaciones Web
+
+Las aplicaciones web pueden usar muchas configuraciones de infraestructura diferentes. Estos también se llaman modelos. Los más comunes se pueden agrupar en los siguientes cuatro tipos:
+
+* Cliente-Servidor
+* One Server
+* Muchos servidores - Una base de datos
+* Muchos servidores - Muchas bases de datos
+
+### Cliente-Servidor
+
+Las aplicaciones web a menudo adoptan el modelo cliente-servidor. Un servidor aloja la aplicación web en un modelo cliente-servidor y la distribuye a cualquier cliente que intente acceder a ella.
+
+![image](https://user-images.githubusercontent.com/115948997/226152260-610bdedc-6b9d-4d0a-a11e-a5c1323ea03c.png)
+
+En este modelo, las aplicaciones web tienen dos tipos de componentes, los del front-end, que generalmente se interpretan y ejecutan en el lado del cliente (navegador), y los del back-end, generalmente compilados, interpretados y ejecutados por el servidor de alojamiento.
+
+Cuando un cliente visita la URL de la aplicación web (dirección web, es decir, https://www.acme.local), el servidor utiliza la interfaz de aplicación web principal (UI). Una vez que el usuario hace clic en un botón o solicita una función específica, el navegador envía una solicitud web HTTP al servidor, que interpreta esta solicitud y realiza la tarea(s) necesaria para completar la solicitud (por ejemplo, registrar al usuario, agregar un elemento al carrito de compras, navegar a otra página, etc.). Una vez que el servidor tiene los datos requeridos, envía el resultado de nuevo al navegador del cliente, mostrando el resultado de una manera legible por el ser humano.
+
+Sin embargo, aunque la mayoría de las aplicaciones web utilizan una arquitectura front-back end cliente-servidor, hay muchas implementaciones de diseño.
+
+### One Server
+
+En esta arquitectura, toda la aplicación web o incluso varias aplicaciones web y sus componentes, incluida la base de datos, se alojan en un único servidor. Aunque este diseño es sencillo y fácil de implementar, también es el diseño más arriesgado e inseguro.
+
+![image](https://user-images.githubusercontent.com/115948997/226152331-e5653116-cce3-49e9-8417-f9e9f22ec7d5.png)
+
+Si cualquier aplicación web alojada en este servidor se ve comprometida en esta arquitectura, los datos de todas las aplicaciones web se verán comprometidos. Este diseño representa perfectamente la frase "todos los huevos en una sola canasta", ya que si alguna de las aplicaciones web alojadas son vulnerables, todo el servidor web se vuelve vulnerable.
+
+Además, si el servidor web se cae por cualquier razón, todas las aplicaciones web alojadas se vuelven completamente inaccesibles hasta que se resuelva el problema.
+
+Many Servers servidores - One DataBase
+Este modelo separa la base de datos en su propio servidor de base de datos y permite al servidor de alojamiento de aplicaciones web acceder al servidor de base de datos para almacenar y recuperar datos. Puede ser visto como muchos servidores a una base de datos y un servidor a una base de datos, siempre y cuando la base de datos esté separada en su propio servidor de base de datos.
+
+![image](https://user-images.githubusercontent.com/115948997/226152384-1370eea4-20f6-4f1c-8d1b-3446304320ed.png)
+
+
 
 # Introducción a Peticiones Web
 
