@@ -149,12 +149,13 @@ Si cualquier aplicación web alojada en este servidor se ve comprometida en esta
 
 Además, si el servidor web se cae por cualquier razón, todas las aplicaciones web alojadas se vuelven completamente inaccesibles hasta que se resuelva el problema.
 
-Many Servers - One DataBase
+### Many Servers - One DataBase
+
 Este modelo separa la base de datos en su propio servidor de base de datos y permite al servidor de alojamiento de aplicaciones web acceder al servidor de base de datos para almacenar y recuperar datos. Puede ser visto como muchos servidores a una base de datos y un servidor a una base de datos, siempre y cuando la base de datos esté separada en su propio servidor de base de datos.
 
 ![image](https://user-images.githubusercontent.com/115948997/226152384-1370eea4-20f6-4f1c-8d1b-3446304320ed.png)
 
-Many servers - Many Data Bases
+### Many servers - Many Data Bases
 
 Este modelo se basa en el modelo Muchos servidores, Una base de datos. Sin embargo, dentro del servidor de base de datos, los datos de cada aplicación web están alojados en una base de datos separada. La aplicación web solo puede acceder a datos privados y solo a datos comunes que se comparten entre aplicaciones web. También es posible alojar la base de datos de cada aplicación web en su servidor de base de datos independiente.
 
