@@ -443,21 +443,29 @@ A continuación se presentan algunas formas comunes de explotar ciertos privileg
 
 **El comando sudo en Linux permite al usuario ejecutar comandos como un usuario diferente**. Generalmente se usa para permitir que los usuarios con privilegios inferiores ejecuten comandos como root sin darles acceso al usuario root. Esto se hace generalmente como comandos específicos solo se pueden ejecutar como root 'como tcpdump' o permitir al usuario acceder a ciertos directorios de pertenecientes al usuario root. 
 
-Podemos comprobar qué privilegios de sudo tenemos con el comando sudo -l:
+Podemos comprobar qué privilegios de sudo tenemos con el comando:
+
+`$> sudo -l`
 
 ![image](https://user-images.githubusercontent.com/115948997/226424586-452dc900-8698-4d1b-b456-b4ccdb5e10e9.png)
 
 La salida anterior dice que podemos ejecutar todos los comandos con sudo, lo que nos da acceso completo, y podemos usar el comando su con sudo para cambiar al usuario root:
 
+`$> sudo su -`
+
 ![image](https://user-images.githubusercontent.com/115948997/226425879-27780922-3267-4b4c-be0a-ed4674bd8a63.png)
 
 El comando anterior requiere una contraseña para ejecutar cualquier comando con sudo, pero, hay ciertas ocasiones en las que se nos puede permitir ejecutar ciertas aplicaciones, o todas las aplicaciones, sin tener que proporcionar una contraseña:
+
+`$> sudo -l`
 
 ![image](https://user-images.githubusercontent.com/115948997/226426164-950982a6-8cf5-453b-8790-725394c4549d.png)
 
 La entrada NOPASSWD muestra que el comando /bin/echo se puede ejecutar sin contraseña, esto sería útil si obtuviéramos acceso al servidor a través de una vulnerabilidad y no tuviéramos la contraseña del usuario. 
 
 Como dice user, podemos ejecutar sudo como ese usuario y no como root. Para hacerlo, podemos especificar el usuario con -u user:
+
+`$> sudo -u [user] [comando/permitido] `
 
 ![image](https://user-images.githubusercontent.com/115948997/226426491-754be98d-d142-476e-b07f-ae0f4fdd6279.png)
 
@@ -494,6 +502,8 @@ Los scripts de enumeración que discutimos al principio generalmente buscan posi
 ![image](https://user-images.githubusercontent.com/115948997/226429474-ee843757-c7a3-43e5-859e-3dd23082667f.png)
 
 Como podemos ver, la contraseña de la base de datos 'password123' está expuesta, lo que nos permitiría iniciar sesión en las bases de datos mysql locales y buscar información interesante, También podemos verificar la reutilización de contraseñas, ya que el usuario del sistema puede haber utilizado su contraseña para las bases de datos para su cuenta personal, lo que puede permitirnos usar la misma contraseña para cambiar a ese usuario, de la siguiente manera:
+
+`$> su -`
 
 ![image](https://user-images.githubusercontent.com/115948997/226429737-6da12f24-82ae-4e47-b7f5-67b341f46477.png)
 
