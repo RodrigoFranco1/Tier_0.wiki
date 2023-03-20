@@ -471,13 +471,61 @@ LOLBAS también contiene una lista de aplicaciones de Windows que podemos aprove
 
 ### Tareas programadas
 
-Tanto en Linux como en Windows, hay métodos para que los scripts se ejecuten a intervalos específicos para llevar a cabo una tarea. Algunos ejemplos son un análisis antivirus que se ejecuta cada hora o un script de copia de seguridad que se ejecuta cada 30 minutos. Normalmente hay dos formas de aprovechar las tareas programadas (Windows) o los trabajos cron (Linux) para escalar nuestros privilegios:
+Tanto en Linux como en Windows, hay métodos para que los scripts se ejecuten a intervalos específicos de tiempo para llevar a cabo una tarea, por ejemplo un análisis antivirus que se ejecuta cada hora o un script de copia de seguridad que se ejecuta cada 30 minutos. Normalmente hay dos formas de aprovechar las tareas programadas (Windows) o los trabajos cron (Linux) para escalar nuestros privilegios:
 
-Agregar nuevas tareas programadas/trabajos cron
-Engañarlos para ejecutar un software malicioso
-La forma más fácil es comprobar si se nos permite añadir nuevas tareas programadas. En Linux, una forma común de mantener tareas programadas es a través de Cron Jobs. Hay directorios específicos que podemos utilizar para agregar nuevos trabajos de cron si tenemos los permisos de escritura sobre ellos. Estos incluyen:
+1. Agregar nuevas tareas programadas/trabajos cron
+2. Engañarlos para ejecutar un software malicioso
 
-/etc/crontab
-/etc/cron. d
-/var/spool/cron/crontabs/root
-Si podemos escribir en un directorio llamado por un trabajo cron, podemos escribir un script bash con un comando de shell inverso, que debería enviarnos un shell inverso cuando se ejecute.
+La forma más fácil es comprobar si se nos permite añadir nuevas tareas programadas. En Linux, una forma común de mantener tareas programadas es a través de la utilidad Cron Jobs, existen directorios específicos que podemos utilizar para agregar nuevos trabajos de cron si tenemos los permisos de escritura sobre ellos. 
+
+Estos incluyen:
+* /etc/crontab
+* /etc/cron. d
+* /var/spool/cron/crontabs/root
+
+Si podemos escribir en un directorio que es llamado mediante un proceso cron, podemos escribir un script bash con un comando de shell inversa, que debería enviarnos esta shell al momento de ejecutar el proceso cron.
+
+### Credenciales Expuestas
+
+A continuación, podemos buscar archivos que podamos leer y ver si contienen credenciales expuestas, esto es muy común en los archivos de configuración, archivos de registro y archivos de historial de usuario (bash_history en Linux y PSReadLine en Windows). 
+
+Los scripts de enumeración que discutimos al principio generalmente buscan posibles contraseñas en archivos y nos las proporcionan, como a continuación:
+
+![image](https://user-images.githubusercontent.com/115948997/226429474-ee843757-c7a3-43e5-859e-3dd23082667f.png)
+
+Como podemos ver, la contraseña de la base de datos 'password123' está expuesta, lo que nos permitiría iniciar sesión en las bases de datos mysql locales y buscar información interesante, También podemos verificar la reutilización de contraseñas, ya que el usuario del sistema puede haber utilizado su contraseña para las bases de datos para su cuenta personal, lo que puede permitirnos usar la misma contraseña para cambiar a ese usuario, de la siguiente manera:
+
+![image](https://user-images.githubusercontent.com/115948997/226429737-6da12f24-82ae-4e47-b7f5-67b341f46477.png)
+
+También podemos usar estas credenciales reutilizadas  para entrar por ssh en el servidor como ese usuario, lo que nos lleva al siguiente tema.
+
+### Claves SSH
+
+Finalmente, discutamos las claves SSH, Si durante un ejercicio nos damos cuenta de que tenemos acceso de lectura sobre el directorio /.ssh/ para un usuario específico, podemos leer sus claves ssh privadas que se encuentran en /home/user/.ssh/id_rsa o /root/.ssh/id_rsa, y utilizarlo para iniciar sesión en el servidor. 
+
+Si podemos leer el /root/.ssh/ y puede leer el archivo id_rsa, podemos copiarlo en nuestra máquina y usar el parametro -i para iniciar sesión usando este archivo:
+
+![image](https://user-images.githubusercontent.com/115948997/226434877-e005a2e1-6e9d-41b5-967e-3f3fd39301ef.png)
+
+**Nota: Tenga en cuenta que utilizamos el comando 'chmod 600 id_rsa' en la clave después de crearla en nuestro equipo para cambiar los permisos del archivo para que sean más restrictivos. Si las claves ssh tienen permisos laxos, es decir, quizás leídas por otras personas, el servidor ssh les impediría trabajar.**
+
+Si nos encontramos con acceso de escritura a un directorio users/.ssh/ , podemos colocar nuestra clave pública en el directorio ssh del usuario en /home/user/.ssh/authorized_keys. 
+Esta técnica se utiliza generalmente para obtener acceso ssh después de obtener un shell como ese usuario, la configuración actual de SSH no aceptará claves escritas por otros usuarios, por lo que solo funcionará si ya hemos ganado control sobre ese usuario. 
+
+Primero debemos crear una nueva clave con ssh-keygen y el indicador -f para especificar el archivo de salida:
+
+![image](https://user-images.githubusercontent.com/115948997/226436051-ab2b6e74-e556-4d3f-bba7-8aec9ab1f4a9.png)
+
+Esto nos dará dos archivos: key (que usaremos con ssh -i) y key.pub, que copiaremos en la máquina remota. Vamos a copiar key.pub, luego en la máquina remota, lo agregaremos a /root/. ssh/authorized_keys:
+
+![image](https://user-images.githubusercontent.com/115948997/226436383-dcb0b160-65fe-4b48-bccb-842a6f9c0536.png)
+
+Ahora, el servidor remoto debería permitirnos iniciar sesión como ese usuario usando nuestra clave privada:
+
+![image](https://user-images.githubusercontent.com/115948997/226436465-7901c362-1e02-454b-a7d4-406469bbd94d.png)
+
+Como podemos ver, ahora podemos estamos conectados mediante ssh como usuario root.
+
+
+
+
