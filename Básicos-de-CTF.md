@@ -418,6 +418,8 @@ Cada vez que nos encontramos con un servidor que ejecuta un sistema operativo an
 
 Por ejemplo, el script anterior nos mostró que la versión de Linux es 3.9.0-73-generic. Si googleamos exploits para esta versión o utilizamos searchsploit, encontraríamos un CVE-2016-5195, también conocido como [DirtyCow](https://github.com/dirtycow/dirtycow.github.io/wiki/PoCs). Podemos buscar y descargar el exploit de DirtyCow y ejecutarlo en el servidor para obtener acceso de root.
 
+![image](https://user-images.githubusercontent.com/115948997/226423626-d5fd0f0f-186b-4e14-a902-087810e656cc.png)
+
 El mismo concepto también se aplica a Windows, ya que hay muchas vulnerabilidades en versiones sin parches/ anteriores de Windows, con varias vulnerabilidades que se pueden utilizar para la escalada de privilegios. Debemos tener en cuenta que los exploits de kernel pueden causar inestabilidad en el sistema, y debemos tener mucho cuidado antes de ejecutarlos en sistemas de producción. 
 
 Es mejor probarlos en un entorno de laboratorio y solo ejecutarlos en sistemas de producción con aprobación explícita y coordinación con nuestro cliente.
@@ -429,3 +431,53 @@ Debemos buscar exploits públicos para cualquier software instalado, especialmen
 
 ![image](https://user-images.githubusercontent.com/115948997/226067271-0b13e77b-9f8e-468c-a153-751a621c0284.png)
 
+### Privilegios del usuario.
+
+Otro aspecto crítico a tener en cuenta después de obtener acceso a un servidor son los privilegios disponibles para el usuario al que tenemos acceso. Supongamos que se nos permite ejecutar comandos específicos como root (o como otro usuario) podríamos ser capaces de escalar nuestros privilegios a usuarios root/system o obtener acceso como un usuario diferente al que iniciamos. 
+
+A continuación se presentan algunas formas comunes de explotar ciertos privilegios de usuario:
+
+* Sudo
+* SUID
+* Windows Token Privileges
+
+**El comando sudo en Linux permite al usuario ejecutar comandos como un usuario diferente**. Generalmente se usa para permitir que los usuarios con privilegios inferiores ejecuten comandos como root sin darles acceso al usuario root. Esto se hace generalmente como comandos específicos solo se pueden ejecutar como root 'como tcpdump' o permitir al usuario acceder a ciertos directorios de pertenecientes al usuario root. 
+
+Podemos comprobar qué privilegios de sudo tenemos con el comando sudo -l:
+
+![image](https://user-images.githubusercontent.com/115948997/226424586-452dc900-8698-4d1b-b456-b4ccdb5e10e9.png)
+
+La salida anterior dice que podemos ejecutar todos los comandos con sudo, lo que nos da acceso completo, y podemos usar el comando su con sudo para cambiar al usuario root:
+
+![image](https://user-images.githubusercontent.com/115948997/226425879-27780922-3267-4b4c-be0a-ed4674bd8a63.png)
+
+El comando anterior requiere una contraseña para ejecutar cualquier comando con sudo, pero, hay ciertas ocasiones en las que se nos puede permitir ejecutar ciertas aplicaciones, o todas las aplicaciones, sin tener que proporcionar una contraseña:
+
+![image](https://user-images.githubusercontent.com/115948997/226426164-950982a6-8cf5-453b-8790-725394c4549d.png)
+
+La entrada NOPASSWD muestra que el comando /bin/echo se puede ejecutar sin contraseña, esto sería útil si obtuviéramos acceso al servidor a través de una vulnerabilidad y no tuviéramos la contraseña del usuario. 
+
+Como dice user, podemos ejecutar sudo como ese usuario y no como root. Para hacerlo, podemos especificar el usuario con -u user:
+
+![image](https://user-images.githubusercontent.com/115948997/226426491-754be98d-d142-476e-b07f-ae0f4fdd6279.png)
+
+Una vez que encontramos una aplicación en particular que podemos ejecutar con sudo, podemos buscar formas de explotarla para obtener un shell como usuario root, **GTFOBins** contiene una lista de comandos y cómo pueden ser explotados a través de sudo, podemos buscar la aplicación sobre la que tenemos privilegio sudo, y si existe, puede decirnos el comando exacto que debemos ejecutar para obtener acceso root usando el privilegio sudo que tenemos.
+
+![image](https://user-images.githubusercontent.com/115948997/226426888-6d2cfcda-2e91-4801-b771-6ba0ce55bb29.png)
+
+LOLBAS también contiene una lista de aplicaciones de Windows que podemos aprovechar para realizar ciertas funciones, como descargar archivos o ejecutar comandos en el contexto de un usuario privilegiado.
+
+![image](https://user-images.githubusercontent.com/115948997/226427093-1ddeab02-7085-4f36-aba5-8014e5bfe7ff.png)
+
+### Tareas programadas
+
+Tanto en Linux como en Windows, hay métodos para que los scripts se ejecuten a intervalos específicos para llevar a cabo una tarea. Algunos ejemplos son un análisis antivirus que se ejecuta cada hora o un script de copia de seguridad que se ejecuta cada 30 minutos. Normalmente hay dos formas de aprovechar las tareas programadas (Windows) o los trabajos cron (Linux) para escalar nuestros privilegios:
+
+Agregar nuevas tareas programadas/trabajos cron
+Engañarlos para ejecutar un software malicioso
+La forma más fácil es comprobar si se nos permite añadir nuevas tareas programadas. En Linux, una forma común de mantener tareas programadas es a través de Cron Jobs. Hay directorios específicos que podemos utilizar para agregar nuevos trabajos de cron si tenemos los permisos de escritura sobre ellos. Estos incluyen:
+
+/etc/crontab
+/etc/cron. d
+/var/spool/cron/crontabs/root
+Si podemos escribir en un directorio llamado por un trabajo cron, podemos escribir un script bash con un comando de shell inverso, que debería enviarnos un shell inverso cuando se ejecute.
