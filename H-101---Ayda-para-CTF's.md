@@ -601,6 +601,3 @@ Una vez que tengamos nuestra cadena codificada podemos enviarla a nuestro objeti
 `$> base64 -d`
 
 ![image](https://user-images.githubusercontent.com/115948997/226452191-9290d047-c7e8-41a5-bdee-2ffd5c0517f0.png)
-
-### Validación de transferencias. 
-
