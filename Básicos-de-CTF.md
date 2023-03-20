@@ -147,6 +147,26 @@ No olvides al enumerar una pagina web que siempre es buena idea dar una revisada
 * La transparencia del sertificado SSL
 * El codigo fuente de la pagina.
 
+### Certificados
+
+Los certificados SSL/TLS son otra fuente de información potencialmente valiosa si el protocolo HTTPS está en uso, podemos navegar a https://10.10.10.121/ y ver el certificado que revela los detalles a continuación, incluyendo la dirección de correo electrónico y el nombre de la empresa. Estos podrían potencialmente ser utilizados para llevar a cabo un ataque de phishing si esto está dentro del alcance de una evaluación.
+
+![image](https://user-images.githubusercontent.com/115948997/226422484-6b925811-c316-40ad-9275-9ef4ef4dac05.png)
+
+### Robots.txt
+
+Es común que los sitios web contengan un archivo robots.txt, cuyo propósito es instruir a los rastreadores web de motores de búsqueda, como Googlebot, a qué recursos se puede y no se puede acceder para la indexación. 
+
+El archivo robots.txt puede proporcionar información valiosa como la ubicación de archivos privados y páginas de administración. En este caso, vemos que el archivo robots.txt contiene dos entradas no permitidas.
+
+![image](https://user-images.githubusercontent.com/115948997/226422637-9ff730fb-c0b7-4568-848b-8c1f4dd9990a.png)
+
+### Código fuente
+
+También vale la pena comprobar el código fuente de cualquier página web que encontremos. Podemos pulsar **[CTRL + U]** para abrir la ventana de código fuente en un navegador. Este ejemplo revela un comentario de desarrollador que contiene credenciales para una cuenta de prueba, que podría utilizarse para iniciar sesión en el sitio web.
+
+![image](https://user-images.githubusercontent.com/115948997/226423107-0cd0ac6f-fad4-49dc-b252-16dd283c26f5.png)
+
 # Exploits
 
 Una vez que identificamos los servicios que se ejecutan en los puertos identificados a partir de nuestra enumeración, el primer paso es buscar si alguna de las aplicaciones o servicios tienen vulnerabilidades públicas. 
