@@ -1,4 +1,4 @@
-# Principios sobre la enumeración. 
+# 1- Principios sobre la enumeración. 
 
 Enumeración es un término ampliamente utilizado en la seguridad informática, este representa la recopilación de información mediante métodos activos (escaneos) y pasivos (uso de proveedores externos).La enumeración es un bucle en el que recopilamos repetidamente información basada en los datos que tenemos o ya hemos descubierto.
 
@@ -33,7 +33,7 @@ Los principios de la enumeración son:
 **3. Siempre hay formas de obtener más información. **
 **4. Comprende el objetivo.**
 
-# Enumeración con Nmap. 
+# 2- Enumeración con Nmap. 
 
 ![image](https://user-images.githubusercontent.com/115948997/221697486-1d28d29b-4d7e-4839-bc4d-250e573e8918.png)
 
@@ -52,7 +52,7 @@ La herramienta es una de las herramientas más utilizadas por los administradore
 * **Identificar los puertos abiertos**
 * **Evaluación de la vulnerabilidad también.**
 
-### Arquitectura de Nmap
+### 2.1 - Arquitectura de la herramienta Nmap
 Nmap ofrece muchos tipos diferentes de escaneos que se pueden utilizar para obtener varios resultados sobre nuestros objetivos. Básicamente, Nmap se puede dividir en las siguientes técnicas de escaneo:
 
 * **Descubrimiento del anfitrión**
@@ -61,7 +61,7 @@ Nmap ofrece muchos tipos diferentes de escaneos que se pueden utilizar para obte
 * **Detección de SO**
 * **Interacción con el servicio de destino (Nmap Scripting Engine)**
 
-### Syntaxis General: 
+**Syntaxis General:**
 
 `$> nmap [tipo de escaneo] [opciones] [objetivo]`
 
@@ -96,7 +96,7 @@ Por ejemplo, el escaneo TCP-SYN (-sS) es una de las configuraciones por defecto 
 
 ![imagen](https://user-images.githubusercontent.com/115948997/227678416-1966a944-e6f1-4450-a7b9-0ea030a93266.png)
 
-### Descubrimiento de Hosts: 
+### 2.2- Descubrimiento de Hosts: 
 
 Cuando necesitamos realizar una prueba de penetración interna para toda la red de una empresa, por ejemplo, entonces debemos, en primer lugar, obtener una visión general de qué sistemas están en línea con los que podemos trabajar. Para descubrir activamente estos sistemas en la red, podemos usar varias opciones de descubrimiento de host de Nmap. 
 
@@ -117,7 +117,7 @@ Ejemplo de descubrimiento de hosts.
 
 Este método de escaneo funciona solo si los firewalls de los hosts lo permiten. De lo contrario, podemos usar otras técnicas de escaneo para averiguar si los hosts están activos o no.
 
-### Escaneando una lista con hosts
+### 2.3- Escaneando una lista con hosts
 
 Durante una prueba de penetración interna, no es raro que nos proporcionen una lista de IP con los hosts que necesitamos probar, por ello, Nmap también nos da la opción de trabajar con listas y leer los hosts de esta lista en lugar de definirlos o escribirlos manualmente.
 
@@ -135,7 +135,7 @@ Si usamos la misma técnica de escaneo en la lista predefinida, el comando se ve
 
 En este ejemplo, solo 3 de 7 hosts están activos. Recuerde, esto puede significar que los otros hosts ignoran las solicitudes de eco ICMP predeterminadas debido a sus configuraciones de firewall pero dado que Nmap no recibe una respuesta, marca esos hosts como inactivos.
 
-### Escaneo de múltiples IP
+### 2.4- Escaneo de múltiples IP's
 
 También puede suceder que solo necesitemos escanear una pequeña parte de una red. Una alternativa al método que utilizamos la última vez es especificar varias direcciones IP.
 
@@ -149,7 +149,7 @@ Si estas direcciones IP están una al lado de la otra, también podemos definir 
 
 ![image](https://user-images.githubusercontent.com/115948997/221910273-195fd5d1-d2a0-411a-bde5-cbfe08355681.png)
  
-### Escaneo de una sola dirección IP
+### 2.5- Escaneo de una sola dirección IP
 
 Antes de escanear un solo host para puertos abiertos y sus servicios, primero tenemos que determinar si está vivo o no. Para esto, podemos usar el mismo método que antes.
 
@@ -191,20 +191,20 @@ Una solicitud de eco ICMP puede ayudarnos a determinar si nuestro objetivo está
 
 [https://nmap.org/book/host-discovery-strategies.html](https://nmap.org/book/host-discovery-strategies.html)
 
-### Escaneo de Host y Puertos
+### 3- Escaneo de Host y Puertos
 
 
 
 
 
 
-# Footprint de servicios FTP
+# 1- Footprint de servicios FTP
 
 El protocolo de transferencia de archivos (FTP) es uno de los protocolos más antiguos de Internet. El FTP se ejecuta dentro de la capa de aplicación de la pila de protocolos TCP/IP. 
 Estos protocolos también funcionan con el apoyo de navegadores o clientes de correo electrónico para realizar sus servicios. 
 También hay programas especiales de FTP para el protocolo de transferencia de archivos.
 
-### Funcionamiento 
+### 1.2- Funcionamiento 
 
 Imaginemos que queremos subir archivos locales a un servidor y descargar otros archivos usando el protocolo FTP. En una conexión FTP, se abren dos canales. Primero, el cliente y el servidor establecen un canal de control a través del puerto TCP 21 (por lo regular).
 
