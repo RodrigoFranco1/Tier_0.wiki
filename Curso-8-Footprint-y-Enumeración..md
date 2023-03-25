@@ -183,7 +183,7 @@ Otra forma de determinar por qué Nmap marca como "alive" el objetivo es con la 
 
 Aquí vemos que Nmap efectivamente detecta si el host está vivo o no a través de la solicitud ARP y la respuesta ARP simplemente. Para deshabilitar las solicitudes ARP y escanear nuestro objetivo con las solicitudes de eco ICMP deseadas, podemos deshabilitar los pings ARP estableciendo la opción **"-disable-arp-ping"**. Luego podemos escanear nuestro objetivo de nuevo y ver los paquetes enviados y recibidos.
 
-**`$> sudo nmap [ip-objetivo] -sn -oA host -PE --packet-trace --disable-arp-ping `**
+**`$> sudo nmap [ip-objetivo] -sn -oA host -PE --packet-trace --disable-arp-ping`**
 
 **Nota: Los valores TTL hacen referencia a tipos especificos de sistemas operativos, por ejemplo, el valor TTL inicial predeterminado para Linux/Unix es 64, y el valor TTL para Windows es 128**
 
@@ -293,7 +293,7 @@ Una de las configuraciones más comunes de los servidores FTP es permitir el acc
 
 **Incluso si no podemos descargarlos, a veces solo listar el contenido es suficiente para generar más ideas y anotar información que nos ayudará en otro enfoque.**
 
-### Comandos para trabajar con FTP
+### 3.3 - Comandos para trabajar con FTP
 
 * **connect - Establece el host remoto, y opcionalmente el puerto, para las transferencias de archivos.**
 * **get - Transfiere un archivo o conjunto de archivos desde el host remoto al host local.**
@@ -320,7 +320,7 @@ Enlistar los archivos de forma recursiva también es un excelente método para e
 
 ![image](https://user-images.githubusercontent.com/115948997/222860522-844f5325-ffc0-4f36-9ad5-f75d9812924f.png)
 
-### Enumeración FTP - Carga y Descarga de contenido. 
+### 3.4 - Enumeración FTP - Carga y Descarga de contenido. 
 
 Descargar archivos desde un servidor FTP es una de las características principales, así como subir archivos creados por nosotros. Esto nos permite, por ejemplo, usar vulnerabilidades LFI para hacer que el host ejecute comandos del sistema. 
 
@@ -344,7 +344,7 @@ Así como podemos descargar archivos en el servicio, también podemos cargar un 
 
 ![image](https://user-images.githubusercontent.com/115948997/223201523-eaa35230-5418-4183-922b-94492233d21a.png)
 
-# Footprint de servicios SMB
+# 4 - Footprint de servicios SMB
 
 El Server Message Block (SMB) es un protocolo cliente-servidor que regula el acceso a archivos y directorios completos y otros recursos de red como impresoras, enrutadores o interfaces liberados para la red.
 
@@ -392,7 +392,7 @@ En un entorno NetBIOS, cuando una máquina se conecta, necesita un nombre, que s
 ![image](https://user-images.githubusercontent.com/115948997/223337224-1017ff16-b909-4937-b864-1f0e65105609.png)
 
 
-### Configuraciones por defecto. 
+### 4.1 - Configuraciones por defecto. 
 
 Como podemos imaginar, Samba ofrece una amplia gama de ajustes que podemos configurar. De nuevo, podemos definir la configuración a través de un archivo de texto donde podemos obtener una visión general de algunos de los ajustes.
 
