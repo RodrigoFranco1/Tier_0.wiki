@@ -68,14 +68,21 @@ Nmap ofrece muchos tipos diferentes de escaneos que se pueden utilizar para obte
 Nmap ofrece muchas técnicas de escaneo diferentes, haciendo diferentes tipos de conexiones y usando paquetes estructurados diferentes para enviar. Aquí podemos ver todas las técnicas de escaneo que ofrece Nmap:
 
 TÉCNICAS DE ESCANEO:
-* **-sS/sT/sA/sW/sM: exploraciones TCP SYN/Connect()/ACK/Window/Maimon**
-* **-sU: análisis UDP**
-* **-sN/sF/sX: escaneos TCP Null, FIN y Xmas**
-* **--scanflags <flags>: Personalizar banderas de escaneo TCP**
-* **-sI <zombie host[:probeport]>: Exploración inactiva**
-* **-sY/sZ: análisis SCTP INIT/COOKIE-ECHO**
-* **-sO: exploración del protocolo IP**
-* **-b <FTP relay host>: FTP bounce scan**
+* **-sS | Exploración TCP SYN
+* **-sT | Conecto()**
+* **-sA | ACK**
+* **-sW | Window**
+* **-sM | Maimon**
+* **-sU | análisis UDP**
+* **-sN | TCP Null
+* **-sF | FIN**
+* **-sX | escaneo xmass**
+* **--scanflags <flags> | Personalizar banderas de escaneo TCP**
+* **-sI <zombie host[:probeport]> | Exploración inactiva**
+* **-sY | análisis SCTP INIT** 
+* **-sZ | COOKIE-ECHO**
+* **-sO | exploración del protocolo IP**
+* **-b <FTP relay host> | FTP bounce scan**
 
 Por ejemplo, el escaneo TCP-SYN (-sS) es una de las configuraciones por defecto a menos que hayamos definido lo contrario y también es uno de los métodos de escaneo más populares. Este método de escaneo permite escanear varios miles de puertos por segundo. El escaneo TCP-SYN envía un paquete con la bandera SYN y, por lo tanto, nunca completa el handshake de tres vías, lo que resulta en no establecer una conexión TCP completa al puerto escaneado.
 
