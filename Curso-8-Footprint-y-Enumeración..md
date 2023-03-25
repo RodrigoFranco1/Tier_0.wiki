@@ -96,7 +96,7 @@ Por ejemplo, el escaneo TCP-SYN (-sS) es una de las configuraciones por defecto 
 
 ![imagen](https://user-images.githubusercontent.com/115948997/227678416-1966a944-e6f1-4450-a7b9-0ea030a93266.png)
 
-### 2.2- Descubrimiento de Hosts: 
+### 2.2- Descubrimiento de hosts en la red. 
 
 Cuando necesitamos realizar una prueba de penetración interna para toda la red de una empresa, por ejemplo, entonces debemos, en primer lugar, obtener una visión general de qué sistemas están en línea con los que podemos trabajar. Para descubrir activamente estos sistemas en la red, podemos usar varias opciones de descubrimiento de host de Nmap. 
 
@@ -105,7 +105,7 @@ El método de descubrimiento de host más eficaz es utilizar solicitudes de eco 
 
 Siempre se recomienda almacenar cada escaneo, estos se pueden usar más tarde para el análisis, la documentación y los informes. Después de todo, usar diferentes herramientas pueden producir diferentes resultados y por lo tanto, puede ser beneficioso distinguir qué herramienta produce qué resultados.
 
-Ejemplo de descubrimiento de hosts. 
+**Ejemplo de descubrimiento de hosts.** 
 
 `$> sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5`
 
@@ -220,17 +220,26 @@ closed\|filtered | Este estado solo ocurre en los escaneos de IP ID inactivo e i
 
 ### 2.7- Descubrir puertos TCP abiertos
 
+Por defecto, Nmap escanea los 1000 puertos TCP superiores con el escaneo SYN (-sS), esta exploración SYN se establece solo por defecto cuando lo ejecutamos como root debido a los permisos de socket necesarios para crear paquetes TCP sin procesar, de lo contrario, el análisis TCP (-sT) se realiza por defecto. 
+
+Esto significa que si no definimos puertos y métodos de escaneo, estos parámetros se establecen automáticamente, podemos definir los puertos uno por uno (-p 22,25,80,139,445), o por rango (-p 22-445), por puertos superiores (-top-ports=10) de la base de datos Nmap que han sido firmados como más frecuentes, escaneando todos los puertos (-p-) pero también definiendo un escaneo rápido de puertos, que contiene los 100 puertos superiores (-F).
+
+**`$> sudo nmap 10.129.2.28 --top-ports=10`**
+
+![imagen](https://user-images.githubusercontent.com/115948997/227688058-cbc20777-3f13-44f9-8191-3058d131a164.png)
+
+* 10.129.2.28 | Escanea el objetivo especificado.
+* --top-ports=10 | Escanea los puertos superiores especificados que se han definido como los más frecuentes.
 
 
 
-
-# 1- Footprint de servicios FTP
+# 3- Footprint de servicios FTP
 
 El protocolo de transferencia de archivos (FTP) es uno de los protocolos más antiguos de Internet. El FTP se ejecuta dentro de la capa de aplicación de la pila de protocolos TCP/IP. 
 Estos protocolos también funcionan con el apoyo de navegadores o clientes de correo electrónico para realizar sus servicios. 
 También hay programas especiales de FTP para el protocolo de transferencia de archivos.
 
-### 1.2- Funcionamiento 
+### 3.1- Funcionamiento 
 
 Imaginemos que queremos subir archivos locales a un servidor y descargar otros archivos usando el protocolo FTP. En una conexión FTP, se abren dos canales. Primero, el cliente y el servidor establecen un canal de control a través del puerto TCP 21 (por lo regular).
 
@@ -249,7 +258,7 @@ Normalmente, necesitamos credenciales para usar FTP en un servidor. También nec
 
 Sin embargo, también existe la posibilidad de que un servidor ofrezca FTP anónimo, donde el operador del servidor permite a cualquier usuario cargar o descargar archivos a través de FTP sin usar credenciales. Dado que hay riesgos de seguridad asociados con un servidor FTP público, las opciones para los usuarios suelen ser limitadas en los perfiles anónimos.
 
-### Configuraciones peligrosas en un servidor FTP. 
+### 3.2- Configuraciones peligrosas en un servidor FTP. 
 
 Hay muchas configuraciones relacionadas con la seguridad que podemos hacer en cada servidor FTP. Estos pueden tener varios propósitos, como probar conexiones a través de los firewalls, probar rutas y mecanismos de autenticación.
 
