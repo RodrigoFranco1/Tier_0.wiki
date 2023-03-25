@@ -191,8 +191,34 @@ Una solicitud de eco ICMP puede ayudarnos a determinar si nuestro objetivo está
 
 [https://nmap.org/book/host-discovery-strategies.html](https://nmap.org/book/host-discovery-strategies.html)
 
-### 3- Escaneo de Host y Puertos
+### 2.6- Estatus de los Puertos
 
+Después de haber descubierto que nuestro objetivo está vivo, queremos obtener una imagen más precisa del sistema, la información que necesitamos incluye:
+
+* Puertos abiertos y sus servicios
+* Versiones de servicio
+* Información que los servicios prestados
+* Sistema operativo
+
+Hay un total de 6 estados diferentes para un puerto escaneado que podemos obtener:
+
+<html><body>
+<!--StartFragment-->
+
+Estado | Descripción
+-- | --
+open | Esto indica que se ha establecido la conexión con el puerto escaneado. Estas conexiones pueden ser conexiones TCP, datagramas UDP y asociaciones SCTP.
+closed | Cuando el puerto se muestra como cerrado, el protocolo TCP indica que el paquete que recibimos contiene un indicador RST. Este método de exploración también se puede utilizar para determinar si nuestro objetivo está vivo o no.
+filtered | Nmap no puede identificar correctamente si el puerto escaneado está abierto o cerrado porque no se devuelve ninguna respuesta del destino para el puerto o obtenemos un código de error del destino.
+unfiltered | Este estado de un puerto solo ocurre durante el análisis TCP-ACK y significa que el puerto es accesible, pero no se puede determinar si está abierto o cerrado.
+open\|filtered | Si no obtenemos una respuesta para un puerto específico, Nmap lo establecerá en ese estado. Esto indica que un firewall o filtro de paquetes puede proteger el puerto.
+closed\|filtered | Este estado solo ocurre en los escaneos de IP ID inactivo e indica que era imposible determinar si el puerto escaneado está cerrado o filtrado por un firewall.
+
+<!--EndFragment-->
+</body>
+</html>
+
+### 2.7- Descubrir puertos TCP abiertos
 
 
 
