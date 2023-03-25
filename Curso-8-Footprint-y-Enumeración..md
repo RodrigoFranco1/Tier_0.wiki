@@ -231,7 +231,16 @@ Esto significa que si no definimos puertos y métodos de escaneo, estos parámet
 * 10.129.2.28 | Escanea el objetivo especificado.
 * --top-ports=10 | Escanea los puertos superiores especificados que se han definido como los más frecuentes.
 
+Vemos que solo escaneamos los 10 puertos TCP principales de nuestro objetivo, y Nmap muestra su estado en consecuencia, si rastreamos los paquetes que Nmap envía, veremos el indicador RST en el puerto TCP 21 que nuestro objetivo nos envía. Para tener una vista clara del análisis SYN, deshabilitamos las solicitudes de eco ICMP (-Pn), la resolución DNS (-n) y el análisis de ping ARP (--disable-arp-ping).
 
+**Trazado de paquetes**
+
+**`sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping`**
+
+![imagen](https://user-images.githubusercontent.com/115948997/227688923-0588efd3-fdc7-4ff1-9427-66dec7e6c30a.png)
+
+
+### (CONTINUAR AQUI)
 
 # 3- Footprint de servicios FTP
 
