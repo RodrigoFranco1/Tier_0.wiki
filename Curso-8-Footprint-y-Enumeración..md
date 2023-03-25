@@ -68,13 +68,13 @@ Nmap ofrece muchos tipos diferentes de escaneos que se pueden utilizar para obte
 Nmap ofrece muchas técnicas de escaneo diferentes, haciendo diferentes tipos de conexiones y usando paquetes estructurados diferentes para enviar. Aquí podemos ver todas las técnicas de escaneo que ofrece Nmap:
 
 TÉCNICAS DE ESCANEO:
-* **-sS | Exploración TCP SYN
+* **-sS | Exploración TCP SYN**
 * **-sT | Conecto()**
 * **-sA | ACK**
 * **-sW | Window**
 * **-sM | Maimon**
 * **-sU | análisis UDP**
-* **-sN | TCP Null
+* **-sN | TCP Null**
 * **-sF | FIN**
 * **-sX | escaneo xmass**
 * **--scanflags <flags> | Personalizar banderas de escaneo TCP**
@@ -84,37 +84,47 @@ TÉCNICAS DE ESCANEO:
 * **-sO | exploración del protocolo IP**
 * **-b <FTP relay host> | FTP bounce scan**
 
-Por ejemplo, el escaneo TCP-SYN (-sS) es una de las configuraciones por defecto a menos que hayamos definido lo contrario y también es uno de los métodos de escaneo más populares. Este método de escaneo permite escanear varios miles de puertos por segundo. El escaneo TCP-SYN envía un paquete con la bandera SYN y, por lo tanto, nunca completa el handshake de tres vías, lo que resulta en no establecer una conexión TCP completa al puerto escaneado.
+Por ejemplo, el escaneo TCP-SYN (-sS) es una de las configuraciones por defecto a menos que hayamos definido lo contrario y también es uno de los métodos de escaneo más populares, este método de escaneo permite escanear miles de puertos por segundo. El escaneo TCP-SYN envía un paquete con la bandera SYN y, por lo tanto, nunca completa el handshake de tres vías, lo que resulta en no establecer una conexión TCP completa al puerto escaneado.
 
 * **Si nuestro objetivo envía un paquete marcado SYN-ACK al puerto escaneado, Nmap detecta que el puerto está abierto.**
 * **Si el paquete recibe un indicador RST, es un indicador de que el puerto está cerrado.**
-* **Si Nmap no recibe un paquete de vuelta, lo mostrará como filtrado. Dependiendo de la configuración del firewall, ciertos paquetes pueden ser eliminados o ignorados por el firewall.**
+* **Si Nmap no recibe un paquete de vuelta, lo mostrará como filtrado. Dependiendo de la configuración del firewall, ciertos paquetes pueden ser eliminados o ignorados por instrucción del firewall.**
+
+**Veamos un ejemplo de este escaneo en la siguiente imagen: **
+
+**`$> sudo nmap -sS [ip-objetivo]`**
+
+![imagen](https://user-images.githubusercontent.com/115948997/227678416-1966a944-e6f1-4450-a7b9-0ea030a93266.png)
 
 ### Descubrimiento de Hosts: 
 
 Cuando necesitamos realizar una prueba de penetración interna para toda la red de una empresa, por ejemplo, entonces debemos, en primer lugar, obtener una visión general de qué sistemas están en línea con los que podemos trabajar. Para descubrir activamente estos sistemas en la red, podemos usar varias opciones de descubrimiento de host de Nmap. 
 
-Hay muchas opciones que Nmap proporciona para determinar si nuestro objetivo está vivo o no. El método de descubrimiento de host más eficaz es utilizar solicitudes de eco ICMP, que vamos a examinar.
-Siempre se recomienda almacenar cada escaneo. Esto se puede usar más tarde para la comparación, la documentación y los informes. Después de todo, diferentes herramientas pueden producir diferentes resultados. Por lo tanto, puede ser beneficioso distinguir qué herramienta produce qué resultados.
+Hay muchas opciones que Nmap proporciona para determinar si nuestro objetivo está activo (live) o no. 
+El método de descubrimiento de host más eficaz es utilizar solicitudes de eco ICMP, que vamos a examinar.
+
+Siempre se recomienda almacenar cada escaneo, estos se pueden usar más tarde para el análisis, la documentación y los informes. Después de todo, usar diferentes herramientas pueden producir diferentes resultados y por lo tanto, puede ser beneficioso distinguir qué herramienta produce qué resultados.
+
+Ejemplo de descubrimiento de hosts. 
 
 `$> sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5`
 
 * **10.129.2.0/24 Rango de la red objetivo.**
-* **-sn | Desactiva el escaneo de puertos.**
+* **-sn | Desactiva el escaneo de puertos en los activos (alive) encontrados.**
 * **-oA tnet | Almacena los resultados en todos los formatos a partir del nombre 'tnet'.**
 
 ![image](https://user-images.githubusercontent.com/115948997/221775819-be1ed3f7-411e-4bc1-bb54-438f47e502f0.png)
 
 Este método de escaneo funciona solo si los firewalls de los hosts lo permiten. De lo contrario, podemos usar otras técnicas de escaneo para averiguar si los hosts están activos o no.
 
-### Escaneando multiples hosts
+### Escaneando una lista con hosts
 Si usamos la misma técnica de escaneo en la lista predefinida, el comando se verá así:
 
-`$> sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d" " -f5`
+`$> sudo nmap -sn -oA tnet -iL hosts.txt | grep for | cut -d" " -f5`
 
 ![image](https://user-images.githubusercontent.com/115948997/221776386-cb6420ac-7d97-4a49-a244-f599d6c2c9ea.png)
 
-* -iL Realiza escaneos definidos contra objetivos en la lista 'hosts.lst' proporcionada.
+* -iL Realiza escaneos definidos contra objetivos en la lista 'hosts.txt' proporcionada.
 
 En este ejemplo, solo 3 de 7 hosts están activos. Recuerde, esto puede significar que los otros hosts ignoran las solicitudes de eco ICMP predeterminadas debido a sus configuraciones de firewall. Dado que Nmap no recibe una respuesta, marcando esos hosts como inactivos.
 
