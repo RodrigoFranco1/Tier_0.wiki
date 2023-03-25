@@ -118,6 +118,13 @@ Ejemplo de descubrimiento de hosts.
 Este método de escaneo funciona solo si los firewalls de los hosts lo permiten. De lo contrario, podemos usar otras técnicas de escaneo para averiguar si los hosts están activos o no.
 
 ### Escaneando una lista con hosts
+
+Durante una prueba de penetración interna, no es raro que nos proporcionen una lista de IP con los hosts que necesitamos probar, por ello, Nmap también nos da la opción de trabajar con listas y leer los hosts de esta lista en lugar de definirlos o escribirlos manualmente.
+
+Tal lista podría verse algo como esto:
+
+![imagen](https://user-images.githubusercontent.com/115948997/227680414-c371184c-2a4c-4b95-b0ce-c0d272dda6d3.png)
+
 Si usamos la misma técnica de escaneo en la lista predefinida, el comando se verá así:
 
 `$> sudo nmap -sn -oA tnet -iL hosts.txt | grep for | cut -d" " -f5`
@@ -126,18 +133,71 @@ Si usamos la misma técnica de escaneo en la lista predefinida, el comando se ve
 
 * -iL Realiza escaneos definidos contra objetivos en la lista 'hosts.txt' proporcionada.
 
-En este ejemplo, solo 3 de 7 hosts están activos. Recuerde, esto puede significar que los otros hosts ignoran las solicitudes de eco ICMP predeterminadas debido a sus configuraciones de firewall. Dado que Nmap no recibe una respuesta, marcando esos hosts como inactivos.
+En este ejemplo, solo 3 de 7 hosts están activos. Recuerde, esto puede significar que los otros hosts ignoran las solicitudes de eco ICMP predeterminadas debido a sus configuraciones de firewall pero dado que Nmap no recibe una respuesta, marca esos hosts como inactivos.
 
 ### Escaneo de múltiples IP
 
 También puede suceder que solo necesitemos escanear una pequeña parte de una red. Una alternativa al método que utilizamos la última vez es especificar varias direcciones IP.
 
+**`$> sudo nmap -sn -oA tnet 10.129.2.18 10.129.2.19 10.129.2.20| grep for | cut -d" " -f5`**
+
 ![image](https://user-images.githubusercontent.com/115948997/221909818-a509c1ec-6cce-42ec-ba1a-341742cae8bc.png)
 
 Si estas direcciones IP están una al lado de la otra, también podemos definir el rango en el octeto respectivo.
 
+**`$> sudo nmap -sn -oA tnet 10.129.2.18-20| grep for | cut -d" " -f5`**
+
 ![image](https://user-images.githubusercontent.com/115948997/221910273-195fd5d1-d2a0-411a-bde5-cbfe08355681.png)
  
+### Escaneo de una sola dirección IP
+
+Antes de escanear un solo host para puertos abiertos y sus servicios, primero tenemos que determinar si está vivo o no. Para esto, podemos usar el mismo método que antes.
+
+**`$> sudo nmap [ip-objetivo] -sn -oA host`** 
+
+![imagen](https://user-images.githubusercontent.com/115948997/227680939-a506ed26-5465-4ddf-87a5-0c81f1cb2230.png)
+
+Si desactivamos el escaneo de puertos (-sn), Nmap automáticamente hace ping a escaneo con ICMP Echo Requests (-PE). 
+
+Una vez que se envía una solicitud de este tipo, por lo general esperamos una respuesta ICMP si el host de ping está vivo, el hecho más interesante es que nuestros escaneos anteriores no hicieron eso porque antes de que Nmap pudiera enviar una solicitud de eco ICMP, enviaba un ping ARP, lo que resultaría en una respuesta ARP. 
+
+Podemos confirmar esto con la opción "-packet-trace", para asegurarnos de que se envían peticiones de eco ICMP, también definimos la opción (-PE) para esto.
+
+**`$> sudo nmap [ip-objetivo] -sn -oA host -PE --packet-trace`**
+
+![imagen](https://user-images.githubusercontent.com/115948997/227681545-0eb142b1-af81-4630-8cb2-20895d7dc48d.png)
+
+* 10.129.2.18 Define el objetivo al que se realiza el escaneo.
+* -sn | Desactiva el escaneo de puertos.
+* -oA | host Almacena los resultados en todos los formatos a partir del nombre 'host'.
+* -PE | Realiza el escaneo de ping usando 'ICMP Echo requests' contra el objetivo.
+* --packet-trace | Muestra todos los paquetes enviados y recibidos
+
+Otra forma de determinar por qué Nmap marca como "alive" el objetivo es con la opción "reason".
+
+**`$> sudo nmap [ip-objetivo] -sn -oA host -PE --reason`**
+
+![imagen](https://user-images.githubusercontent.com/115948997/227681667-4e8f4267-b91a-4b79-9be1-f02732198886.png)
+
+* --reason | Muestra la razón del resultado específico.
+
+Aquí vemos que Nmap efectivamente detecta si el host está vivo o no a través de la solicitud ARP y la respuesta ARP simplemente. Para deshabilitar las solicitudes ARP y escanear nuestro objetivo con las solicitudes de eco ICMP deseadas, podemos deshabilitar los pings ARP estableciendo la opción **"-disable-arp-ping"**. Luego podemos escanear nuestro objetivo de nuevo y ver los paquetes enviados y recibidos.
+
+**`$> sudo nmap [ip-objetivo] -sn -oA host -PE --packet-trace --disable-arp-ping `**
+
+**Nota: Los valores TTL hacen referencia a tipos especificos de sistemas operativos, por ejemplo, el valor TTL inicial predeterminado para Linux/Unix es 64, y el valor TTL para Windows es 128**
+
+Una solicitud de eco ICMP puede ayudarnos a determinar si nuestro objetivo está vivo e identificar su sistema, se pueden encontrar más estrategias sobre el descubrimiento de host en:
+
+[https://nmap.org/book/host-discovery-strategies.html](https://nmap.org/book/host-discovery-strategies.html)
+
+### Escaneo de Host y Puertos
+
+
+
+
+
+
 # Footprint de servicios FTP
 
 El protocolo de transferencia de archivos (FTP) es uno de los protocolos más antiguos de Internet. El FTP se ejecuta dentro de la capa de aplicación de la pila de protocolos TCP/IP. 
