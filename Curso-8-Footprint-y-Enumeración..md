@@ -239,8 +239,36 @@ Vemos que solo escaneamos los 10 puertos TCP principales de nuestro objetivo, y 
 
 ![imagen](https://user-images.githubusercontent.com/115948997/227688923-0588efd3-fdc7-4ff1-9427-66dec7e6c30a.png)
 
+* **10.129.2.28 Escanea el objetivo especificado.**
+* **-p 21 Escanea solo el puerto especificado.**
+* **--packet-trace Muestra todos los paquetes enviados y recibidos.**
+* **-n Deshabilita la resolución DNS.**
+* **--disable-arp-ping Desactiva el ping ARP.**
 
-### (CONTINUAR AQUI)
+Podemos ver desde la línea SENT de la imagen que enviamos un paquete TCP con la bandera SYN (S) a nuestro objetivo (10.129.2.28). En la siguiente línea de RCVD, podemos ver que el destino responde con un paquete TCP que contiene las banderas RST y ACK (RA). 
+
+Los indicadores RST y ACK se utilizan como recibo del paquete TCP (ACK) y para finalizar la sesión TCP (RST).
+
+**Contenido de la petición.** 
+
+<html>
+<body>
+<!--StartFragment-->
+
+Mensaje | Descripción
+-- | --
+SENT (0.0429s) | Indica la operación SENT de Nmap, que envía un paquete al destino.
+TCP | Muestra el protocolo que se está utilizando para interactuar con el puerto de destino.
+10.10.14.2:63090 > | Representa nuestra dirección IPv4 y el puerto de origen, que será utilizado por Nmap para enviar los paquetes.
+10.129.2.28:21 | Muestra la dirección IPv4 de destino y el puerto de destino.
+S | Bandera SYN del paquete TCP enviado.
+ttl=56 id=57322 iplen=44 seq=1699105818 win=1024 mss 1460 | Parámetros adicionales del encabezado TCP.
+
+<!--EndFragment-->
+</body>
+</html>
+
+### Contunuar aqui 
 
 # 3- Footprint de servicios FTP
 
