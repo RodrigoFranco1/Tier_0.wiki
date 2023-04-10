@@ -146,19 +146,21 @@ Por lo tanto, es vital saber cómo podemos obtener una guía para familiarizarno
 
 Las dos primeras formas son las páginas de manual y las funciones de ayuda, siempre es una buena idea familiarizarnos con la herramienta que queremos probar. También aprenderemos algunos trucos posibles con algunas de las herramientas que pensamos que no eran posibles.
 
-### man 
+### MAN 
 En las páginas de manual, encontraremos explicaciones detalladas sobre la herramienta y sus argumentos.
 
 `$> man <herramienta>`
 
 ![image](https://user-images.githubusercontent.com/115948997/224373690-272e447c-873b-4c4f-93ec-0f37e63d7ef1.png)
 
-### Argumento --help
+### --help
 El argumento help, encontraremos explicaciones resumidas y ejemplos de uso sobre la herramienta y sus argumentos.
 
 `$> <herramienta> --help`
 
 ![image](https://user-images.githubusercontent.com/115948997/224373993-362d2394-5bb7-4b8e-a4da-d9e2972926f5.png)
+
+### -h
 
 También tenemos una versión corta de esta opción con -h 
 
@@ -191,7 +193,7 @@ Aquí hay una lista de las herramientas necesarias que nos ayudarán a obtener l
 * lsof - Listas de archivos abiertos.
 * lspci - Lista los dispositivos PCI.
 
-### Algunos ejemplos: 
+### HOSTNAME: 
 
 `$> hostname`
 
@@ -199,11 +201,15 @@ El comando hostname es bastante autoexplicativo y solo imprimirá el nombre del 
 
 ![image](https://user-images.githubusercontent.com/115948997/224376683-93d0b3a7-621e-4311-8af1-b986a0d579ac.png)
 
+### WHOAMI: 
+
 `$> Whoami`
 
 Este comando rápido y fácil se puede utilizar en ambos sistemas Windows y Linux para obtener nuestro nombre de usuario actual. Durante una evaluación de seguridad, obtenemos acceso de shell inverso en un host, y uno de los primeros bits de conocimiento situacional que debemos hacer es averiguar qué usuario estamos ejecutando como. A partir de ahí, podemos averiguar si el usuario tiene privilegios especiales/ acceso.
 
 ![image](https://user-images.githubusercontent.com/115948997/224377022-01ad17c7-2e41-4f46-8ddb-bc9ae0a4fe87.png)
+
+### ID: 
 
 `$> id`
 
@@ -214,6 +220,8 @@ En la siguiente salida, el grupo hackthebox es de interés porque no es estánda
 Los derechos de Sudo podrían ayudarnos a escalar los privilegios o podría ser un signo para un administrador de sistemas de que puede necesitar auditar los permisos y las membresías de grupo para eliminar cualquier acceso que no sea necesario para que un usuario determinado lleve a cabo sus tareas diarias.
 
 ![image](https://user-images.githubusercontent.com/115948997/224377923-16b16018-7775-4039-ab6c-c37061ed306e.png)
+
+### UNAME: 
 
 `$> uname`
 
@@ -238,9 +246,13 @@ También encontraremos atajos para hacer nuestro trabajo con el shell mucho más
 Empecemos con la navegación. antes de pasear por el sistema, tenemos que averiguar en qué directorio nos encontramos. 
 Podemos averiguar dónde estamos con el comando pwd.
 
+### PWD: 
+
 `$> pwd`
 
 ![image](https://user-images.githubusercontent.com/115948997/230877603-7dc8a146-92ef-47cd-90ee-be2ff32a84bd.png)
+
+### LS: 
 
 Solo se necesita el comando ls para listar todos los contenidos dentro de un directorio, este tiene muchas opciones adicionales que pueden complementar la visualización del contenido en la carpeta actual.
 
@@ -288,6 +300,8 @@ Para enumerar el contenido de un directorio, no necesariamente necesitamos naveg
 
 ![image](https://user-images.githubusercontent.com/115948997/230879269-3f5de627-fd8b-4461-a021-cc8b804db263.png)
 
+### CD: 
+
 Podemos hacer lo mismo para navegar al directorio. Para movernos por los directorios, usamos el comando cd. Cambiemos al directorio /dev/shm. 
 
 Por supuesto, podemos ir primero al directorio /dev y luego /shm. Sin embargo, también podemos entrar en el camino completo y saltar allí.
@@ -300,16 +314,17 @@ El shell también nos ofrece la función de autocompletar, lo que facilita la na
 
 ![image](https://user-images.githubusercontent.com/115948997/230879720-0bb4bea6-eed0-4538-af3b-96c0c8f9632c.png)
 
-
 # Trabajar con archivos y directorios
 
 La principal diferencia entre trabajar con archivos en Linux y Windows es la forma en que podemos acceder a los archivos, por ejemplo, normalmente tenemos que abrir el Explorador para encontrar y editar archivos en Windows. En Linux, por otro lado, tenemos un terminal donde podemos acceder y editar archivos usando comandos, incluso podemos editar los archivos de forma interactiva sin usar un editor, como vim o nano.
 
 El terminal en Linux es una herramienta más eficiente y rápida porque puede acceder a los archivos directamente con unos pocos comandos y editarlos y modificarlos selectivamente con expresiones regulares (regex). También puede ejecutar varios comandos simultáneamente y redirigir la salida a un archivo. Esto ahorra tiempo y es muy útil cuando queremos editar muchos archivos a la vez.
 
-## Crear, mover y copiar
+### Crear, mover y copiar
 
 A continuación, vamos a trabajar con archivos y directorios y aprender a crear, cambiar el nombre, mover, copiar y eliminar. Primero, vamos a crear un archivo vacío y un directorio, podemos usar touch para crear un archivo vacío y mkdir para crear un directorio.
+
+### TOUCH & MKDIR: 
 
 `$> touch archivovacío`
 
@@ -337,6 +352,12 @@ El truco es usar el punto (.) para decirle al sistema que queremos comenzar desd
 
 `$> touch ./NewDir1/subDir2/subDir3/archivo.txt`
 
+![image](https://user-images.githubusercontent.com/115948997/230882741-13ddf047-e0b4-490e-b02f-97bc9d8f1a1d.png)
+
 ![image](https://user-images.githubusercontent.com/115948997/230882569-c8db5a93-1cce-451c-a564-35cefda0605a.png)
 
+### MV: 
+
 Con el comando mv, podemos mover y también renombrar archivos y directorios. La sintaxis para esto se ve así:
+
+
