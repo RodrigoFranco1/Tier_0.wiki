@@ -360,4 +360,19 @@ El truco es usar el punto (.) para decirle al sistema que queremos comenzar desd
 
 Con el comando mv, podemos mover y también renombrar archivos y directorios. La sintaxis para esto se ve así:
 
+`$> mv <archivo/directorio> <nuevoNombre archivo/directorio>`
+
+![image](https://user-images.githubusercontent.com/115948997/230884444-423a98e3-810f-4e36-8d47-7243c170a193.png)
+
+`$> mv archivos.txt nuevaLocación/`
+
+![image](https://user-images.githubusercontent.com/115948997/230884640-1d998d11-1329-44c3-bc15-a4c4af4f21c8.png)
+
+### CP:
+
+`$> cp dir/archivo.txt ruta1/ruta2/`
+
+![image](https://user-images.githubusercontent.com/115948997/230884937-4a389a0a-1a4b-4a1b-9a1c-52d634a14e0e.png)
+
+
 
