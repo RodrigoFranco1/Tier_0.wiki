@@ -278,15 +278,21 @@ Sin embargo, no veremos todo lo que hay en esta carpeta. Un directorio también 
 
 Por lo tanto, necesitamos usar el comando ls -la para listar todos los archivos de un directorio:
 
+`$> ls -la`
+
 ![image](https://user-images.githubusercontent.com/115948997/230879067-87ff32fa-89a1-43b9-b23f-aedc9c459320.png)
 
 Para enumerar el contenido de un directorio, no necesariamente necesitamos navegar allí primero. También podemos usar "ls" para especificar la ruta donde queremos conocer el contenido.
+
+`$> ls -l /dir/dir/`
 
 ![image](https://user-images.githubusercontent.com/115948997/230879269-3f5de627-fd8b-4461-a021-cc8b804db263.png)
 
 Podemos hacer lo mismo para navegar al directorio. Para movernos por los directorios, usamos el comando cd. Cambiemos al directorio /dev/shm. 
 
 Por supuesto, podemos ir primero al directorio /dev y luego /shm. Sin embargo, también podemos entrar en el camino completo y saltar allí.
+
+`cd /dir1/dir2/destino`
 
 ![image](https://user-images.githubusercontent.com/115948997/230879490-86440d19-2bc7-480d-8d52-58bdb3a03398.png)
 
