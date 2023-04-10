@@ -235,3 +235,66 @@ La navegación es esencial, es como trabajar con el ratón en Windows, con él, 
 Una de las mejores maneras de aprender algo nuevo es experimentar con él, aquí cubrimos las secciones sobre navegar a través de Linux, crear, mover, editar y eliminar archivos y carpetas, encontrarlos en el sistema operativo, diferentes tipos de redirecciones y qué son los descriptores de archivos.
 También encontraremos atajos para hacer nuestro trabajo con el shell mucho más fácil y cómodo.
 
+Empecemos con la navegación. antes de pasear por el sistema, tenemos que averiguar en qué directorio nos encontramos. 
+Podemos averiguar dónde estamos con el comando pwd.
+
+`**$> pwd**`
+
+![image](https://user-images.githubusercontent.com/115948997/230877603-7dc8a146-92ef-47cd-90ee-be2ff32a84bd.png)
+
+Solo se necesita el comando ls para listar todos los contenidos dentro de un directorio, este tiene muchas opciones adicionales que pueden complementar la visualización del contenido en la carpeta actual.
+
+`**$> ls**`
+
+![image](https://user-images.githubusercontent.com/115948997/230877804-adeb7184-3757-4598-b6b9-dbd057ef0d04.png)
+
+Usarlo sin ninguna opción adicional mostrará los directorios y archivos solamente, sin embargo, también podemos añadir la opción -l para mostrar más información sobre esos directorios y archivos.
+
+`**$> ls -l**`
+
+![image](https://user-images.githubusercontent.com/115948997/230878034-df91392d-f4de-478f-8abc-00e8c594be90.png)
+
+A continuación, vemos algunas columnas que están estructuradas de la siguiente manera:
+
+<html>
+<body>
+<!--StartFragment-->
+
+Columna Contenido | Descripción
+-- | --
+drwxr-xr-x | Tipo y permisos
+2 | Numero de hard links al archivo/directorio
+cry0l1t3 | Propietario del archivo/directorio
+htbacademy | Grupo propietario del archivo/directorio
+4096 | Tamaño del archivo en numero de bloques usados
+Nov 13 17:37 | Fecha y Hora
+Desktop | Nombre del directorio
+
+<!--EndFragment-->
+</body>
+</html>
+
+Sin embargo, no veremos todo lo que hay en esta carpeta. Un directorio también puede tener archivos ocultos que comienzan con un punto al principio de su nombre (por ejemplo, .bashrc o .bash_history). 
+
+Por lo tanto, necesitamos usar el comando ls -la para listar todos los archivos de un directorio:
+
+![image](https://user-images.githubusercontent.com/115948997/230879067-87ff32fa-89a1-43b9-b23f-aedc9c459320.png)
+
+Para enumerar el contenido de un directorio, no necesariamente necesitamos navegar allí primero. También podemos usar "ls" para especificar la ruta donde queremos conocer el contenido.
+
+![image](https://user-images.githubusercontent.com/115948997/230879269-3f5de627-fd8b-4461-a021-cc8b804db263.png)
+
+Podemos hacer lo mismo para navegar al directorio. Para movernos por los directorios, usamos el comando cd. Cambiemos al directorio /dev/shm. 
+
+Por supuesto, podemos ir primero al directorio /dev y luego /shm. Sin embargo, también podemos entrar en el camino completo y saltar allí.
+
+![image](https://user-images.githubusercontent.com/115948997/230879490-86440d19-2bc7-480d-8d52-58bdb3a03398.png)
+
+El shell también nos ofrece la función de autocompletar, lo que facilita la navegación, si escribimos cd /dev/s y presionamos la tecla [TAB] dos veces, obtendremos todas las entradas comenzando con la letra "s" en el directorio /dev/.
+
+![image](https://user-images.githubusercontent.com/115948997/230879720-0bb4bea6-eed0-4538-af3b-96c0c8f9632c.png)
+
+
+
+
+
