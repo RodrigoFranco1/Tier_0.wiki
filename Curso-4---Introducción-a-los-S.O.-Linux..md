@@ -238,19 +238,19 @@ También encontraremos atajos para hacer nuestro trabajo con el shell mucho más
 Empecemos con la navegación. antes de pasear por el sistema, tenemos que averiguar en qué directorio nos encontramos. 
 Podemos averiguar dónde estamos con el comando pwd.
 
-`**$> pwd**`
+` **$> pwd** `
 
 ![image](https://user-images.githubusercontent.com/115948997/230877603-7dc8a146-92ef-47cd-90ee-be2ff32a84bd.png)
 
 Solo se necesita el comando ls para listar todos los contenidos dentro de un directorio, este tiene muchas opciones adicionales que pueden complementar la visualización del contenido en la carpeta actual.
 
-`**$> ls**`
+` **$> ls** `
 
 ![image](https://user-images.githubusercontent.com/115948997/230877804-adeb7184-3757-4598-b6b9-dbd057ef0d04.png)
 
 Usarlo sin ninguna opción adicional mostrará los directorios y archivos solamente, sin embargo, también podemos añadir la opción -l para mostrar más información sobre esos directorios y archivos.
 
-`**$> ls -l**`
+` **$> ls -l** `
 
 ![image](https://user-images.githubusercontent.com/115948997/230878034-df91392d-f4de-478f-8abc-00e8c594be90.png)
 
