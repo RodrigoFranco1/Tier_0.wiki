@@ -292,7 +292,7 @@ Podemos hacer lo mismo para navegar al directorio. Para movernos por los directo
 
 Por supuesto, podemos ir primero al directorio /dev y luego /shm. Sin embargo, también podemos entrar en el camino completo y saltar allí.
 
-`cd /dir1/dir2/destino`
+`$> cd /dir1/dir2/destino`
 
 ![image](https://user-images.githubusercontent.com/115948997/230879490-86440d19-2bc7-480d-8d52-58bdb3a03398.png)
 
@@ -301,6 +301,42 @@ El shell también nos ofrece la función de autocompletar, lo que facilita la na
 ![image](https://user-images.githubusercontent.com/115948997/230879720-0bb4bea6-eed0-4538-af3b-96c0c8f9632c.png)
 
 
+# Trabajar con archivos y directorios
 
+La principal diferencia entre trabajar con archivos en Linux y Windows es la forma en que podemos acceder a los archivos, por ejemplo, normalmente tenemos que abrir el Explorador para encontrar y editar archivos en Windows. En Linux, por otro lado, tenemos un terminal donde podemos acceder y editar archivos usando comandos, incluso podemos editar los archivos de forma interactiva sin usar un editor, como vim o nano.
 
+El terminal en Linux es una herramienta más eficiente y rápida porque puede acceder a los archivos directamente con unos pocos comandos y editarlos y modificarlos selectivamente con expresiones regulares (regex). También puede ejecutar varios comandos simultáneamente y redirigir la salida a un archivo. Esto ahorra tiempo y es muy útil cuando queremos editar muchos archivos a la vez.
 
+## Crear, mover y copiar
+
+A continuación, vamos a trabajar con archivos y directorios y aprender a crear, cambiar el nombre, mover, copiar y eliminar. Primero, vamos a crear un archivo vacío y un directorio, podemos usar touch para crear un archivo vacío y mkdir para crear un directorio.
+
+`$> touch archivovacío`
+
+`$> mkdir nuevoDirectorio`
+
+![image](https://user-images.githubusercontent.com/115948997/230881756-08c6d089-3fba-4200-95ba-27250b9450c3.png)
+
+![image](https://user-images.githubusercontent.com/115948997/230881797-dd286ca5-16e0-495d-9d0d-82e890bd9164.png)
+
+Es posible que queramos tener directorios específicos en el directorio, y sería muy lento crear este comando para cada directorio, el comando mkdir tiene una opción marcada -p para agregar directorios primarios.
+
+`$> mkdir -p /NewDir1/subDir2/subDir3/`
+
+![image](https://user-images.githubusercontent.com/115948997/230881909-8d2d9918-d09a-4922-af7b-47aca14b650d.png)
+
+Podemos ver toda la estructura después de crear los directorios primarios con la herramienta tree.
+
+`$> tree`
+
+![image](https://user-images.githubusercontent.com/115948997/230882206-29f88b18-115e-4a9b-b7a1-a618e050d9e5.png)
+
+También podemos crear archivos directamente en los directorios especificando la ruta donde se debe almacenar el archivo.
+
+El truco es usar el punto (.) para decirle al sistema que queremos comenzar desde el directorio actual, así que el comando para crear otro archivo vacío se ve así:
+
+`$> touch ./NewDir1/subDir2/subDir3/archivo.txt`
+
+![image](https://user-images.githubusercontent.com/115948997/230882569-c8db5a93-1cce-451c-a564-35cefda0605a.png)
+
+Con el comando mv, podemos mover y también renombrar archivos y directorios. La sintaxis para esto se ve así:
