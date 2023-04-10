@@ -193,7 +193,7 @@ Aquí hay una lista de las herramientas necesarias que nos ayudarán a obtener l
 * lsof - Listas de archivos abiertos.
 * lspci - Lista los dispositivos PCI.
 
-### HOSTNAME: 
+### HOSTNAME
 
 `$> hostname`
 
@@ -201,7 +201,7 @@ El comando hostname es bastante autoexplicativo y solo imprimirá el nombre del 
 
 ![image](https://user-images.githubusercontent.com/115948997/224376683-93d0b3a7-621e-4311-8af1-b986a0d579ac.png)
 
-### WHOAMI: 
+### WHOAMI 
 
 `$> Whoami`
 
@@ -209,7 +209,7 @@ Este comando rápido y fácil se puede utilizar en ambos sistemas Windows y Linu
 
 ![image](https://user-images.githubusercontent.com/115948997/224377022-01ad17c7-2e41-4f46-8ddb-bc9ae0a4fe87.png)
 
-### ID: 
+### ID 
 
 `$> id`
 
@@ -221,7 +221,7 @@ Los derechos de Sudo podrían ayudarnos a escalar los privilegios o podría ser 
 
 ![image](https://user-images.githubusercontent.com/115948997/224377923-16b16018-7775-4039-ab6c-c37061ed306e.png)
 
-### UNAME: 
+### UNAME 
 
 `$> uname`
 
@@ -246,13 +246,13 @@ También encontraremos atajos para hacer nuestro trabajo con el shell mucho más
 Empecemos con la navegación. antes de pasear por el sistema, tenemos que averiguar en qué directorio nos encontramos. 
 Podemos averiguar dónde estamos con el comando pwd.
 
-### PWD: 
+### PWD 
 
 `$> pwd`
 
 ![image](https://user-images.githubusercontent.com/115948997/230877603-7dc8a146-92ef-47cd-90ee-be2ff32a84bd.png)
 
-### LS: 
+### LS
 
 Solo se necesita el comando ls para listar todos los contenidos dentro de un directorio, este tiene muchas opciones adicionales que pueden complementar la visualización del contenido en la carpeta actual.
 
@@ -300,7 +300,7 @@ Para enumerar el contenido de un directorio, no necesariamente necesitamos naveg
 
 ![image](https://user-images.githubusercontent.com/115948997/230879269-3f5de627-fd8b-4461-a021-cc8b804db263.png)
 
-### CD: 
+### CD
 
 Podemos hacer lo mismo para navegar al directorio. Para movernos por los directorios, usamos el comando cd. Cambiemos al directorio /dev/shm. 
 
@@ -324,7 +324,7 @@ El terminal en Linux es una herramienta más eficiente y rápida porque puede ac
 
 A continuación, vamos a trabajar con archivos y directorios y aprender a crear, cambiar el nombre, mover, copiar y eliminar. Primero, vamos a crear un archivo vacío y un directorio, podemos usar touch para crear un archivo vacío y mkdir para crear un directorio.
 
-### TOUCH & MKDIR: 
+### TOUCH & MKDIR
 
 `$> touch archivovacío`
 
@@ -356,7 +356,7 @@ El truco es usar el punto (.) para decirle al sistema que queremos comenzar desd
 
 ![image](https://user-images.githubusercontent.com/115948997/230882569-c8db5a93-1cce-451c-a564-35cefda0605a.png)
 
-### MV: 
+### MV
 
 Con el comando mv, podemos mover y también renombrar archivos y directorios. La sintaxis para esto se ve así:
 
@@ -370,7 +370,7 @@ Primero, renombremos el archivo info.txt a information.txt y luego lo movemos al
 
 ![image](https://user-images.githubusercontent.com/115948997/230884640-1d998d11-1329-44c3-bc15-a4c4af4f21c8.png)
 
-### CP:
+### CP
 
 `$> cp dir/archivo.txt ruta1/ruta2/`
 
