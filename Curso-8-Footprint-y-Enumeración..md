@@ -268,7 +268,39 @@ ttl=56 id=57322 iplen=44 seq=1699105818 win=1024 mss 1460 | Parámetros adiciona
 </body>
 </html>
 
-### Contunuar aqui 
+**Contenido de la respuesta.** 
+
+<html><body>
+<!--StartFragment-->
+
+Mensaje | Descripción
+-- | --
+RCVD (0.0573s) | Indica un paquete recibido del destino.
+TCP | Muestra el protocolo que se está utilizando.
+10.129.2.28:21 > | Representa la dirección IPv4 de los objetivos y el puerto de origen, que se utilizará para responder.
+10.10.14.2:63090 | Muestra nuestra dirección IPv4 y el puerto al que se responderá.
+RA | Banderas RA RST y ACK del paquete TCP enviado.
+ttl=64 id=0 iplen=40 seq=0 win=0 | Parámetros adicionales del encabezado TCP.
+
+<!--EndFragment-->
+</body>
+</html>
+
+### 2.8 Escaneo de Conexión o Connect. 
+
+El Nmap TCP Connect Scan (-sT) utiliza el handshake de tres vías TCP para determinar si un puerto específico en un host de destino está abierto o cerrado. El escaneo envía un paquete SYN al puerto de destino y espera una respuesta. Se considera abierto si el puerto de destino responde con un paquete SYN-ACK y cerrado si responde con un paquete RST.
+
+El escaneo "Connect" es útil porque es la forma más precisa de determinar el estado de un puerto, y también es el más sigiloso. A diferencia de otros tipos de escaneos, como el escaneo SYN, el escaneo Connect no deja ninguna conexión sin terminar o paquetes sin desactivar en el host objetivo, lo que hace que sea menos probable que sea detectado por sistemas de detección de intrusión (IDS) o sistemas de prevención de intrusión (IPS). Es útil cuando queremos mapear la red y no queremos perturbar los servicios que se ejecutan detrás de ella, lo que causa un impacto mínimo y, a veces considerado un método de escaneo más educado.
+
+También es útil cuando el host objetivo tiene un firewall personal que deja caer paquetes entrantes pero permite paquetes salientes. En este caso, un análisis de Connect puede evitar el firewall y determinar con precisión el estado de los puertos de destino. Sin embargo, es importante tener en cuenta que el escaneo de Connect es más lento que otros tipos de escaneos porque requiere que el escáner espere una respuesta del objetivo después de cada paquete que envíe, lo que podría tomar algún tiempo si el objetivo está ocupado o no responde.
+
+
+
+
+
+
+
+
 
 # 3- Footprint de servicios FTP
 
