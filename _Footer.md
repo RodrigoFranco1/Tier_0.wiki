@@ -1,1 +1,1 @@
-Developed by @{Gh0st}
+Developed by @{Gh0st} - Rodrigo Franco
